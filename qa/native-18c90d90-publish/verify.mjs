@@ -45,7 +45,7 @@ if(archived) {
   const retired=new Set(lock.retire.map(item=>item.name));
   assert.equal(readdirSync(archived).length,retired.size);
   for(const name of retired) {
-    const group=/^runtime-(macos-x64|macos-arm64|windows-x64)-(?:20261115-updater2|20261117-k12-8|20261117-k12-17|20261122-windows-startup-1|20261117-k12-17-r2)-base-[a-f0-9]{12}\.json$/.exec(name);
+    const group=/^runtime-(macos-x64|macos-arm64|windows-x64)-(?:20261115-updater2|20261117-k12-8|20261117-k12-17|20261122-windows-startup-1|20261117-k12-17-r2|20261117-k12-18)-base-[a-f0-9]{12}\.json$/.exec(name);
     assert(group,name);
     const old=verify(read(path.join(archived,name)),group[1]);
     assert(old.baseRuntimeId && !old.compatibleBaseManifests && old.commit!==lock.source_commit,
