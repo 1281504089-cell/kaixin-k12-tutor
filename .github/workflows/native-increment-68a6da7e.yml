@@ -1,0 +1,23 @@
+name: Retain verified 68a6da7e native QA increment
+on:
+  push:
+    branches: [codex/desktop-native-qa-68a6da7e]
+    paths: [".github/workflows/native-increment-68a6da7e.yml"]
+permissions:
+  contents: write
+jobs:
+  private-native-increment:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-68a6da7e'
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check or reconstruct the exact signed increment inside GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -u qa/native-increment-68a6da7e/derive-native-delta.py
