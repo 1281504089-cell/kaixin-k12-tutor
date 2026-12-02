@@ -31,6 +31,15 @@ for(let i=0;i<3;i++){
  await Promise.race([figures.last().waitFor({timeout:limit}),msg.getByText(/这道题的配图没有通过核对|请求的操作未完成/).first().waitFor({timeout:limit}).then(()=>{throw Error('本轮配图或题卡未交付')})]);
  const figure=figures.last();await figure.scrollIntoViewIfNeeded();const svg=figure.locator('svg[viewBox],canvas[data-board-ready=true],img');
  await svg.first().waitFor({timeout:limit});const opt=msg.locator('button[aria-pressed]:enabled').filter({hasNotText:'自己填写'});await Promise.race([opt.first().waitFor({timeout:limit}),msg.getByText(/这道题的配图没有通过核对|请求的操作未完成/).first().waitFor({timeout:limit}).then(()=>{throw Error('未交付可答题卡')})]);
+ const expected=(process.env.QA_CASE_ID==='always'?[1,3]:[1,2,3])[i];
+ // The signed web app loads formatted question math only after the card is mounted.
+ await page.waitForFunction(({number})=>{
+   const sections=[...document.querySelectorAll('section[aria-label="本题配图"]')];
+   const origin=sections.findLast(el=>el.querySelector('[id^="teaching-figure-exercise-"]')&&el.getClientRects().length)?.parentElement;
+   const stem=origin?.previousElementSibling?.innerText.trim();
+   const labels=[...origin?.nextElementSibling?.querySelectorAll('button[aria-pressed] > span:nth-child(2)')||[]];
+   return stem?.startsWith('第'+number+'题') && labels.length===4 && labels.every(label=>label.innerText.trim());
+ },{number:expected},{timeout:25000});
  const card=await figure.evaluate(el=>({
    stem:el.parentElement.previousElementSibling?.innerText,
    options:[...el.parentElement.nextElementSibling?.querySelectorAll('button[aria-pressed]')||[]].map(b=>b.innerText),
@@ -38,10 +47,6 @@ for(let i=0;i<3;i++){
    svg:el.querySelector('svg[viewBox]')?.outerHTML.slice(0,24000),
    canvas:!!el.querySelector('canvas[data-board-ready=true]')
  }));
- const expected=(process.env.QA_CASE_ID==='always'?[1,3]:[1,2,3])[i];
- if (!card.stem?.startsWith('第'+expected+'题') || card.options.length!==4) {
-   throw Error('题干或选项不符：'+JSON.stringify({expected,stem:card.stem,choices:card.options.length,caption:card.caption}));
- }
  if (last===card.stem) throw Error('题卡未切换');last=card.stem;record.cards.push({...card,ms:Math.round(performance.now()-start)});
  await figure.screenshot({path:path.join(process.cwd(),label+'-q'+(i+1)+'.png')});const wasLast=await msg.getByRole('button',{name:/^提交(回答)?$/}).count();await opt.first().click();
  if(wasLast)break;
