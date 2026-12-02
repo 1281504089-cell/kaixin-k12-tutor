@@ -1,0 +1,72 @@
+diff --git a/deeptutor/agents/chat/agentic_pipeline.py b/deeptutor/agents/chat/agentic_pipeline.py
+index 35e5834d..d003aea6 100644
+--- a/deeptutor/agents/chat/agentic_pipeline.py
++++ b/deeptutor/agents/chat/agentic_pipeline.py
+@@ -772,7 +772,13 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                     properties["purpose"] = {"type": "string", "enum": ["clarification"]}
+                     function = {**function, "parameters": {**parameters, "properties": properties}}
+                     description = "Ask for missing information only when needed to fulfill the current request. Earlier exercises are context."
+-                if practice.get("desktop_practice_decision") == "pending" or practice.get("practice_source_mode") == "selected":
++                if practice.get("ready_single_card"):
++                    parameters = function["parameters"]
++                    properties = {**parameters["properties"], "purpose": {"type": "string", "enum": ["exercise"]}}
++                    function = {**function, "parameters": {
++                        **parameters, "properties": properties, "required": ["purpose", "questions"],
++                    }}
++                elif practice.get("desktop_practice_decision") == "pending" or practice.get("practice_source_mode") == "selected":
+                     parameters = function["parameters"]
+                     properties = {**parameters["properties"], "selected_source_result": {
+                         "type": "string", "enum": ["found", "based_on_notes", "no_match", "unverified"],
+@@ -958,8 +964,15 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+         from deeptutor.utils.json_parser import parse_json_response
+         from deeptutor.visualizers.lesson_diagrams import CATALOG_AUTO
+ 
+-        # Older model/tool schemas supplied only the drawing task. Run the same catalog lookup for them.
+         tool_calls = list(tool_calls)
++        if context.extension_state.get("question_sources", {}).get("ready_single_card"):
++            for index, call in enumerate(tool_calls):
++                if call.get("name") == "ask_user":
++                    args = parse_json_response(call.get("arguments") or "{}", fallback={})
++                    if isinstance(args, dict) and "purpose" not in args and isinstance(args.get("questions"), list):
++                        tool_calls[index] = {**call, "arguments": json.dumps({**args, "purpose": "exercise"}, ensure_ascii=False)}
++
++        # Older model/tool schemas supplied only the drawing task. Run the same catalog lookup for them.
+         for index, call in enumerate(tool_calls):
+             if call.get("name") == "math_diagram":
+                 raw = call.get("arguments")
+@@ -1602,7 +1615,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                 if not method_only and (reading := strict_figure_reading(context)):
+                     figure_state["strict_figure_reading"] = reading
+ 
+-        async def decide_lesson(practice_prompt, practice_evidence):
++        async def decide_lesson(practice_prompt, practice_evidence, *, seconds):
+             nonlocal selection, pending
+             config = self._current_request_config()
+             tools = self._compose_enabled_tools(context)
+@@ -1653,7 +1666,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+             ))
+             selection.add_done_callback(lambda task: None if task.cancelled() else task.exception())
+             try:
+-                await asyncio.wait((practice_result, selection), timeout=DESKTOP_PRACTICE_INTENT_SECONDS,
++                await asyncio.wait((practice_result, selection), timeout=seconds,
+                                    return_when=asyncio.FIRST_COMPLETED)
+                 return practice_result.result() if practice_result.done() else ""
+             except asyncio.CancelledError:
+@@ -2016,6 +2029,8 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+             from deeptutor.services.student_learning.study_quiz import requested_source_original_fallback
+ 
+             format_hint = ("题干写齐所需条件，出一道无需配图的同考点原创题。"
++                           "指定资料的题源限制只用于原题查询。本轮按确认的兜底规则直接交一题，"
++                           "由题卡附上实际查找结果，不用询问许可。"
+                            if requested_source_original_fallback(context)
+                            else "题干能完整表达必要条件时，直接给自足的文字题。")
+             return (prompt + "\n\n本轮是已确认的单题自测。考点、题型和实际题源见本轮上下文。"
+@@ -2730,6 +2745,8 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                     and not practice_figure_required(context)
+                     and not practice_card_declined(context)):
+                 practice["ready_single_card"] = True
++                if original_fallback and self.initial_tool_choice is None:
++                    self.initial_tool_choice = "ask_user"
+                 return ["ask_user"]
+         if (context.active_capability or self.workspace_namespace) not in {"chat", "immersive_reading", "deep_solve"}:
+             return enabled_tools

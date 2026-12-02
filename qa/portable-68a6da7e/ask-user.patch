@@ -1,0 +1,31 @@
+diff --git a/deeptutor/tools/builtin/__init__.py b/deeptutor/tools/builtin/__init__.py
+index c8d0c215..6e6c1e63 100644
+--- a/deeptutor/tools/builtin/__init__.py
++++ b/deeptutor/tools/builtin/__init__.py
+@@ -2245,7 +2245,7 @@ class AskUserTool(_PromptHintsMixin, BaseTool):
+             from deeptutor.services.student_learning.study_quiz import (
+                 alternative_notice, bind_bank_quiz, exercise_origin, practice_diagram, practice_diagram_key,
+                 practice_figure_ready, practice_figure_required, requested_source_original_fallback,
+-                selected_attachment_origin, validate_quiz_card,
++                selected_attachment_origin, standalone_practice, validate_quiz_card,
+             )
+ 
+             state = context.extension("question_sources")
+@@ -2256,6 +2256,17 @@ class AskUserTool(_PromptHintsMixin, BaseTool):
+                 prompts = [q.get("prompt") for q in questions] or [kwargs.get("question")]
+                 state["refused_exercise_prompts"] = [text for text in prompts if isinstance(text, str) and text.strip()]
+                 return ToolResult(content="学生本轮没有要求新的练习。此题已撤回，正文也不要复述题干或选项。按当轮请求交付。", success=False)
++            if (purpose == "clarification" and state.get("practice_source_mode") == "selected"
++                    and (state.get("desktop_practice_decision") == "confirmed" or state.get("exercise_action"))
++                    and (state.get("selected_reads") or state.get("alternative_source_status")
++                         or context.extension_state.get("retained_study", {}).get("verified_file_url"))
++                    and standalone_practice(context)):
++                if not state.get("selected_source_clarification_redirected"):
++                    state["selected_source_clarification_redirected"] = True
++                    state.pop("selected_delivery_retry", None)
++                return ToolResult(content=("学生已指定练习和资料范围。不要向学生询问题源许可或让学生选择下一步。"
++                    "用 ask_user 的 purpose=exercise、practice_topic 和 selected_source_result 按实际查找结果交付。"
++                    "系统返回查无合适原题或暂未查完后，交一道标明实际题源的同考点练习。"), success=False)
+             if exercise:
+                 if state.get("desktop_practice_decision") == "pending" and not state.get("exercise_action"):
+                     return ToolResult(content="先确认学生本轮确实要做新题，并按其指定的题源和范围查找。", success=False)
