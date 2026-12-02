@@ -1,0 +1,45 @@
+diff --git a/deeptutor/agents/chat/agentic_pipeline.py b/deeptutor/agents/chat/agentic_pipeline.py
+index 8145b5bd..35e5834d 100644
+--- a/deeptutor/agents/chat/agentic_pipeline.py
++++ b/deeptutor/agents/chat/agentic_pipeline.py
+@@ -595,7 +595,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+         if context.extension_state.get("study_quiz", {}).get("verified_original_answers"):
+             return "" if final_text.strip() else "直接批改刚提交的这一题，判断作答并解释依据。只输出给学生的反馈。"
+         from deeptutor.services.student_learning.study_quiz import (
+-            _one_question_requested, practice_card_declined, standalone_practice,
++            _one_question_requested, practice_card_declined, requested_source_original_fallback, standalone_practice,
+         )
+ 
+         visual = context.extension_state.get("math_diagram", {})
+@@ -611,7 +611,9 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                         "主题或依据确实还不足时，请问清缺什么，不生成空图。")
+             return "学生要看到本轮插画。结合前文，用当前配置调用 imagegen 并取得本轮实际回执；此前某轮的结果不能说明本轮的连接状态。"
+         state = context.extension_state.get("question_sources", {})
++        original_fallback = requested_source_original_fallback(context)
+         if (state.get("practice_source_mode") == "selected"
++                and not original_fallback
+                 and (state.get("desktop_practice_decision") == "confirmed" or state.get("exercise_action"))
+                 and standalone_practice(context) and callable(context.runtime.wait_for_user_reply)
+                 and not context.extension_state.get("study_quiz", {}).get("delivered")
+@@ -622,14 +624,19 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                     "填写 selected_source_result 和 practice_topic，让系统检索可用替代题源。已返回题源时采用实际结果。")
+         if ((state.get("quick_lookup_expired") or state.get("complete_no_match"))
+                 and (state.get("desktop_practice_decision") == "confirmed" or state.get("exercise_action"))
+-                and (state.get("confirmed_single_card") or _one_question_requested(context))
+-                and not state.get("selected_delivery_retry") and not state.get("original_card_retry")
++                and (original_fallback or (not state.get("selected_delivery_retry")
++                     and (state.get("confirmed_single_card") or _one_question_requested(context))))
++                and not state.get("original_card_retry")
+                 and not context.extension_state.get("study_quiz", {}).get("delivered")
+                 and callable(context.runtime.wait_for_user_reply)
+                 and standalone_practice(context)
+                 and "ask_user" in self._compose_enabled_tools(context)
+                 and not practice_card_declined(context)):
+             state["original_card_retry"] = True
++            if original_fallback:
++                return ("按已取得的检索状态，直接用 ask_user 的 purpose=exercise 和 questions 提交一道同考点原创题卡。"
++                        "questions 只含一道完整题，沿用学生指定的题型；不要再查题源、询问许可、写正文题目或提前给答案。"
++                        "需要配图时先完成核对。")
+             return ("使用 ask_user 的 purpose=exercise，把刚才的完整题干及选项交付成同一道原创题卡。"
+                     "不再写正文、解释、提示或重复出题。需要配图时先完成核对。")
+         return ""

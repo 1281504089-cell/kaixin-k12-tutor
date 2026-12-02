@@ -1,0 +1,49 @@
+name: 91c2f88c private installer rebuild
+on:
+  push:
+    branches: [codex/desktop-native-qa-91c2f88c]
+    paths: [".github/workflows/portable-build-91c2f88c.yml", "qa/portable-91c2f88c/**"]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-91c2f88c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Prepare only the isolated draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft and .name == "Scholar desktop 91c2f88c native QA draft") | .id')
+          if [ -z "$existing" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name=student-qa-20261202-91c2f88c -f target_commitish=codex/desktop-native-qa-91c2f88c \
+              -f name='Scholar desktop 91c2f88c native QA draft' -F draft=true -F prerelease=true -f make_latest=false \
+              --jq '{id, draft, name}'
+          else
+            printf 'Private draft %s already exists.\n' "$existing"
+          fi
+  rebuild:
+    needs: prepare
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-91c2f88c'
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [update, offline]
+    runs-on: macos-15-intel
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify prior bytes and rebuild the private candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: python -u qa/portable-91c2f88c/build.py "${{ matrix.kind }}"

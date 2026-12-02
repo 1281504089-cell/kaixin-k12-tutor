@@ -1,0 +1,37 @@
+diff --git a/deeptutor/visualizers/math_review.py b/deeptutor/visualizers/math_review.py
+index ff789d41..e965ec6f 100644
+--- a/deeptutor/visualizers/math_review.py
++++ b/deeptutor/visualizers/math_review.py
+@@ -2321,8 +2321,11 @@ async def review_math_diagram(context: UnifiedContext, data, *, title="", descri
+     if provisional_review and not short_review:
+         raise MathReviewIncomplete("等老师结合题设选择适用的图。")
+     measured_plot = figure.get("measured_plot_relations") if rendered_board else None
+-    if requirements and rendered_board and board_mark_keys and (bounded_board or measured_named_plot or measured_dashed_plot
+-                                                                or measured_plot or figure.get("translated_chord_sections")):
++    indexed_board = requirements and rendered_board and board_mark_keys and (
++        measured_quote or bounded_board or measured_named_plot or measured_dashed_plot
++        or measured_plot or figure.get("translated_chord_sections")
++    )
++    if indexed_board:
+         if bounded_board:
+             inputs["figure"] = {**figure, "world_objects": {
+                 f"{row[0]}:{index}": row[1:] for index, row in enumerate(figure["world_objects"])
+@@ -2330,7 +2333,8 @@ async def review_math_diagram(context: UnifiedContext, data, *, title="", descri
+         else:
+             board = figure["board"]
+             inputs["figure"] = {**figure, "board": {**board, "commands": {
+-                f"{row[0]}:{index}": row[1:] for index, row in enumerate(board["commands"])
++                key: row[1:] for index, row in enumerate(board["commands"])
++                if (key := f"{row[0]}:{index}") in board_mark_keys
+             }}}
+         review_system += (
+             "\n本轮 world_objects 或 board.commands 已按实际笔画编号直接索引，值不再重复图元类型。"
+@@ -2582,7 +2586,7 @@ async def review_math_diagram(context: UnifiedContext, data, *, title="", descri
+                         review["issues"] = ["题设要求线经过圆形部件外沿，实画线路却穿过了圆内部。"]
+                         break
+                 if (requirements and rendered_board and review_approved(review)
+-                        and (attempt == -2 and (bounded_board or measured_named_plot or measured_dashed_plot or measured_plot)
++                        and (attempt == -2 and indexed_board
+                              or attempt == 0 and compact_board_retry)
+                         and (incomplete := _uncovered_requirements(review, requirements, absence_requirements, board_mark_keys))):
+                     absent = [row["number"] for row in incomplete if row["number"] in absence_requirements]
