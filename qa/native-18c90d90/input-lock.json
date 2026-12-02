@@ -1,0 +1,571 @@
+{
+  "source_commit": "18c90d9029238758429e22f30d586766244dedf0",
+  "tree": "432df5e6c58337a35634ac2fd9137c0344de2c50",
+  "launcher_build": "20261202-18c90d90",
+  "launcher_manifest": {
+    "formatVersion": 1,
+    "buildId": "20261202-18c90d90",
+    "coreCommit": "18c90d9029238758429e22f30d586766244dedf0",
+    "files": [
+      {
+        "file": "src/bundles.mjs",
+        "bytes": 12780,
+        "sha256": "2e7d7991ab2f590d79fda28fee3a5c9587edc20024834fa5a3ace4419b509015"
+      },
+      {
+        "file": "src/config.mjs",
+        "bytes": 2844,
+        "sha256": "5442ee3b716c8234ba4e9c00cac5a999fc305ad07cb51088b4aedd5840d9af5f"
+      },
+      {
+        "file": "src/entry.mjs",
+        "bytes": 214,
+        "sha256": "ed6bc9c89a241beed2314d042f23f9fbf4003394e87dcfd3391a493014acad8f"
+      },
+      {
+        "file": "src/i18n.mjs",
+        "bytes": 31787,
+        "sha256": "dae9e1e3774ab0db6f0c20c4579ee2aec9a920aabbfe7ad77d8ea2cb758d5212"
+      },
+      {
+        "file": "src/index.html",
+        "bytes": 1393,
+        "sha256": "d54b3176d0a28aac53e9fbf66bdf62bde10f035807049f65446d0ed3de939516"
+      },
+      {
+        "file": "src/lesson-browser.cjs",
+        "bytes": 1693,
+        "sha256": "b15e395a9b40c63d78d93d43854e8e93eebb8c752d6651615921b004423cc87f"
+      },
+      {
+        "file": "src/main.mjs",
+        "bytes": 37662,
+        "sha256": "a775d3251f8d6c35d00381a76c368081ddbd77942ed2e4cf7ae462c7efcd24dc"
+      },
+      {
+        "file": "src/platform.mjs",
+        "bytes": 2461,
+        "sha256": "2244e4e11c57c508cf2d6e986b460a8d2689c1587e6e2b9e271302be6db71723"
+      },
+      {
+        "file": "src/preload.cjs",
+        "bytes": 398,
+        "sha256": "ed17b465880e7eacf624e7858335d1ed7469ff2f60134da446d8cb975cab541b"
+      },
+      {
+        "file": "src/processes.mjs",
+        "bytes": 4842,
+        "sha256": "df57131cf94992e30e8474b21611ba78289942b98f56bdef0d417677ffa03c32"
+      },
+      {
+        "file": "src/release-updates.mjs",
+        "bytes": 15305,
+        "sha256": "d740dbf46823b38d628c6bd4a5d2bf4fb289638202dc98918777a8b6185fdda8"
+      },
+      {
+        "file": "src/renderer.js",
+        "bytes": 1338,
+        "sha256": "808dc4adcdcc670872d21413620aaa121b5519a1d24c44a75c02c0d890252994"
+      },
+      {
+        "file": "src/runtime.mjs",
+        "bytes": 10652,
+        "sha256": "28356dddd93b7ce614a07d98cbccf2504a367f88138da0df1f20426210385327"
+      },
+      {
+        "file": "src/shell-update.mjs",
+        "bytes": 9112,
+        "sha256": "ebb1e07d5fc3a3b375bff0bab59d5e4adf7dbc0de3adb581e34cf4c20058347f"
+      },
+      {
+        "file": "src/shell.css",
+        "bytes": 4882,
+        "sha256": "dce67c67e27000cc5cad2fe886fcd4c0d9b266084a5b91fbd8594a9a16d9cd04"
+      },
+      {
+        "file": "src/student-runtime.mjs",
+        "bytes": 1217,
+        "sha256": "ab6d5978baf5d88451b1384c9c8e902d5a62f95d8c27e99ec0a42514133b634a"
+      },
+      {
+        "file": "src/supervisor.mjs",
+        "bytes": 1521,
+        "sha256": "11f9a1dfda92ef72c92623ba98345da067bff85c201aa733828e9391d4d85e19"
+      },
+      {
+        "file": "src/update-bridge.cjs",
+        "bytes": 491,
+        "sha256": "411ec4e95e2ef9a0d57df035fd53e45796dddeedfa7cdd3df7d250b540e3a9a8"
+      },
+      {
+        "file": "src/update-network.mjs",
+        "bytes": 1281,
+        "sha256": "e7020ed57e4bd7b334b4dd075134a2b944bd8d7c75c090948bd7b04d6601f86f"
+      },
+      {
+        "file": "src/update-progress.cjs",
+        "bytes": 280,
+        "sha256": "70b25eaa0f35ee646ca5ef1c6e1b5ab041f121e21f523a6466062e5f7862d72f"
+      },
+      {
+        "file": "src/update-progress.css",
+        "bytes": 738,
+        "sha256": "7e3c949cdedef625952063d3bd8386773457e83d97edcd3cf29b27061fad8d72"
+      },
+      {
+        "file": "src/update-progress.html",
+        "bytes": 693,
+        "sha256": "ce678cdc0547aa7ecb36986589cb82f7c7f6de75cbb1a16ec8a87e683eb2eb3e"
+      },
+      {
+        "file": "src/update-progress.js",
+        "bytes": 1626,
+        "sha256": "2f5a4ed2e4724668759994a8f06d88eb1f82b184106881f339ddb8b0c237cea0"
+      },
+      {
+        "file": "src/workspace-snapshot.mjs",
+        "bytes": 1242,
+        "sha256": "246197cdfcf8fbeb482d5b3d6370e5c0af10d072a6c2eef9b105072fc4d69613"
+      }
+    ],
+    "signature": "35c+iAdlCNdwij4WIC9ZI5IQE21VEsnhWbJnq928Ww9qLEjmtdh4xcWy+wYgD884ePq9zqTG4G4dv/RAAqyhBw=="
+  },
+  "core": {
+    "name": "kaixin-core-local-20261202-18c90d90.tar.gz",
+    "bytes": 913685994,
+    "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4"
+  },
+  "offline_core": {
+    "name": "kaixin-offline-core-20261202-18c90d90.tar.gz",
+    "bytes": 1157660138,
+    "sha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95"
+  },
+  "draft_title": "Scholar desktop 18c90d90 native QA draft",
+  "draft_tag": "student-qa-20261202-18c90d90",
+  "draft_branch": "codex/desktop-native-qa-18c90d90",
+  "draft_id": 465978095,
+  "targets": {
+    "macos-x64": {
+      "baseline_manifest": {
+        "formatVersion": 1,
+        "protocolVersion": 1,
+        "platform": "darwin",
+        "arch": "x64",
+        "coreVersion": "1.7.1",
+        "commit": "9719dddaa36ae80261d676fb5914f2c48473061a",
+        "builtAt": 1795717620048,
+        "baseRuntimeId": "1.7.1-04276f68a-x64",
+        "runtimeId": "1.7.1-kaixin-20261127-9719ddda-macos-x64-base-346ca41274b3",
+        "archive": "kaixin-core-local-20261127-9719ddda.tar.gz",
+        "sha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "corePayloadSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "coreDelta": {
+          "formatVersion": 1,
+          "fromCoreSha256": "144ee153ddd8290d8e1dbd2caf343aeb3fe8e1ddaec4fa3a28257b226b33dfd3",
+          "toCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+          "archive": "delta-43dba66e-to-9719ddda.tar.gz",
+          "bytes": 5057877,
+          "sha256": "222c053d669795c2aaf8b846471d53f31c176288b7672805fe177a3e92efd04d"
+        },
+        "signature": "nVjit83wn95LH8x6x8TsR7HxPohrD7GBn0DpRwK+Jj1AeT2NRCPANLNT1vkWU1WABtEA4z7jRLpRq03hZfCMDA=="
+      },
+      "seed_base_runtime_id": "1.7.1-04276f68a-x64",
+      "baseline_installers": [
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart",
+          "id": 797853765,
+          "bytes": 1992295135,
+          "sha256": "1d8bb3b3e072594a25721fcfcabb816cf2835e453aff7b64217b1503a9937708"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart",
+          "id": 797858341,
+          "bytes": 1992295135,
+          "sha256": "34f4cf1b77b787c5509c3eacfdbb25e11490e447b49e26a1f2806a452bff7c26"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart",
+          "id": 797863363,
+          "bytes": 1992295135,
+          "sha256": "6791e71b31da36f86749fd186ba9092c6a45f64d6df0f24b17864a431403cd06"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart",
+          "id": 797868824,
+          "bytes": 85209762,
+          "sha256": "c2fec39b66c74bc5dd979947fc0793fe03e7ab30697f0990ef37fb5e09d91241"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.dmg",
+          "id": 797869497,
+          "bytes": 1992783938,
+          "sha256": "ea5b3f4bb868546ab54876bc955ff3fb0340b1c64ee968dcbfafa87bbed7f3bc"
+        }
+      ],
+      "baseline_release_id": 459762964,
+      "baseline_tag": "student-20261127-unified-9719ddda",
+      "delta": {
+        "formatVersion": 1,
+        "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+        "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+        "bytes": 13262916,
+        "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+      },
+      "default": {
+        "name": "qa-default-macos-x64-18c90d90.json"
+      },
+      "compatible": {
+        "name": "runtime-macos-x64-qa-18c90d90-base-346ca41274b3.json"
+      },
+      "fresh": {
+        "name": "qa-offline-macos-x64-18c90d90.json"
+      },
+      "manifests": {
+        "qa-default-macos-x64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-kaixin-20261122-textbook-interactive-3-macos-x64-universal",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-x64-base-ea7810f851a6",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "compatibleBaseManifests": [
+            {
+              "baseRuntimeId": "1.7.1-04276f68a-x64",
+              "file": "runtime-macos-x64-qa-18c90d90-base-346ca41274b3.json"
+            }
+          ],
+          "signature": "DuiKhGQjcDIpJW0ZUxRVwaWJ9EZKFy8y69dXiCAdVtaOR2Gi7jleShNBxVxmMdYvqgfFCd0AzzJ9wAcgbUOzBQ=="
+        },
+        "runtime-macos-x64-qa-18c90d90-base-346ca41274b3.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-x64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-x64-base-346ca41274b3",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "coreDelta": {
+            "formatVersion": 1,
+            "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+            "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+            "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+            "bytes": 13262916,
+            "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+          },
+          "signature": "kuKk0t/zVt2ZKyIBW2FmEzdt5ErL3GAtHZZfXF89Rq5vQRT7wwWiC2I3Dd5K2jtcwjsRsOeIETA0Ft1PIe1hAw=="
+        },
+        "qa-offline-macos-x64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-x64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-x64-offline-346ca41274b3",
+          "archive": "kaixin-offline-core-20261202-18c90d90.tar.gz",
+          "sha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "corePayloadSha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "signature": "tkdCj+WbBJHdJ/rFAEVHGhx0AZs3HG7A+YGvkBC3gHRhAcpLeOOzfJ1qgaPd37CzepScUVodOfuMsqDAnGjVAQ=="
+        }
+      }
+    },
+    "macos-arm64": {
+      "baseline_manifest": {
+        "formatVersion": 1,
+        "protocolVersion": 1,
+        "platform": "darwin",
+        "arch": "arm64",
+        "coreVersion": "1.7.1",
+        "commit": "9719dddaa36ae80261d676fb5914f2c48473061a",
+        "builtAt": 1795717620048,
+        "baseRuntimeId": "1.7.1-04276f68a-arm64",
+        "runtimeId": "1.7.1-kaixin-20261127-9719ddda-macos-arm64-base-33f13d78d5c7",
+        "archive": "kaixin-core-local-20261127-9719ddda.tar.gz",
+        "sha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "corePayloadSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "coreDelta": {
+          "formatVersion": 1,
+          "fromCoreSha256": "144ee153ddd8290d8e1dbd2caf343aeb3fe8e1ddaec4fa3a28257b226b33dfd3",
+          "toCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+          "archive": "delta-43dba66e-to-9719ddda.tar.gz",
+          "bytes": 5057877,
+          "sha256": "222c053d669795c2aaf8b846471d53f31c176288b7672805fe177a3e92efd04d"
+        },
+        "signature": "ORwyzyJXkEGawn68zIRMrZnC37SBjSMo1IWOu713z1lJSLG41YN6AfcyaV1/pGVK5bcXhUwPxcJtgTrM2jTrAw=="
+      },
+      "seed_base_runtime_id": "1.7.1-04276f68a-arm64",
+      "baseline_installers": [
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart",
+          "id": 797430849,
+          "bytes": 1992295135,
+          "sha256": "9fd14daf86d49e0a00a2b117d199d5c17319fe6d77341c4d0dac49f3f9a60f72"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart",
+          "id": 797435521,
+          "bytes": 1992295135,
+          "sha256": "3b63f9f656429f912b6b8b3bef5b96cc772ae47456cff33ed405d732c95c5ba3"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart",
+          "id": 797440094,
+          "bytes": 1992295135,
+          "sha256": "4ae14935a31e52e2c24b0f271099b48332622d0c2268ee3749b1e8721db1576e"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart",
+          "id": 797444547,
+          "bytes": 16037785,
+          "sha256": "a386a5921f5d94b560343fc3fb2d46b465d92e5307481c893df27b63dac80869"
+        },
+        {
+          "name": "Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.dmg",
+          "id": 797445198,
+          "bytes": 1992778599,
+          "sha256": "ae3dc623e6963322dd5212ad3a9c20f38d2201242acb200e479845a58d0b34a7"
+        }
+      ],
+      "baseline_release_id": 459762964,
+      "baseline_tag": "student-20261127-unified-9719ddda",
+      "delta": {
+        "formatVersion": 1,
+        "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+        "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+        "bytes": 13262916,
+        "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+      },
+      "default": {
+        "name": "qa-default-macos-arm64-18c90d90.json"
+      },
+      "compatible": {
+        "name": "runtime-macos-arm64-qa-18c90d90-base-33f13d78d5c7.json"
+      },
+      "fresh": {
+        "name": "qa-offline-macos-arm64-18c90d90.json"
+      },
+      "manifests": {
+        "qa-default-macos-arm64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "arm64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-kaixin-20261122-textbook-interactive-3-macos-arm64-universal",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-arm64-base-dae624a8268d",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "compatibleBaseManifests": [
+            {
+              "baseRuntimeId": "1.7.1-04276f68a-arm64",
+              "file": "runtime-macos-arm64-qa-18c90d90-base-33f13d78d5c7.json"
+            }
+          ],
+          "signature": "vV78gaA1K4Ob5dDB5CsqKxSjPNUyyWa9HAA+FknbIajuu9cGBeHgdUhKqlPXufbx3QUKdOrgSlmvPqwmroG0BQ=="
+        },
+        "runtime-macos-arm64-qa-18c90d90-base-33f13d78d5c7.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "arm64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-arm64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-arm64-base-33f13d78d5c7",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "coreDelta": {
+            "formatVersion": 1,
+            "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+            "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+            "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+            "bytes": 13262916,
+            "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+          },
+          "signature": "pr745MxxCTElTKmv/fYwttIVPlc6FwwzELqtYOTh7FkOqntxD5k0PS7rX9WvQpZqgkqROMqOwoyeHRWm2JvuCw=="
+        },
+        "qa-offline-macos-arm64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "darwin",
+          "arch": "arm64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-arm64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-macos-arm64-offline-33f13d78d5c7",
+          "archive": "kaixin-offline-core-20261202-18c90d90.tar.gz",
+          "sha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "corePayloadSha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "signature": "gf3qQ9qz7ZCAV8EbsOrc5mCnY9utQqmdkbKtatY8sbbNA/ixkZVFaIcHNMEenKlan0VS9yRL6fPO4c9AsBToBQ=="
+        }
+      }
+    },
+    "windows-x64": {
+      "baseline_manifest": {
+        "formatVersion": 1,
+        "protocolVersion": 1,
+        "platform": "win32",
+        "arch": "x64",
+        "coreVersion": "1.7.1",
+        "commit": "9719dddaa36ae80261d676fb5914f2c48473061a",
+        "builtAt": 1795717620048,
+        "baseRuntimeId": "1.7.1-04276f68a-x64",
+        "runtimeId": "1.7.1-kaixin-20261127-9719ddda-windows-x64-base-346ca41274b3",
+        "archive": "kaixin-core-local-20261127-9719ddda.tar.gz",
+        "sha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "corePayloadSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "coreDelta": {
+          "formatVersion": 1,
+          "fromCoreSha256": "144ee153ddd8290d8e1dbd2caf343aeb3fe8e1ddaec4fa3a28257b226b33dfd3",
+          "toCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+          "archive": "delta-43dba66e-to-9719ddda.tar.gz",
+          "bytes": 5057877,
+          "sha256": "222c053d669795c2aaf8b846471d53f31c176288b7672805fe177a3e92efd04d"
+        },
+        "signature": "sLtw0CRvPBompqnyejx6Ehx9P/iO/RNTboHBPa3hWEVadA+46ZivfmgenHE6qoDSXmgsWcSAglGjFnS29MhGAQ=="
+      },
+      "seed_base_runtime_id": "1.7.1-04276f68a-x64",
+      "baseline_installers": [
+        {
+          "name": "Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.001",
+          "bytes": 1992294400,
+          "sha256": "529ab17c901fd0efc15cd10cbdd7530e3356423cfbd0eae92859d226607501c6",
+          "id": 776311172,
+          "source_tag": "student-20261121-resource-5",
+          "source_release_id": 453846225
+        },
+        {
+          "name": "Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.002",
+          "bytes": 1992294400,
+          "sha256": "8ea3c897e0401228b517755c1e39dcc4071e38585eeed08aecd880ec5dea0142",
+          "id": 776313305,
+          "source_tag": "student-20261121-resource-5",
+          "source_release_id": 453846225
+        },
+        {
+          "name": "Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.003",
+          "bytes": 1992294400,
+          "sha256": "8ac6f062f60c88945cca94040b0ed085c18a6b4d62c9c5b7b21697b360ddf13d",
+          "id": 776315773,
+          "source_tag": "student-20261121-resource-5",
+          "source_release_id": 453846225
+        },
+        {
+          "name": "Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.004",
+          "bytes": 1005564586,
+          "sha256": "8fd3f08fc3cccc5f751d508bb197de53cd24bbc2f03561171416cf186c6c1034",
+          "id": 776318399,
+          "source_tag": "student-20261121-resource-5",
+          "source_release_id": 453846225
+        },
+        {
+          "name": "Kaixin-Super-Scholar-Windows-v1.7.1-Setup.exe",
+          "id": 797450322,
+          "bytes": 1071805608,
+          "sha256": "195e212f553455c9c33cde6c7c0618ca6d67d2b920f57d1e7a5e6e781bc84ac0"
+        }
+      ],
+      "baseline_release_id": 459762964,
+      "baseline_tag": "student-20261127-unified-9719ddda",
+      "delta": {
+        "formatVersion": 1,
+        "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+        "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+        "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+        "bytes": 13262916,
+        "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+      },
+      "default": {
+        "name": "qa-default-windows-x64-18c90d90.json"
+      },
+      "compatible": {
+        "name": "runtime-windows-x64-qa-18c90d90-base-346ca41274b3.json"
+      },
+      "fresh": {
+        "name": "qa-offline-windows-x64-18c90d90.json"
+      },
+      "manifests": {
+        "qa-default-windows-x64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "win32",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-kaixin-20261122-textbook-interactive-3-windows-x64-universal",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-windows-x64-base-317a2e477de5",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "compatibleBaseManifests": [
+            {
+              "baseRuntimeId": "1.7.1-04276f68a-x64",
+              "file": "runtime-windows-x64-qa-18c90d90-base-346ca41274b3.json"
+            }
+          ],
+          "signature": "CMoz3OZdGjXGj7cz+YanodkV9wHIEvcRXaVh6kyPB5fIEyhs31RWyhfgAkvDO+evm6XojabB/4ExFWGE/ZiyBw=="
+        },
+        "runtime-windows-x64-qa-18c90d90-base-346ca41274b3.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "win32",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-x64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-windows-x64-base-346ca41274b3",
+          "archive": "kaixin-core-local-20261202-18c90d90.tar.gz",
+          "sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "corePayloadSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+          "coreDelta": {
+            "formatVersion": 1,
+            "fromCoreSha256": "e517982cae314db9a9cf3689b7b3de2dbcda98d69e50eab08d3d27cd375119b0",
+            "toCoreSha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+            "archive": "delta-9719ddda-to-18c90d90.tar.gz",
+            "bytes": 13262916,
+            "sha256": "e6d734b6b11f22b4952be4dff0e1415f10edde146b31f0ab0b6115fbba98d7b6"
+          },
+          "signature": "+Q3X4fKVFhLlYC60YRxn14KD5x2duVhHS1LdtJDll0G9dy7o1oRB9PDPQDXU6e4UGYeQKpiviu97tbOk2FdgCA=="
+        },
+        "qa-offline-windows-x64-18c90d90.json": {
+          "formatVersion": 1,
+          "protocolVersion": 1,
+          "platform": "win32",
+          "arch": "x64",
+          "coreVersion": "1.7.1",
+          "commit": "18c90d9029238758429e22f30d586766244dedf0",
+          "builtAt": 1796198604344,
+          "baseRuntimeId": "1.7.1-04276f68a-x64",
+          "runtimeId": "1.7.1-kaixin-20261202-18c90d90-windows-x64-offline-346ca41274b3",
+          "archive": "kaixin-offline-core-20261202-18c90d90.tar.gz",
+          "sha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "corePayloadSha256": "247e106cc1ff80bf76a0ec7f1196e75607383bf2153890ebe4cbe0651bbe7f95",
+          "signature": "larQOX2HJp9WrK/kGevNu7ptyLkXjOCNCG30LiCR2iJByL8DQVTB0g0Ce6riSSjjIaXvQTuVzpHYYbfqj0RuDw=="
+        }
+      }
+    }
+  }
+}
