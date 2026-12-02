@@ -1,0 +1,64 @@
+{
+  "explicit_release_ready": true,
+  "source_commit": "18c90d9029238758429e22f30d586766244dedf0",
+  "core_sha256": "d764ca7dea957db8bfa77314f01b4c099e2c674bb6c0fc86121cc5e23fad94a4",
+  "draft_id": 465978095,
+  "native": {
+    "macos-x64": {
+      "artifact_id": 15590694433,
+      "run_id": 46849328711,
+      "workflow_sha": "8ca297db245b41fed01496c3714b1a145b2001cc",
+      "native-acceptance.json": "293a2fad9357909a124d27a5d67a691ce35486b1e521bc6e8a2040409b0ac0ee",
+      "retained-native-media.json": "7911bc206230dc235a8fb5955563120c90bc0ff454e02fee8d43237710f8498b"
+    },
+    "macos-arm64": {
+      "artifact_id": 15586065055,
+      "run_id": 46837973780,
+      "workflow_sha": "588b20aeacb137749b5973fd8a74f0ba054ef16e",
+      "native-acceptance.json": "acd48febe0422348b7d06769ea2c21b88b5be960bbd57071d20e4a87f02a6c1a",
+      "retained-native-media.json": "c0e81311254a884120cdac429fb67d6c931a74d8ad4969c903d1e7c032501928"
+    },
+    "windows-x64": {
+      "artifact_id": 15584601295,
+      "run_id": 46837973780,
+      "workflow_sha": "588b20aeacb137749b5973fd8a74f0ba054ef16e",
+      "native-acceptance.json": "9e4896d4dedaf4cd9dae41df0d3c753f742cd95247ad11899e9d28f1a5521d01",
+      "retained-native-media.json": "5eda681d45ed504539e789a56c770b707df693ccf530ae21c36d2ef5c1911e7d"
+    }
+  },
+  "bridges": {
+    "macos-x64": {
+      "artifact_id": 15582389828,
+      "run_id": 46838244610,
+      "workflow_sha": "4debdd251d114f172e398f66adca0b4a0a0c1097",
+      "bridge-acceptance.json": "14291f87f43786c44f6174b1efcd74c00c63f209667f727a540cf894f312f47b"
+    },
+    "macos-arm64": {
+      "artifact_id": 15584490401,
+      "run_id": 46838244610,
+      "workflow_sha": "4debdd251d114f172e398f66adca0b4a0a0c1097",
+      "bridge-acceptance.json": "59f793aaf36816a175bfe339889caa47b24e0a3b2ec56f2c342cbdb558e258e7"
+    },
+    "windows-x64": {
+      "artifact_id": 15582593862,
+      "run_id": 46838244610,
+      "workflow_sha": "4debdd251d114f172e398f66adca0b4a0a0c1097",
+      "bridge-acceptance.json": "debcfb93a0dcc4e5271e9f1b15e4de1842c86b243ae6cdac653af0bfb39b4f42"
+    }
+  },
+  "cos_stable_passed": true,
+  "cos_stable": {
+    "runtime-macos-x64.json": {
+      "bytes": 6062,
+      "sha256": "b92ea5045e4d35a3157ec61969b541d39ffa0a3e1ea838815ea77ad31ff70ae4"
+    },
+    "runtime-macos-arm64.json": {
+      "bytes": 6023,
+      "sha256": "61e47b2e27e2f97f45061deff209f63cd9cf1d7595285ebb62f7b9e35883dfa0"
+    },
+    "runtime-windows-x64.json": {
+      "bytes": 6016,
+      "sha256": "f958baa9957b496b106824a59702725bd5010ae8b74015fc6500f7771eea9170"
+    }
+  }
+}
