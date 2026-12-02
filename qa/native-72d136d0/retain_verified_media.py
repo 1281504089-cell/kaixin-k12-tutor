@@ -90,10 +90,12 @@ def upload_one(release, asset, pathname):
 
 def pinned_draft():
     release, assets=draft(LOCK)
-    expected=LOCK['offline_core']
-    staged=assets.get(expected['name'])
-    assert release['draft'] is True and staged is not None
-    assert (staged['state'],staged['size'],staged['digest'])==('uploaded',expected['bytes'],'sha256:'+expected['sha256'])
+    assert release['draft'] is True
+    offline=LOCK['offline_core']
+    entries=[offline] if assets.get(offline['name'],{}).get('state')=='uploaded' else LOCK['offline_core_parts']
+    for expected in entries:
+        staged=assets[expected['name']]
+        assert (staged['state'],staged['size'],staged['digest'])==('uploaded',expected['bytes'],'sha256:'+expected['sha256'])
     return release,assets
 
 

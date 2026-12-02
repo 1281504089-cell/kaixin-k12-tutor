@@ -238,24 +238,44 @@ def main():
                              'prior_media_bytes':input_bytes,'sequential_cleanup':True})
     if free < wait_for_space:
         raise RuntimeError(f'Scratch needs {wait_for_space} bytes for the verified inputs; this runner has {free}')
-    locked_assets = [LOCK['offline_core'], {**row['delta'],'name':row['delta']['archive']}]
+    offline = LOCK['offline_core']
+    delta_asset = {**row['delta'],'name':row['delta']['archive']}
+    parts = LOCK['offline_core_parts']
+
+    def ready(asset, expected):
+        if not asset or asset['state'] != 'uploaded' or not asset['digest']:
+            return False
+        assert (asset['size'],asset['digest'])==(expected['bytes'],'sha256:'+expected['sha256']),expected['name']
+        return True
 
     def ready_to_download():
         release, assets = draft(LOCK)
         assert release['draft'] and release['name']==LOCK['draft_title']
         assert os.environ['GITHUB_REF']=='refs/heads/'+LOCK['draft_branch']
-        print(f'Private QA draft ID {release["id"]}, target {release["target_commitish"]}', flush=True)
-        for item in locked_assets:
-            observed = assets.get(item['name'])
-            if not observed or observed['state']!='uploaded' or not observed['digest']:
-                time.sleep(14)
-                return None
-            assert (observed['size'],observed['digest'])==(item['bytes'],'sha256:'+item['sha256']),item['name']
-        return release,assets
+        offline_assets = [offline] if ready(assets.get(offline['name']),offline) else parts
+        wanted = [delta_asset,*offline_assets]
+        ready_count = sum(ready(assets.get(item['name']),item) for item in wanted)
+        print(f'QA draft {release["id"]}: {ready_count} of {len(wanted)} locked uploads are ready', flush=True)
+        if ready_count != len(wanted):
+            time.sleep(19)
+            return None
+        return release,assets,offline_assets
 
-    release, assets = poll(ready_to_download, 2700, 'Candidate archive upload did not complete')
-    receipts = [pinned_draft_asset(assets, asset, work/asset['name']) for asset in locked_assets]
-    write(output/'draft-readback.json', {'release_id':release['id'],'assets':receipts})
+    release, assets, offline_assets = poll(ready_to_download, 3300, 'Candidate archive upload did not complete')
+    receipts = [pinned_draft_asset(assets,delta_asset,work/delta_asset['name'])]
+    full_archive = work/offline['name']
+    if offline_assets == [offline]:
+        receipts.append(pinned_draft_asset(assets,offline,full_archive))
+    else:
+        with full_archive.open('xb') as sink:
+            for item in offline_assets:
+                part = work/item['name']
+                receipts.append(pinned_draft_asset(assets,item,part))
+                with part.open('rb') as body:
+                    shutil.copyfileobj(body,sink,1024**2)
+                part.unlink()
+    assert (full_archive.stat().st_size,sha(full_archive))==(offline['bytes'],offline['sha256'])
+    write(output/'draft-readback.json', {'release_id':release['id'],'assets':receipts,'verified_offline':offline})
     for name, manifest in row['manifests'].items():
         write(work/name,manifest)
     if args.downloads_only:
