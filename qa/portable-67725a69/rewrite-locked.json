@@ -1,0 +1,26 @@
+{
+  "commit": "67725a693bd5e9c99cc01b4028ba7e6191d59f37",
+  "tree": "8918d613ba07cfee9cbb99fca408eebebb279e55",
+  "books": {
+    "数学大通关核心母题57招.pdf": "c4f41c61659aaffe1be9315b9dcc513698e6db10447b023b3e2e4657c4a0279d",
+    "孟帝数学中考手写笔记.pdf": "85594f4e402052b58e5c129a4efdb94e16ae751501fdaffee6cc365a543ffb76",
+    "数学大通关初中必会112个考点(1).pdf": "b4e421fa6198e51606d8344b7b49b9cac26639e7bb85089d0952bef0a0d294ae"
+  },
+  "previous": {
+    "update": {
+      "name": "kaixin-core-local-20261202-72d136d0.tar.gz",
+      "bytes": 913679596,
+      "sha256": "c336de8369f30f9f813ac4cc51c0c5e76aaeb9c99e5255ea1755077332e73f6d"
+    },
+    "offline": {
+      "name": "kaixin-offline-core-20261202-72d136d0.tar.gz",
+      "bytes": 1157654389,
+      "sha256": "3603f842ec64b337f63d91629247c1f811a10483d1dbf4152d73af5489ee19c6"
+    }
+  },
+  "replacements": {
+    "BUILD_COMMIT": "365b72fb5c80c3f708cc663068a8a98c19e7c2f7632830d726949062676759be",
+    "core/deeptutor/services/student_learning/bundled_materials.py": "d768717b64a285e334628e7d96ff6ecafcd236207d6a1ae69086cc21ea145415",
+    "launcher/manifest.json": "97616e366b189351eb7badb540b9a1f567f9984515600649f15782b9e9fa4d62"
+  }
+}

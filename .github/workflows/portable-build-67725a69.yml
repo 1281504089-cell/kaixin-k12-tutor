@@ -1,0 +1,29 @@
+name: 67725a69 private installer rebuild
+on:
+  push:
+    branches: [codex/desktop-native-qa-67725a69]
+    paths: [".github/workflows/portable-build-67725a69.yml", "qa/portable-67725a69/**"]
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-67725a69'
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [update, offline]
+    runs-on: macos-15-intel
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify prior bytes and rebuild the private candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        shell: bash
+        run: python -u qa/portable-67725a69/build.py "${{ matrix.kind }}"
