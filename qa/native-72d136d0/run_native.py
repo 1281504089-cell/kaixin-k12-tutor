@@ -248,43 +248,61 @@ def main():
         assert (asset['size'],asset['digest'])==(expected['bytes'],'sha256:'+expected['sha256']),expected['name']
         return True
 
-    def ready_to_download():
+    def locked_draft():
         release, assets = draft(LOCK)
         assert release['draft'] and release['name']==LOCK['draft_title']
         assert os.environ['GITHUB_REF']=='refs/heads/'+LOCK['draft_branch']
-        offline_assets = [offline] if ready(assets.get(offline['name']),offline) else parts
-        wanted = [delta_asset,*offline_assets]
-        ready_count = sum(ready(assets.get(item['name']),item) for item in wanted)
-        print(f'QA draft {release["id"]}: {ready_count} of {len(wanted)} locked uploads are ready', flush=True)
-        if ready_count != len(wanted):
-            time.sleep(19)
-            return None
-        return release,assets,offline_assets
+        return release,assets
 
-    release, assets, offline_assets = poll(ready_to_download, 3300, 'Candidate archive upload did not complete')
-    receipts = [pinned_draft_asset(assets,delta_asset,work/delta_asset['name'])]
-    full_archive = work/offline['name']
-    if offline_assets == [offline]:
-        receipts.append(pinned_draft_asset(assets,offline,full_archive))
-    else:
-        with full_archive.open('xb') as sink:
-            for item in offline_assets:
-                part = work/item['name']
-                receipts.append(pinned_draft_asset(assets,item,part))
-                with part.open('rb') as body:
-                    shutil.copyfileobj(body,sink,1024**2)
-                part.unlink()
-    assert (full_archive.stat().st_size,sha(full_archive))==(offline['bytes'],offline['sha256'])
-    write(output/'draft-readback.json', {'release_id':release['id'],'assets':receipts,'verified_offline':offline})
+    def ready_delta():
+        release,assets=locked_draft()
+        if ready(assets.get(delta_asset['name']),delta_asset):
+            return release,assets
+        time.sleep(15)
+
+    release, assets = poll(ready_delta, 600, 'The signed upgrade delta is unavailable')
+    release_id=release['id']
+    receipts=[pinned_draft_asset(assets,delta_asset,work/delta_asset['name'])]
+    write(output/'draft-delta-readback.json', {'release_id':release_id,'assets':receipts})
+    print(f'QA draft {release_id}: the exact signed upgrade delta is verified', flush=True)
+
+    def receive_offline_archive():
+        def ready_to_download():
+            release, assets = locked_draft()
+            assert release['id']==release_id
+            wanted = [offline] if ready(assets.get(offline['name']),offline) else parts
+            ready_count = sum(ready(assets.get(item['name']),item) for item in wanted)
+            print(f'QA draft {release_id}: {ready_count} of {len(wanted)} locked offline uploads are ready', flush=True)
+            if ready_count != len(wanted):
+                time.sleep(29)
+                return None
+            return assets,wanted
+
+        assets, offline_assets = poll(ready_to_download, 7200, 'Offline installer archive upload did not complete')
+        full_archive=work/offline['name']
+        if offline_assets == [offline]:
+            receipts.append(pinned_draft_asset(assets,offline,full_archive))
+        else:
+            with full_archive.open('xb') as sink:
+                for item in offline_assets:
+                    part=work/item['name']
+                    receipts.append(pinned_draft_asset(assets,item,part))
+                    with part.open('rb') as body:
+                        shutil.copyfileobj(body,sink,1024**2)
+                    part.unlink()
+        assert (full_archive.stat().st_size,sha(full_archive))==(offline['bytes'],offline['sha256'])
+        write(output/'draft-readback.json', {'release_id':release_id,'assets':receipts,'verified_offline':offline})
+
     for name, manifest in row['manifests'].items():
         write(work/name,manifest)
     if args.downloads_only:
+        receive_offline_archive()
         return
     downloads = work/'public-installers'
     evidence = historical_installers(row, downloads)
     write(output/'published-previous-installers.json',evidence)
-    # No release API calls after this point. Keep the repository token out of app/runtime processes.
-    os.environ.pop('GH_TOKEN',None)
+    # The updater, package and student processes never inherit a repository token.
+    draft_credential=os.environ.pop('GH_TOKEN')
     os.environ.pop('GITHUB_TOKEN',None)
     old_install = work/'installed-previous'
     resources, app = install_native(target, downloads, old_install)
@@ -332,6 +350,12 @@ def main():
     recovered=recover(app,profile,old,output)
     write(output/'recovery.json',recovered)
     shutil.rmtree(profile)
+    print('Native signed update, restart and rollback verified before offline media preparation',flush=True)
+    try:
+        os.environ['GH_TOKEN']=draft_credential
+        receive_offline_archive()
+    finally:
+        os.environ.pop('GH_TOKEN',None)
     if split_rows:
         with seed_archive.open('rb') as stream:
             for item in split_rows:

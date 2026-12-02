@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: scholar-72d136d0-native-acceptance
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   native:
     if: github.ref == 'refs/heads/codex/desktop-native-qa-72d136d0'
