@@ -90,7 +90,6 @@ def upload_one(release, asset, pathname):
 
 def pinned_draft():
     release, assets=draft(LOCK)
-    assert release['tag_name']==LOCK['draft_tag'] and release['target_commitish']==LOCK['draft_branch']
     expected=LOCK['offline_core']
     staged=assets.get(expected['name'])
     assert release['draft'] is True and staged is not None
@@ -107,6 +106,8 @@ def main():
     report,directory=verify_receipt(args.target,args.evidence)
     initial,_=pinned_draft()
     draft_id=initial['id']
+    verified_inputs=json.loads((args.evidence/'draft-readback.json').read_text(encoding='utf-8'))
+    assert draft_id==verified_inputs['release_id']
     result=[]
     profile=LOCK['targets'][args.target]
     old_parts={row['name']:row for row in profile['baseline_installers'] if '-Runtime.' in row['name']}

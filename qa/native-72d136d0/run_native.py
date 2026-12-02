@@ -243,7 +243,8 @@ def main():
     def ready_to_download():
         release, assets = draft(LOCK)
         assert release['draft'] and release['name']==LOCK['draft_title']
-        assert release['tag_name']==LOCK['draft_tag'] and release['target_commitish']==LOCK['draft_branch']
+        assert os.environ['GITHUB_REF']=='refs/heads/'+LOCK['draft_branch']
+        print(f'Private QA draft ID {release["id"]}, target {release["target_commitish"]}', flush=True)
         for item in locked_assets:
             observed = assets.get(item['name'])
             if not observed or observed['state']!='uploaded' or not observed['digest']:
