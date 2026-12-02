@@ -1,0 +1,33 @@
+diff --git a/deeptutor/services/student_learning/question_grounding.py b/deeptutor/services/student_learning/question_grounding.py
+index f916e190..884beb18 100644
+--- a/deeptutor/services/student_learning/question_grounding.py
++++ b/deeptutor/services/student_learning/question_grounding.py
+@@ -209,14 +209,15 @@ _FORMAT_ONLY = re.compile(r"(?:(?:请|我想|想|只要|要|只出|出|给我|
+                           r"(?:单项选择|多项选择|选择|填空|判断|计算|应用|证明)题")
+ _PRACTICE_FORMAT = re.compile(
+     r"(?:的\s*|(?:[一二两三四五六七八九十\d几]+\s*道|(?:出|来|找|换)\s*个?)\s*"
+-    r"|(?=(?:单项选择|多项选择|选择|填空|判断|计算|应用|证明)题))"
++    r"|(?=(?:单项选择|多项选择|单选|多选|选择|填空|判断|计算|应用|证明)原?题))"
+     r"(?:(?:基础|简单|入门|进阶|稍难|提高)(?:的)?\s*)?"
+-    r"(单项选择|多项选择|选择|填空|判断|计算|应用|证明)(?:题|(?=\s*$))"
++    r"(单项选择|多项选择|单选|多选|选择|填空|判断|计算|应用|证明)(?:原?题|(?=\s*$))"
+ )
+ 
+ def _practice_format(text: str) -> re.Match[str] | None:
+     for match in _PRACTICE_FORMAT.finditer(text):
+-        if match[1] != "选择" or not text[:match.start(1)].rstrip().endswith("自然"):
++        if match[1] != "选择" or (not text[:match.start(1)].rstrip().endswith("自然")
++                and not match[0].endswith("选择原题")):
+             return match
+     return None
+ 
+@@ -633,7 +634,8 @@ def practice_goal(context) -> PracticeGoal:
+                 break
+         if difficulty:
+             break
+-    goal = PracticeGoal(text, subject, grade, fmt[1] if fmt else "选择" if checkpoint else "", difficulty or ("基础" if preview else ""),
++    question_format = {"单选": "单项选择", "多选": "多项选择"}.get(fmt[1], fmt[1]) if fmt else "选择" if checkpoint else ""
++    goal = PracticeGoal(text, subject, grade, question_format, difficulty or ("基础" if preview else ""),
+                         any_topic, tuple(dict.fromkeys(refs))[:32],
+                         request if (current and not from_clarification) or only_originals(context) or re.search(r"改从|改用|只用", request) else prior_scope or prior_request,
+                         choices, preview, number if not numbered_topic else "")

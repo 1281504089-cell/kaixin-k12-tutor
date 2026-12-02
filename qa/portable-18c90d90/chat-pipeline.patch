@@ -1,0 +1,82 @@
+diff --git a/deeptutor/agents/chat/agentic_pipeline.py b/deeptutor/agents/chat/agentic_pipeline.py
+index d003aea6..ed1129b9 100644
+--- a/deeptutor/agents/chat/agentic_pipeline.py
++++ b/deeptutor/agents/chat/agentic_pipeline.py
+@@ -941,7 +941,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+     async def _dispatch_tool_calls(self, *, tool_calls, context, stream, iteration_index, stage="exploring"):
+         if context.extension_state.get("study_quiz", {}).get("verified_original_answers"):
+             return _DispatchOutcome(tool_messages=[
+-                {"role": "tool", "tool_call_id": call["id"], "content": "学生已经交卷，只需批改当前原题。"}
++                {"role": "tool", "tool_call_id": call["id"], "content": "学生已经交卷，只需批改已展示的这道题。"}
+                 for call in tool_calls
+             ])
+         figure_state = context.extension_state.get("math_diagram", {})
+@@ -1356,7 +1356,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+             return ""
+         if quiz.get("verified_original_card_shown") and answers:
+             quiz["verified_original_answers"] = answers
+-            return "批改这一道已展示的原题，解释作答的关键理由，然后结束。"
++            return "批改这一道已展示的题，解释作答的关键理由，然后结束。"
+         text = '\n'.join([reply_text or '', *(item.get('text', '') for item in answers or [])]).strip()
+         prior = {'role': 'user', 'content': student_request(context)}
+         reply = replace(context, user_message=text, raw_user_message=text,
+@@ -1431,7 +1431,8 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+         )
+         from deeptutor.services.student_learning.reference_task_policy import reference_task_policy
+         from deeptutor.services.student_learning.study_quiz import (
+-            alternative_notice, bank_original, choice_adaptation_required, exercise_origin, exercise_origin_required, has_choice_options, practice_figure_ready,
++            alternative_notice, authored_single_practice_card, bank_original, choice_adaptation_required, exercise_origin,
++            exercise_origin_required, has_choice_options, practice_figure_ready,
+             plain_practice_stems, practice_figure_required, repeated_practice, replying_to_incomplete_lookup,
+             reviewed_practice_sections, standalone_practice,
+             verified_single_bank_card,
+@@ -1712,6 +1713,8 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                     await stream.content(answer, source=self.event_source, stage=self.event_stage)
+                     return await emit_capability_result(stream, {"response": answer, "metadata": {"model_calls": 0}},
+                                                         source=self.event_source)
++        card = None
++        prepared = ""
+         if uses_resource_priority(context) and reference_task_policy(context).mode == "question_generation":
+             from deeptutor.services.student_learning.textbook_grounding import INCOMPLETE_RESOURCE_LOOKUP
+ 
+@@ -1734,8 +1737,11 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                 await stream.content(answer, source=self.event_source, stage=self.event_stage)
+                 return await emit_capability_result(stream, {"response": answer, "metadata": {"model_calls": 0}},
+                                                     source=self.event_source, usage=getattr(self, "_usage", None))
+-            if (callable(context.runtime.wait_for_user_reply) and "ask_user" in self._compose_enabled_tools(context)
+-                    and (card := verified_single_bank_card(context))):
++            card = verified_single_bank_card(context)
++        if callable(context.runtime.wait_for_user_reply) and "ask_user" in self._compose_enabled_tools(context):
++            if desktop and not card:
++                card = await authored_single_practice_card(context, self._current_request_config(), self.usage)
++            if card:
+                 from deeptutor.agents._shared.capability_result import emit_capability_result
+ 
+                 async with stream.stage(self.event_stage, source=self.event_source):
+@@ -1759,7 +1765,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                                       if item.get("tool_call_id") == dispatch.pause_tool_call_id), "")
+                         state = context.extension("question_sources")
+                         if answers := quiz.get("verified_original_answers"):
+-                            state["prepared_seed"] = "本轮已完成出题。所展示的原题和学生提交的作答如下。\n" + json.dumps(
++                            state["prepared_seed"] = "本轮已完成出题。所展示的题目和学生提交的作答如下。\n" + json.dumps(
+                                 {"questions": card["questions"], "answers": answers}, ensure_ascii=False,
+                             )
+                             feedback_request = "请批改我刚提交的这一道题，说明选项正误及关键依据。"
+@@ -1767,7 +1773,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                         else:
+                             state["prepared_seed"] = (
+                                 state.get("prepared_seed", prepared)
+-                                + "\n\n系统已经展示上面的原题卡。按学生刚才的答复继续，不重复发题。\n" + reply
++                                + "\n\n系统已经展示题卡。按学生刚才的答复继续，不重复发题。\n" + reply
+                             )
+         # The sidecar belongs to this invocation, never a selected UI chat.
+         related = {"active": True, "task": None}
+@@ -2013,7 +2019,7 @@ class AgenticChatPipeline(AgenticLoopPipeline):
+                 "[Runtime context: active_experiment]\n" + experiment_reading
+             )
+         if context.extension_state.get("study_quiz", {}).get("verified_original_answers"):
+-            return (f"{prompt}\n\n本轮出题已经完成，学生已提交作答。用已核对的原题题干、选项及实际提交内容批改，"
++            return (f"{prompt}\n\n本轮出题已经完成，学生已提交作答。用已展示的题干、选项及实际提交内容批改，"
+                     "说明正误与关键依据。只完成这道题的反馈。继续练习等学生下一条提出。")
+         surface = context.active_capability or self.workspace_namespace
+         if (os.environ.get("DEEPTUTOR_ELECTRON_EXECUTABLE")

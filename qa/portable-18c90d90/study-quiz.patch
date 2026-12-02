@@ -1,0 +1,116 @@
+diff --git a/deeptutor/services/student_learning/study_quiz.py b/deeptutor/services/student_learning/study_quiz.py
+index b86ba9ef..52b39dfc 100644
+--- a/deeptutor/services/student_learning/study_quiz.py
++++ b/deeptutor/services/student_learning/study_quiz.py
+@@ -2,6 +2,8 @@
+ 
+ from __future__ import annotations
+ 
++import asyncio
++import json
+ import re
+ import unicodedata
+ from dataclasses import replace
+@@ -41,6 +43,7 @@ _EARLY = re.compile(r"没(?:弄|听|搞|学|看|明白)?懂|还不(?:会|明白|
+ _ONE_QUESTION = re.compile(r"(?:出|来|找|选|挑|给(?:我)?|做|试|练)\s*"
+                           r"(?:[一1]?\s*[道个][^题，。！？\n]{0,24}题|[一1]\s*题)")
+ _BUDGET = 24
++_CHOICE_FORMATS = {"选择", "单项选择", "多项选择"}
+ 
+ 
+ def fixed_checkpoint(context) -> bool:
+@@ -380,6 +383,81 @@ def verified_single_bank_card(context):
+     }
+ 
+ 
++async def authored_single_practice_card(context, config, usage):
++    """Generate an exercise in card format once the source search has settled."""
++    from deeptutor.services.llm.provider_factory import get_runtime_provider
++    from deeptutor.services.llm.types import finish_was_truncated
++    from deeptutor.tools.ask_user import build_ask_user_payload
++
++    from .question_grounding import _grounded_topic, only_originals, practice_goal
++    from .reference_task_policy import student_request
++
++    state = context.extension("question_sources")
++    fallback = requested_source_original_fallback(context)
++    if (state.get("desktop_practice_decision") != "confirmed"
++            or not (fallback or state.get("practice_source_mode") == "auto" and _one_question_requested(context)
++             and not only_originals(context)) or not (state.get("complete_no_match") or state.get("quick_lookup_expired"))
++            or not standalone_practice(context) or practice_card_declined(context) or practice_figure_required(context)
++            or state.get("exercise_candidates") or state.get("original_only_no_match") or state.get("practice_notice")):
++        return None
++    goal = practice_goal(context)
++    topic = goal.query
++    if fallback and not state.get("semantic_topic_selected"):
++        topic = _grounded_topic(context, state.get("practice_topic_quote") or state.get("practice_topic"),
++                                allow_history=state.get("topic_from_history") or state.get("exercise_action"))
++    if not topic or goal.choices:
++        return None
++    choice = goal.question_format in _CHOICE_FORMATS
++    prompt = (
++        "根据已确认的练习考点，编写一道能够直接作答的新题。应用已经确认现在交付原创题，"
++        "并负责说明查找结果。保留考点、题型、题设要求和用语。"
++        "题干要有全部已知条件，不引用未给出的图，不写答案、提示、资料查找经过或选题建议。"
++        '只返回 JSON 对象 {"prompt":"完整题干","options":["选项一","选项二"],"multi_select":false}。'
++        "选择题给出至少两个相异选项，核对正确答案唯一，多选按实际题型。自由作答令 options 为空。"
++    )
++    specification = {"topic": topic, "format": goal.question_format, "difficulty": goal.difficulty,
++                     "grade": goal.grade, "language": context.language,
++                     "earlier_questions": list(recent_stems(context))[-6:]}
++    if not fallback:
++        specification["request"] = student_request(context)
++    details = json.dumps(specification, ensure_ascii=False)
++    for _ in range(2):
++        try:
++            async with asyncio.timeout(24):
++                reply = await get_runtime_provider(config).chat_stream_with_retry(
++                    messages=[{"role": "system", "content": prompt}, {"role": "user", "content": details}],
++                    model=config.model, reasoning_effort=config.reasoning_effort,
++                    response_format={"type": "json_object"}, max_tokens=2600, retry_delays=[],
++                    allow_image_fallback=False,
++                )
++        except Exception:
++            return None
++        if reply.usage and usage is not None:
++            usage.add_from_response(reply.usage, model=config.model, provider=config.provider_name)
++        if reply.finish_reason == "error" or finish_was_truncated(reply.finish_reason):
++            continue
++        try:
++            question = json.loads(reply.content or "")
++        except (TypeError, ValueError):
++            continue
++        if (not isinstance(question, dict) or not isinstance(question.get("prompt"), str)
++                or not isinstance(question.get("options"), list)
++                or any(not isinstance(label, str) for label in question["options"])):
++            continue
++        options = question["options"]
++        if choice and not 2 <= len({normalized_stem(label) for label in options} - {""}) == len(options) <= 8:
++            continue
++        card = {"purpose": "exercise", "questions": [{
++            "prompt": question["prompt"], "options": options,
++            "multi_select": goal.question_format == "多项选择" or (goal.question_format != "单项选择"
++                and question.get("multi_select") is True),
++        }]}
++        payload, _ = build_ask_user_payload(questions=card["questions"], exercise=True)
++        if payload and not validate_quiz_card(context, payload.questions, preflight=True):
++            return card
++    return None
++
++
+ def _bank_card_stem(stem, options):
+     if not options:
+         return stem
+@@ -638,6 +716,12 @@ def validate_quiz_card(context, questions, *, preflight=False) -> str:
+         return "这道题需要改编成选择题。核对答案后，通过 ask_user 提交题干、原件链接和至少两个可区分的选项。"
+     state = context.extension("study_quiz")
+     original_fallback = requested_source_original_fallback(context)
++    if original_fallback or sources.get("ready_single_card"):
++        from .question_grounding import practice_goal
++
++        if practice_goal(context).question_format in _CHOICE_FORMATS and any(
++                len({normalized_stem(option.label) for option in question.options} - {""}) < 2 for question in questions):
++            return "请提交一道完整选择题，包含可以实际选择的、彼此不同的选项。题干里不放查找说明、答案或许可询问。"
+     if original_fallback and len(questions) > 1:
+         return "指定资料未能提供合适的原题。请只交付一道同考点的原创题。"
+     if (original_fallback and not practice_figure_required(context)

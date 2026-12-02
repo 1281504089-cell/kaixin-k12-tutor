@@ -1,0 +1,24 @@
+{
+  "previous": {
+    "update": {
+      "name": "kaixin-core-local-20261202-68a6da7e.tar.gz",
+      "bytes": 913683679,
+      "sha256": "046617cde9b1ded7d3fe28968b071c5ebce0d7db9fd9e99ba8200b9c3a3382df"
+    },
+    "offline": {
+      "name": "kaixin-offline-core-20261202-68a6da7e.tar.gz",
+      "bytes": 1157656467,
+      "sha256": "62a756637a86ed16d3d03f513dd976ba383782037536c180e46ea6f1318c2b33"
+    }
+  },
+  "commit": "18c90d9029238758429e22f30d586766244dedf0",
+  "tree": "432df5e6c58337a35634ac2fd9137c0344de2c50",
+  "books": {},
+  "replacements": {
+    "BUILD_COMMIT": "bc4b26235fb2da307e58856900b7015836f93d6b3e6439a33aae9d503b750cd2",
+    "launcher/manifest.json": "9787b3c315f9c8c92e8e26d103d579b25be75048afa10b969a0eddb178207419",
+    "core/deeptutor/agents/chat/agentic_pipeline.py": "ba5692fa592fca254cb7b10a36df29ee645883eb50c97ce3151e7dfab220d8e5",
+    "core/deeptutor/services/student_learning/question_grounding.py": "8f9aa25a2823e5c866683b32ee3797f2eef3924d7e13130a8cb55de790b9570f",
+    "core/deeptutor/services/student_learning/study_quiz.py": "b62673880ef84c2c4095374b2b6aa97d0e2eceed12fe96bb713ab58d16119030"
+  }
+}
