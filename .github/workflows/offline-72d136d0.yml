@@ -1,0 +1,29 @@
+name: 72d136d0 private installer transfer
+on:
+  push:
+    branches: [codex/desktop-native-qa-72d136d0]
+    paths: [".github/workflows/offline-72d136d0.yml", "qa/offline-72d136d0/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-72d136d0-private-transfer
+  cancel-in-progress: true
+jobs:
+  rebuild:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-72d136d0'
+    runs-on: macos-15-intel
+    timeout-minutes: 185
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify each private attachment, rebuild and verify the complete offline archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KX_SCHOLAR_PRIVATE_LAYER: ${{ secrets.KX_SCHOLAR_PRIVATE_LAYER_72D136D0 }}
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -u qa/offline-72d136d0/assemble_draft.py
