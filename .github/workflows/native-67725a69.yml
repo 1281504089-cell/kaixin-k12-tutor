@@ -1,0 +1,74 @@
+name: 67725a69 signed desktop native acceptance
+on:
+  push:
+    branches: [codex/desktop-native-qa-67725a69]
+    paths: [".github/workflows/native-67725a69.yml", "qa/native-67725a69/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-67725a69-native-acceptance
+  cancel-in-progress: true
+jobs:
+  native:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-67725a69'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macos-arm64
+            runner: macos-15
+          - target: macos-x64
+            runner: macos-15-intel
+          - target: windows-x64
+            runner: windows-2022
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 310
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Ensure the existing Windows packaging helper
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Install the locked desktop UI test driver
+        shell: bash
+        run: npm install --no-save --no-package-lock --prefix qa/native-9719ddda playwright-core@1.57.0
+      - name: Check signed update, restart, recovery, empty-profile install and student flows
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          QA_SOFTWARE_GRAPHICS: "${{ matrix.target == 'macos-x64' && '1' || '0' }}"
+          PYTHONUTF8: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -u qa/native-67725a69/run_native.py "$QA_TARGET" --evidence native-evidence --retain-verified-media
+      - name: Retain each exact accepted installer in the isolated draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          PYTHONUTF8: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -u qa/native-67725a69/retain_verified_media.py "$QA_TARGET" --evidence native-evidence
+      - name: Retain diagnostic and native test proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-67725a69-${{ matrix.target }}
+          path: |
+            native-evidence/*.json
+            native-evidence/*.jsonl
+            native-evidence/*.log
+          retention-days: 7
