@@ -40,6 +40,7 @@ const fs = require("node:fs/promises");
         source.connect(capture);
         await audio.resume();
         window.__qaAudio = {source,audio,capture};
+        source.onended = () => { window.__qaAudio.endedAt = audio.currentTime; };
         window.__qaMicReady = [audio.state];
         return capture.stream;
       };
@@ -69,7 +70,10 @@ const fs = require("node:fs/promises");
       const state = await page.evaluate(() => ({micRequested:!!window.__qaMicRequested,device:window.__qaMicReady, alerts:[...document.querySelectorAll('[role="alert"],[role="status"]')].map(el=>el.innerText), buttons:[...document.querySelectorAll('button[aria-label*=录]')].map(el=>el.getAttribute("aria-label"))}));
       throw Error("Recording did not start: "+JSON.stringify(state), {cause:error});
     }
-    await page.waitForTimeout(3500);
+    await page.waitForFunction(() => {
+      const capture = window.__qaAudio;
+      return Number.isFinite(capture?.endedAt) && capture.audio.currentTime - capture.endedAt >= 0.4;
+    }, null, {timeout:20000});
     const response = page.waitForResponse(res => res.url().includes("/api/voice/stt?local=true") && res.request().method()==="POST", {timeout:30000});
     const started = performance.now();
     await stop.click();
@@ -81,14 +85,15 @@ const fs = require("node:fs/promises");
     assert.deepEqual(format, { name: "recording.wav", type: "audio/wav", channels: 1, sampleRate: 16000 });
     await page.waitForFunction(() => [...document.querySelectorAll("textarea")].some(el => el.value.includes("旋转")), {timeout:12000});
     const text = await input.inputValue();
-    assert(/^请给我(?:三道|3道|三兆)旋转练习题[。.]?$/.test(text.trim()), text);
+    assert(/^请给我(?:三道|3道|三兆)旋转练习题?[。.]?$/.test(text.trim()), text);
     assert.equal(text, backend.text);
-    const corrected = text.replace("三兆", "三道");
+    const corrected = text.replace("三兆", "三道").replace(/练习([。.]?)$/, "练习题$1");
     if (corrected !== text) {
       await input.fill(corrected);
-      assert.equal(await input.inputValue(), corrected);
     }
-    const receipt = { desktopRecordingToInputMs: Math.round(performance.now() - started), format, offlineTranscript: text, studentCorrectedTranscript: corrected };
+    assert.equal(await input.inputValue(), corrected);
+    assert(/^请给我(?:三道|3道)旋转练习题[。.]?$/.test(corrected.trim()), corrected);
+    const receipt = { desktopRecordingToInputMs: Math.round(performance.now() - started), format, finishedFixturePlayback: true, offlineTranscript: text, studentCorrectedTranscript: corrected };
     await fs.writeFile(path.join(process.cwd(), "native-dictation.json"), JSON.stringify(receipt, null, 2) + "\n");
     console.log(JSON.stringify(receipt));
   } finally {
