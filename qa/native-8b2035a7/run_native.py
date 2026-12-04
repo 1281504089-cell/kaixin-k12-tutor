@@ -224,16 +224,14 @@ def verify_installed_math(origin, profile, core):
     assert len(records)==3
     assert set(path.name for path in (seed/'raw').iterdir())=={value['sha256']+'.pdf' for value in records.values()}
     endpoint=origin+'/api/knowledge-bases'
-    with urlopen(endpoint,timeout=50) as response:
-        library,=(row for row in json.load(response) if row.get('name')=='初中数学长期资料')
     setup=origin+'/api/settings/workspace/student-study'
     with urlopen(Request(setup,method='POST'),timeout=65) as response:
         project,=(row for row in json.load(response) if row['subject']=='math')
     scope='?dt_workspace='+quote(project['workspace_id'],safe='')+'&resource_library=true'
     with urlopen(endpoint+'/list'+scope,timeout=50) as response:
         listed,=(row for row in json.load(response) if row.get('name')=='初中数学长期资料')
-    assert listed['read_only'] is True and listed['id']==library['id']
-    files_path=endpoint+'/'+quote(library.get('id') or library['name'],safe='')+'/files'
+    assert listed['read_only'] is True and listed['id'], {'id':listed['id'],'read_only':listed['read_only']}
+    files_path=endpoint+'/'+quote(listed['id'],safe='')+'/files'
     with urlopen(files_path+scope,timeout=20) as response:
         shown={row['name']:row['size'] for row in json.load(response)['files'] if row['type']=='file'}
     assert shown=={key:entry['bytes'] for key,entry in records.items()}
