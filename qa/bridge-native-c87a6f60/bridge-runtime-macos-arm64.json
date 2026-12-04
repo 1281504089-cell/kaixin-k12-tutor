@@ -1,0 +1,156 @@
+{
+  "formatVersion": 1,
+  "protocolVersion": 1,
+  "platform": "darwin",
+  "arch": "arm64",
+  "coreVersion": "1.7.1",
+  "builtAt": 1796396683887,
+  "commit": "c87a6f60eb5b48a76c3f32c6c73b22ce0e4b401b",
+  "corePayloadSha256": "ed8b7a7575cef9290b377fde216a45488343416c5ceb8fec65883f875340d19f",
+  "runtimeId": "1.7.1-kaixin-20261204-c87a6f60-macos-arm64-universal",
+  "archive": "kaixin-bridge-20261204-c87a6f60-macos-arm64.tar.gz",
+  "sha256": "277874ae8cd694b98416a1b37d9f6543213f67e7fb42c4a9fb2b8b7b5815f01e",
+  "compatibleBaseManifests": [
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-33f13d78d5c7.json",
+      "baseRuntimeId": "1.7.1-04276f68a-arm64"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-7744dbeb8d09.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261113-sync2-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-c09b1d53f8d0.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-attachments-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-6c9c7f936933.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-audio-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-6f6222533fad.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-library-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-b83c8329037e.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-materials-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-b445b7c83c4d.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-projects-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-194178f05eea.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-review-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-7056f6bb9861.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-stt-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-306c0073e240.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261115-preview3-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-ba05e5de452a.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261115-updater2-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-cda1e4c99289.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-1-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-7c3938d776e5.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-11-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-6fbf654d5ac1.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-12-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-f24bcb9ab831.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-13-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-d9957978846e.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-16-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-4f19a2730ed1.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-18-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-afbad5ed9bc4.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-2-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-1ba5c03632ca.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-4-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-70cb97c3b840.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-7-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-8fdc2e3e782e.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-8-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-b34f5e7a134e.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-diagram-1-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-2ff4a4586e5d.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-mac-integrated-2-macos-arm64-r2-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-1813d419f843.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-resource-4-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-30bd45c34bd3.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-resource-5-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-dae624a8268d.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261122-textbook-interactive-3-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-6a475a3feb76.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261125-47ce923-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-4e327124a8fa.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261126-43dba66-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-2f4df2dd5cc7.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261126-9c019338-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-7599ece7ca19.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-80f5020a-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-356936819b30.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-9719ddda-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-a0a879dd4a49.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-9dced2b3-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-6cd020b2ede6.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261202-18c90d90-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-79dbd0d09ee9.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261204-7a8a1b0e-macos-arm64-universal"
+    },
+    {
+      "file": "runtime-macos-arm64-20261204-c87a6f60-base-f1c59e78a646.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261204-8b2035a7-macos-arm64-universal"
+    }
+  ],
+  "signature": "RPp5jJ021Aa55yaQm9kS1ARkLTpw3uNj5FElCzCCBa7Sv1JWpIWvXjSlAhEec/Os3McuoL8jp6VcwNAWkRLmBw=="
+}
