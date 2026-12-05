@@ -65,7 +65,7 @@ def verify_student(app,home,selected,output,target):
                 write(output/(mode+'-window.json'),batch)
                 assert batch.get('studentTurnVisible') and batch['submitted'] and len(batch['cards'])==count,(mode,batch.get('error'),len(batch['cards']),batch.get('final','')[-500:])
                 if mode=='always':
-                    assert '2' in batch['final'] and '暂缺' in batch['final'],batch['final']
+                    assert '暂缺配图的题号：2' in batch['deliveryNotice'],batch['deliveryNotice']
                 batches[mode]={'count':count,'submitted':True,'first_visible_ms':batch['cards'][0]['ms']}
             quiz=json.loads((HERE/'results/found.json').read_bytes())
             voice=json.loads((output/'native-dictation.json').read_bytes())

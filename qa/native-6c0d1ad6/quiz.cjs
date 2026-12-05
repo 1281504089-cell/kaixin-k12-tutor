@@ -52,5 +52,10 @@ for(let i=0;i<3;i++){
  if(wasLast)break;
  await page.waitForTimeout(150);
 }
+if (process.env.QA_CASE_ID==='always') {
+  const notice=msg.getByText(/暂缺配图的题号[：:]\s*2/);
+  await notice.first().waitFor({state:'visible',timeout:15000});
+  record.deliveryNotice=await notice.first().innerText();
+}
 const submit=msg.getByRole('button',{name:/^提交(回答)?$/});if(await submit.count()){await submit.click();await page.getByTestId('ask-user-answers').last().waitFor({timeout:18000});record.submitted=true;await msg.locator('button[aria-pressed]:enabled').first().waitFor({state:'hidden',timeout:12000}).catch(()=>{});await page.waitForTimeout(1000);}
 }catch(e){record.error=String(e).slice(0,420);}finally{if(page){record.final=(await page.locator('[data-chat-message-role=assistant]').last().innerText().catch(()=>'' )).slice(-4600);}record.endMs=start?Math.round(performance.now()-start):null;fs.writeFileSync(path.join(process.cwd(),label+'-quiz.json'),JSON.stringify(record,null,2));console.log(label,record.cards.map(c=>c.ms),record.submitted,record.error?record.final.slice(-700):'');await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
