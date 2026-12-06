@@ -1,0 +1,164 @@
+{
+  "formatVersion": 1,
+  "protocolVersion": 1,
+  "platform": "win32",
+  "arch": "x64",
+  "coreVersion": "1.7.1",
+  "builtAt": 1796525492074,
+  "commit": "54d7e29ffb09cb0be3a9daac3db127932b66a732",
+  "corePayloadSha256": "4f8c20d7635216113f2942a557f6349bb3222afd5c932a2c69caf0da84985bde",
+  "runtimeId": "1.7.1-kaixin-20261206-54d7e29f-windows-x64-universal",
+  "archive": "kaixin-bridge-20261206-54d7e29f-windows-x64.tar.gz",
+  "sha256": "9a1713ea626c396bba3730330c4153f1ca611a86f358fe2d82e4cf12bc5ee455",
+  "compatibleBaseManifests": [
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-346ca41274b3.json",
+      "baseRuntimeId": "1.7.1-04276f68a-x64"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-bb8f5191555d.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261113-sync2-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-3e01c184c6a4.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-attachments-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-77b621411568.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-audio-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-e4abdb1cb594.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-library-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-afb4dfe97ae4.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-materials-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-9b7c2b84f908.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-projects-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-7a52e2cacc9f.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-review-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-573f105ed118.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261114-stt-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-324194bea65b.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261115-preview3-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-a0419326e159.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261115-updater2-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-967544a178f2.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-1-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-5a6e0e76c856.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-11-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-8690cf0863da.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-12-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-51534d24d922.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-13-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-1bb8a743bc42.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-16-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-d86e6c1a78ce.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-18-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-70c8bc192b30.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-2-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-9b7dc543315e.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-4-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-e4b58f199119.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-7-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-b6c3920aebfa.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261117-k12-8-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-4557d1c62a96.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-diagram-1-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-6245df8566b7.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-resource-4-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-f1752e13feb9.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261121-resource-5-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-317a2e477de5.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261122-textbook-interactive-3-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-42be25309949.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261122-windows-startup-1-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-fce72dbcb4ae.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261125-47ce923-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-ec33ba4fc73b.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261126-43dba66-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-72df7661ee50.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261126-9c019338-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-c036621d99a5.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-80f5020a-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-5ac44f8c3bcb.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-9719ddda-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-16b0468fd239.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261127-9dced2b3-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-0bf21eca3cee.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261202-18c90d90-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-20b76cc0f7d9.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261204-7a8a1b0e-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-62544a784dcd.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261204-8b2035a7-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-7fecb4fac61f.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261204-c87a6f60-windows-x64-universal"
+    },
+    {
+      "file": "runtime-windows-x64-20261206-54d7e29f-base-b80bfe8c2cd7.json",
+      "baseRuntimeId": "1.7.1-kaixin-20261205-6c0d1ad6-windows-x64-universal"
+    }
+  ],
+  "signature": "VftegrXToriZImpmV1QNF6w2GqZU1W7Np3WSJZZw0w/gjfcp9hxGckDym1NKNjG0+lyYSgbdgfZDeFX51M8eCA=="
+}
