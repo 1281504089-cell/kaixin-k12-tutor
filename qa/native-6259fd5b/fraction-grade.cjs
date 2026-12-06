@@ -6,7 +6,7 @@ const { chromium } = require('playwright-core');
 const mode = process.env.QA_CASE_ID;
 const mixed = mode === 'fraction-mixed';
 const shouldContinue = mode === 'fraction-all';
-const question = '用四道题让我验收同分母分数加减。' +
+const question = '用四道题让我验收同分母分数加减。四道题由你原创，不用查资料。' +
   (mode === 'fraction-no-agreement' ? '现在只练这个知识点。' : '第八单元按教材顺序，只有这组都做对才直接讲下一个知识点。');
 const receipt = { mode, question, passed: false };
 
@@ -34,29 +34,31 @@ const receipt = { mode, question, passed: false };
     const assistant = page.locator('[data-chat-message-role="assistant"]');
     const card = assistant.first();
     const next = card.getByRole('button', { name: '下一题', exact: true });
-    const navMath = card.locator('button .truncate .mfrac');
+    const tabs = card.locator('button').filter({ has: page.locator('span.truncate') });
+    const navMath = tabs.locator('.mfrac');
     await next.waitFor({ timeout: 75000 });
     await navMath.first().waitFor({ timeout: 20000 });
     assert(await navMath.count() >= 4);
     assert.equal(await assistant.getByText('答案表', { exact: true }).count(), 0);
     const answers = card.locator('button[aria-pressed]:visible:enabled');
     await answers.first().click();
-    await next.click();
+    await tabs.nth(1).click();
     const freeText = card.locator('textarea:visible');
     await freeText.waitFor({ timeout: 20000 });
-    await card.getByText('（直接在框里写分数）', { exact: false }).waitFor({ timeout: 18000 });
+    await card.getByText('（直接在框里写分数）', { exact: false }).last().waitFor({ timeout: 18000 });
     await card.locator('div.font-medium > .katex .mfrac').first().waitFor({ timeout: 18000 });
     if (mixed) {
       await card.getByRole('button', { name: '跳过', exact: true }).click();
     } else {
       await freeText.fill('3/8');
-      await next.click();
     }
+    await tabs.nth(2).click();
     await answers.nth(mixed ? 1 : 0).click();
-    await next.click();
+    await tabs.nth(3).click();
     await answers.first().click();
+    await tabs.nth(3).click();
     const submittedAt = performance.now();
-    await card.getByRole('button', { name: /^提交(?:回答|答案)?$/ }).click();
+    await card.getByRole('button', { name: '提交回答', exact: true }).click({ timeout: 8000 });
     const submitted = page.locator('[data-chat-message-role="user"]').last().locator('[data-chat-message-text]');
     await submitted.locator('.mfrac').first().waitFor({ timeout: 20000 });
     assert.equal(await submitted.locator('.mfrac').count(), 3);

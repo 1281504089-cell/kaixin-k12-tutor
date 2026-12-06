@@ -36,10 +36,10 @@ batch=json.loads((folder/'基线首次练习工具入参.json').read_bytes())
 
 stems=[q['prompt'] for q in batch['questions']]
 fraction_topic="同分母分数加减"
-fraction_prompt="用四道题让我验收同分母分数加减。第八单元按教材顺序，只有这组都做对才直接讲下一个知识点。"
+fraction_source="四道题由你原创，不用查资料"
 continue_quote="只有这组都做对才直接讲下一个知识点"
 fractions={
-    "purpose":"exercise","practice_topic":fraction_topic,"source_mode":"skip","questions":[
+    "purpose":"exercise","practice_topic":fraction_topic,"source_mode":"skip","source_quote":fraction_source,"questions":[
         {"prompt":r"一盒牛奶，早上喝了这盒的 $\frac{2}{10}$，下午喝了 $\frac{5}{10}$，一共喝了多少？",
          "options":[r"$\frac{7}{10}$",r"$\frac{5}{10}$",r"$\frac{7}{20}$",r"$\frac{3}{10}$"]},
         {"prompt":r"$$\frac{5}{8} - \frac{2}{8} = ? （直接在框里写分数）","options":[],"allow_free_text":True},
@@ -99,7 +99,7 @@ class Handler(StreamHandler):
             return reply({"choice":0,"required":False,"visual_intent":"none","experiment":0,"practice":intent}
                          if '"choice"' in system or '"visual_intent"' in system else intent)
         if mode.startswith("fraction") and '判断学生这一轮是否主动要求' in system:
-            intent={"action":"practice","source_mode":"skip","topic":fraction_topic,"topic_quote":fraction_topic,
+            intent={"action":"practice","source_mode":"skip","source_quote":fraction_source,"topic":fraction_topic,"topic_quote":fraction_topic,
                     "single_card":False,"anchor":"","lesson_count_quote":"四道题"}
             return reply({"choice":0,"required":False,"visual_intent":"none","experiment":0,"practice":intent}
                          if '"choice"' in system or '"visual_intent"' in system else intent)
