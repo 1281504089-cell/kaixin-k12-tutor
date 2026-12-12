@@ -25,7 +25,8 @@ HERE = Path(__file__).resolve().parent
 RECIPE = HERE.parent / 'native-17bf2ce'
 sys.path.extend([str(RECIPE), str(HERE.parent / 'native-9719ddda')])
 
-from ci_fresh_install import MACHINES, verify_signature
+from ci_fresh_install import MACHINES
+from verified_manifest_input import verify_signature
 from ci_repackage import install_native, prepare_candidate, read, replace_included_core, run, write
 from draft_assets import draft, historical_installers, pinned_draft_asset
 from student_acceptance import verify_student
