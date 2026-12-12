@@ -1,5 +1,6 @@
 """Cold-boot the exact signed fallback archive on its own OS and processor."""
 import argparse
+import base64
 import json
 from hashlib import sha256
 import time
@@ -14,13 +15,14 @@ HERE = Path(__file__).resolve().parent
 COMPONENTS = HERE.with_name('native-17bf2ce-bridges')
 sys.path.extend([str(HERE.with_name('native-ef728cd0')), str(HERE.with_name('native-17bf2ce')), str(COMPONENTS), str(HERE.with_name('native-47ce923-bridges'))])
 
-from ci_fresh_install import MACHINES, digest, opener, verify_signature
+from ci_fresh_install import MACHINES, digest, opener
 from ci_repackage import read, run, write
 from draft_assets import draft, pinned_draft_asset
 from native_electron import launcher_files, setup
 LOCK = json.loads((HERE.with_name("native-ef728cd0") / "input-lock.json").read_text())
 PREFIX_LOCK = read(HERE/'native-prefix-qa-lock.json')
 from verify_bridge import run_probe
+from verified_manifest_input import verify_signature
 
 
 def prepare(target, directory):
@@ -126,6 +128,14 @@ def main():
         if args.target == 'windows-x64':
             shutil.copy2(COMPONENTS / 'icon.ico', shell / 'assets/icon.ico')
         else:
+            # The clean Electron fixture starts with Electron's icon. Install the
+            # verified desktop icon as part of the rest of the signed launcher.
+            image = base64.b64decode(launcher['macosIcon'], validate=True)
+            assert image[:4] == b'icns' and int.from_bytes(image[4:8], 'big') == len(image)
+            icon = resources / ('kaixin-scholar-' + sha256(image).hexdigest()[:16] + '.icns')
+            icon.write_bytes(image)
+            assert icon.read_bytes() == image
+            run('/usr/bin/plutil', '-replace', 'CFBundleIconFile', '-string', icon.name, app / 'Contents/Info.plist', timeout=30)
             run('/usr/bin/codesign', '--force', '--deep', '--sign', '-', app, timeout=300)
             run('/usr/bin/codesign', '--verify', '--deep', '--strict', app, timeout=300)
         profile = work / 'empty-learning-profile'
