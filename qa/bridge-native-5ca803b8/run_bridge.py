@@ -133,6 +133,24 @@ def main():
         if args.target == 'windows-x64':
             shutil.copy2(COMPONENTS / 'icon.ico', shell / 'assets/icon.ico')
         else:
+            # Reproduce the application's signed Mac icon in the stock Electron QA shell.
+            import base64, plistlib
+            icon = base64.b64decode(launcher['macosIcon'], validate=True)
+            assert icon[:4]==b'icns' and int.from_bytes(icon[4:8], 'big')==len(icon)
+            name = 'kaixin-scholar-' + sha256(icon).hexdigest()[:16] + '.icns'
+            info = resources.parent / 'Info.plist'
+            cfg = plistlib.loads(info.read_bytes())
+            default = cfg['CFBundleIconFile']
+            orig = resources / (default if default.endswith('.icns') else default+'.icns')
+            assert digest(orig) != sha256(icon).hexdigest()
+            evidence_icon = {'stock_icon':digest(orig),'expected':sha256(icon).hexdigest()}
+            with (resources / name).open('xb') as f:
+                f.write(icon)
+            cfg['CFBundleIconFile']=name
+            info.write_bytes(plistlib.dumps(cfg,sort_keys=False))
+            evidence_icon['installed']=digest(resources / plistlib.loads(info.read_bytes())['CFBundleIconFile'])
+            assert evidence_icon['installed']==evidence_icon['expected']
+            write(evidence / 'icon-proof.json', evidence_icon)
             run('/usr/bin/codesign', '--force', '--deep', '--sign', '-', app, timeout=300)
             run('/usr/bin/codesign', '--verify', '--deep', '--strict', app, timeout=300)
         profile = work / 'empty-learning-profile'
