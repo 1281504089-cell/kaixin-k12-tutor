@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scholar-5ca803b8-receipt-native-acceptance
+  group: scholar-5ca803b8-dbclose-native-acceptance
   cancel-in-progress: false
 jobs:
   native:
