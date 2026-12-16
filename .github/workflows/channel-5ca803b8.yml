@@ -5,9 +5,9 @@ on:
     paths: [".github/workflows/channel-5ca803b8.yml", "qa/native-5ca803b8/**"]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
-  group: scholar-5ca803b8-channel-acceptance
+  group: scholar-5ca803b8-receipt-channel-acceptance
   cancel-in-progress: false
 jobs:
   native:
