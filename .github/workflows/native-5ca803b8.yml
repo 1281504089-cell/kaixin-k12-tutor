@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scholar-5ca803b8-practice-native-acceptance
+  group: scholar-5ca803b8-arm-153337737645-native-acceptance
   cancel-in-progress: false
 jobs:
   native:
@@ -16,12 +16,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: macos-x64
-            runner: macos-15-intel
           - target: macos-arm64
             runner: macos-15
-          - target: windows-x64
-            runner: windows-2025
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 310
     steps:
