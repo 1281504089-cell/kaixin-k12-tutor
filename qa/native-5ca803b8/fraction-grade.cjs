@@ -30,7 +30,45 @@ const receipt = { mode, question, passed: false };
       !document.querySelector('[data-chat-message-role="user"]'), null, { timeout: 45000 });
     fs.writeFileSync(path.join(__dirname, '../native-9719ddda/case'), mode, 'utf8');
 
+    // Wait for the new chat's selected model so the toolbar has finished switching.
+    await page.waitForFunction(() => {
+      const box=document.querySelector('.dt-composer-surface');
+      return box && /DeepSeek/i.test(box.innerText) && !box.innerText.includes('模型加载中') &&
+        box.querySelector('button[aria-label="录制语音"]') && box.querySelector('button[aria-label="发送"]');
+    }, null, { timeout: 12000 });
     await page.locator('textarea:visible').last().fill(question);
+    // A new session changes the toolbar width. Only click once, with a stable hit target.
+    await page.evaluate(() => {
+      const button=()=>document.querySelector('.dt-composer-surface button[aria-label="发送"]');
+      const tip=()=>{
+        const btn=button();
+        if(!btn)return null;
+        const r=btn.getBoundingClientRect();
+        const area=btn.closest('.dt-composer-surface')?.getBoundingClientRect();
+        return [r.x,r.y,r.width,r.height,area?.x,area?.width,btn.disabled];
+      };
+      const trace = e => {
+        const target=e.target.closest('button');
+        console.log('QA-press',e.type,target?.getAttribute('aria-label')||e.target.tagName,e.clientX,e.clientY,JSON.stringify(tip()));
+        if(e.type==='click')for(const n of ['pointerdown','pointerup','click'])document.removeEventListener(n,trace,true);
+      };
+      for(const n of ['pointerdown','pointerup','click'])document.addEventListener(n,trace,true);
+      let prev, since;
+      window.__qaReady=()=>{
+        const pos=tip();
+        if(!pos || pos[6]){prev=null;return false}
+        const key=JSON.stringify(pos);
+        if(prev!==key){
+          prev=key;since=performance.now();
+          console.log('QA-press position',key);
+          return false;
+        }
+        return performance.now()-since>=250 &&
+          document.elementFromPoint(pos[0]+pos[2]/2,pos[1]+pos[3]/2)?.closest('button')===button();
+      };
+    });
+    page.on('console',m=>{if(m.text().startsWith('QA-press '))console.log(m.text())});
+    await page.waitForFunction(()=>window.__qaReady(), null, { timeout: 12000 });
     await page.getByRole('button', { name: '发送', exact: true }).click();
     const assistant = page.locator('[data-chat-message-role="assistant"]');
     const card = assistant.first();
@@ -66,9 +104,16 @@ const receipt = { mode, question, passed: false };
     assert((await submitted.innerText()).includes(mixed ? '未作答' : '3/8'));
     const response = assistant.last();
     const table = response.locator('table');
-    await table.waitFor({ state: 'visible', timeout: 75000 });
+    const remaining=()=>Math.max(1,75000-Math.ceil(performance.now()-submittedAt));
+    await table.waitFor({ state: 'visible', timeout: remaining() });
     receipt.answer_table_ms = Math.round(performance.now() - submittedAt);
     const rows = table.locator('tbody tr');
+    receipt.rows_at_first_paint=await rows.count();
+    // Streaming Markdown mounts the table before the final row and explanation.
+    await rows.nth(3).waitFor({state:'visible',timeout:remaining()});
+    await response.getByText('解析',{exact:false}).first().waitFor({state:'visible',timeout:remaining()});
+    await page.getByRole('button',{name:'发送',exact:true}).waitFor({state:'visible',timeout:remaining()});
+    receipt.rendered_ms = Math.round(performance.now() - submittedAt);
     assert.equal(await rows.count(), 4);
     assert.deepEqual(await table.locator('th').allTextContents(), ['题号', '你的作答', '正确答案', '结果']);
     assert.deepEqual(await rows.locator('td:last-child').allTextContents(), mixed ?

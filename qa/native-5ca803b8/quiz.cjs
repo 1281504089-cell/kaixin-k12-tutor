@@ -19,8 +19,46 @@ try{
  await page.waitForURL(u=>u.pathname==='/chat/'+session_id,{waitUntil:'commit',timeout:70000});
  await page.waitForFunction(()=>document.querySelector('button[aria-label="选老师"]')?.innerText.includes('数学')&&!document.querySelector('[data-chat-message-role="user"]'),null,{timeout:60000});
  fs.writeFileSync(path.join(__dirname,'../native-9719ddda/case'),process.env.QA_CASE_ID||'quiz');
- await page.locator('textarea:visible').last().fill(question);
- start=performance.now();
+ // Wait for the new chat's selected model so the toolbar has finished switching.
+    await page.waitForFunction(() => {
+      const box=document.querySelector('.dt-composer-surface');
+      return box && /DeepSeek/i.test(box.innerText) && !box.innerText.includes('模型加载中') &&
+        box.querySelector('button[aria-label="录制语音"]') && box.querySelector('button[aria-label="发送"]');
+    }, null, { timeout: 12000 });
+    await page.locator('textarea:visible').last().fill(question);
+ // A new session changes the toolbar width. Only click once, with a stable hit target.
+    await page.evaluate(() => {
+      const button=()=>document.querySelector('.dt-composer-surface button[aria-label="发送"]');
+      const tip=()=>{
+        const btn=button();
+        if(!btn)return null;
+        const r=btn.getBoundingClientRect();
+        const area=btn.closest('.dt-composer-surface')?.getBoundingClientRect();
+        return [r.x,r.y,r.width,r.height,area?.x,area?.width,btn.disabled];
+      };
+      const trace = e => {
+        const target=e.target.closest('button');
+        console.log('QA-press',e.type,target?.getAttribute('aria-label')||e.target.tagName,e.clientX,e.clientY,JSON.stringify(tip()));
+        if(e.type==='click')for(const n of ['pointerdown','pointerup','click'])document.removeEventListener(n,trace,true);
+      };
+      for(const n of ['pointerdown','pointerup','click'])document.addEventListener(n,trace,true);
+      let prev, since;
+      window.__qaReady=()=>{
+        const pos=tip();
+        if(!pos || pos[6]){prev=null;return false}
+        const key=JSON.stringify(pos);
+        if(prev!==key){
+          prev=key;since=performance.now();
+          console.log('QA-press position',key);
+          return false;
+        }
+        return performance.now()-since>=250 &&
+          document.elementFromPoint(pos[0]+pos[2]/2,pos[1]+pos[3]/2)?.closest('button')===button();
+      };
+    });
+    page.on('console',m=>{if(m.text().startsWith('QA-press '))console.log(m.text())});
+    await page.waitForFunction(()=>window.__qaReady(), null, { timeout: 12000 });
+    start=performance.now();
  await page.getByRole('button',{name:'发送',exact:true}).click();
  await page.locator('[data-chat-message-role="user"]').filter({hasText:question}).waitFor({state:'visible',timeout:25000});
  record.studentTurnVisible=true;

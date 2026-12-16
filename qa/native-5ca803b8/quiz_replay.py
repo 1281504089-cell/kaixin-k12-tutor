@@ -91,8 +91,9 @@ class Handler(StreamHandler):
                 "continue_quote":continue_quote if mode.startswith("fraction") else "",
                 "next_lesson":"把一盒苹果看成一个整体，再求其中的几分之一。" if mode.startswith("fraction") else ""}
             return reply(output)
-        if '独立核对学生现在是否要自己作答' in system:
+        if '独立核对学生希望谁来作答' in system:
             evidence=json.loads(messages[-1]['content'])
+            print('verify quoted request',mode,flush=True)
             return reply({"practice": mode == "fraction-no-agreement"
                 and "最后答案留给我自己填" in evidence["request"] and evidence["quoted_request"] in evidence["request"]})
         if '每道都符合才输出' in system:
