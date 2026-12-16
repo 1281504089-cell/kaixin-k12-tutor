@@ -99,16 +99,16 @@ import { verify } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
-const [directory, manifestJson, launcherJson] = process.argv.slice(1);
+const [directory] = process.argv.slice(1);
+const [manifest, launcher] = JSON.parse(readFileSync(0, 'utf8'));
 const { verifyManifest, canonicalManifest } = await import(pathToFileURL(path.join(directory, 'app/src/bundles.mjs')));
 const key = readFileSync(path.join(directory, 'app/assets/runtime-public.pem'));
 verifyManifest(JSON.parse(readFileSync(path.join(directory, 'seed/runtime.json'))), key);
-verifyManifest(JSON.parse(manifestJson), key);
-const launcher = JSON.parse(launcherJson);
+verifyManifest(manifest, key);
 assert(verify(null, Buffer.from(canonicalManifest(launcher)), key, Buffer.from(launcher.signature, 'base64')));
 '''
     run('node', '--input-type=module', '-e', script, resources,
-        json.dumps(manifest), json.dumps(descriptor), timeout=60)
+        input=json.dumps([manifest, descriptor]).encode(), timeout=60)
 
 
 def main():
