@@ -1,7 +1,7 @@
 """Use the published native installer shell and the pinned private candidate bytes."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from functools import partial
 from hashlib import file_digest, sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -245,7 +245,7 @@ def verify_installed_math(origin, profile, core):
     assert read(manifest)==seed_manifest
     index=manifest.with_name('page_ocr.sqlite3')
     assert sha(index)==seed_manifest['index_sha256']
-    with sqlite3.connect(index.as_uri()+'?mode=ro',uri=True) as database:
+    with closing(sqlite3.connect(index.as_uri()+'?mode=ro',uri=True)) as database:
         counts=dict(database.execute('SELECT source_key, COUNT(DISTINCT page) FROM pages GROUP BY source_key'))
         for source_key, row in records.items():
             hits=database.execute("SELECT COUNT(*) FROM pages WHERE source_key=? AND digest=? AND text LIKE ?",
@@ -435,7 +435,7 @@ def main():
         restored=recover(app,profile,step['prior'],output/'adjacent-next')
         route=profile/'workspace-location.json'
         home=profile/read(route)['name'] if route.exists() else profile/'workspace'
-        with sqlite3.connect((home/'data/user/chat_history.db').resolve().as_uri()+'?mode=ro',uri=True) as stored:
+        with closing(sqlite3.connect((home/'data/user/chat_history.db').resolve().as_uri()+'?mode=ro',uri=True)) as stored:
             saved=stored.execute("SELECT session_id,events_json FROM messages WHERE session_id IN ('qa-history-h023','qa-history-g004') AND role='assistant'").fetchall()
         assert len(saved)==2 and all(any(e.get('metadata',{}).get('interactive_experiment')=='math-model-'+sid[-4:] for e in json.loads(body)) for sid,body in saved)
         restored['restored_chat_sessions']=sorted(sid for sid,body in saved)
