@@ -1,0 +1,99 @@
+{
+  "source_commit": "5ca803b885be4fe6644f27c3b7207434355ff548",
+  "core_sha256": "e2d4c8a0d7577796df19d000088a27798b2c07d69d36adad63435cc67c0b75b8",
+  "draft_id": 484513991,
+  "native": {
+    "macos-x64": {
+      "artifact_id": 16994633930,
+      "job_id": 153337737780,
+      "workflow_sha": "c496628f1239dc08b989dcc0f37757e3b5b58461",
+      "run_id": 49773426373,
+      "native-acceptance.json": "84619c5bd98f66bf08131ecec102270760fb6a761dc1c978f8ee23afd4e1a6f6",
+      "media-readback.json": "dc3e34e501649bbd3619541ca311f6df13c033e85f6dbbeeee12330172750d86",
+      "native-adjacent-acceptance.json": "b894030dbadf74e85710bf9006e0e5e0eb0fd728cd102fb4f41ef7917c138a3b"
+    },
+    "macos-arm64": {
+      "artifact_id": 16992553420,
+      "job_id": 153348549665,
+      "workflow_sha": "34a6c5ff0a126bb86bf0840970da396f1a864f1a",
+      "run_id": 49776553286,
+      "native-acceptance.json": "6aaa104bd087bd01900c1e3a741d1efda86a7e921a92c3975d6b7fdf78288444",
+      "media-readback.json": "b02fcc6fad23a7ef012ce30cfcb74063e184fbb74cc2f26b31d1e6ba85e8ea2d",
+      "native-adjacent-acceptance.json": "d7603569c0602e9643193a5617c2f3fb38b8a3cd62c13c1c5a8956ed6b1cddc9"
+    },
+    "windows-x64": {
+      "artifact_id": 16988398309,
+      "job_id": 153337737194,
+      "workflow_sha": "c496628f1239dc08b989dcc0f37757e3b5b58461",
+      "run_id": 49773426373,
+      "native-acceptance.json": "1d6db0ea05da0a12c51cd74f0de7e2eb134b01620a6aa938a82a5c9a937629e5",
+      "media-readback.json": "cd5c9c26e546471d2bc229d685b065c46fb4f837566d51f50859631c3c55f73f",
+      "native-adjacent-acceptance.json": "7156e97fbb3d45c00db440821029b3f52ef4aaa4f76726e7359c0f6ecf932552"
+    }
+  },
+  "channel": {
+    "macos-x64": {
+      "artifact_id": 16984982631,
+      "job_id": 153300202630,
+      "workflow_sha": "52ed5b256ab7e75ded5a6eac6b24332522fbfe0b",
+      "run_id": 49762369161,
+      "native-adjacent-acceptance.json": "b505cc33c184300674317b2718f72f44a492658414723cd9626c95a603dee71f"
+    },
+    "macos-arm64": {
+      "artifact_id": 16981658499,
+      "job_id": 153300202142,
+      "workflow_sha": "52ed5b256ab7e75ded5a6eac6b24332522fbfe0b",
+      "run_id": 49762369161,
+      "native-adjacent-acceptance.json": "e7a9ee8249228715f95ffb6a4c1763093ea732ffc991d245fa2434671cee129a"
+    },
+    "windows-x64": {
+      "artifact_id": 16983831257,
+      "job_id": 153308787231,
+      "workflow_sha": "4272f5d82f9088b53f5d7f3c15216eb34343ec12",
+      "run_id": 49764918745,
+      "native-adjacent-acceptance.json": "07ed00cad3851357fc2ce1b56f5d8e71e60dd90191dbc9dc3a3574831a676978"
+    }
+  },
+  "bridges": {
+    "macos-x64": {
+      "artifact_id": 16981479589,
+      "job_id": 153304701740,
+      "workflow_sha": "86403278f4eee29444e17df55123c631c7ddd697",
+      "run_id": 49763706069,
+      "bridge-acceptance.json": "2ca3f116dca2b5d4d798e2f7082a47bc98c16fa14221b610f524d835382b30cd",
+      "bridge-archive.json": "3b6d3d6197e69ec4b51bcac7a336fc9f117d70f9dbcbf5066faa8be17ced6352"
+    },
+    "macos-arm64": {
+      "artifact_id": 16982114481,
+      "job_id": 153304702361,
+      "workflow_sha": "86403278f4eee29444e17df55123c631c7ddd697",
+      "run_id": 49763706069,
+      "bridge-acceptance.json": "1e17fe49b04e1e86dca4f274740be8278d571e14e6153ccf10c5df3aebfa85f4",
+      "bridge-archive.json": "93f36966668253f8f09696857f4855e199d1b3f43f72cd9482ef1e2304509c30"
+    },
+    "windows-x64": {
+      "artifact_id": 16982326772,
+      "job_id": 153300053829,
+      "workflow_sha": "ac3890727304d445221b7bc8559cbf4781b5b718",
+      "run_id": 49762325710,
+      "bridge-acceptance.json": "32b342382f5d476e3095f0cfbdf6072bbc4b5074edc25187463cf2ee06edaf6d",
+      "bridge-archive.json": "9ab3ab913da00b85637ed2434a13198e072ff0da1dd5a5bb91a0d95725a30870"
+    }
+  },
+  "explicit_release_ready": true,
+  "cos_stable_passed": true,
+  "cos_stable": {
+    "runtime-macos-x64.json": {
+      "bytes": 7547,
+      "sha256": "4b086b4e6fde1c254ce1ab04bc1021e7dbd9da736f0301598bbf4494f8832aef"
+    },
+    "runtime-macos-arm64.json": {
+      "bytes": 7544,
+      "sha256": "fa58a2cb88cdae604b0c0c938a01298fa6168065681762177da884a39ba90a0d"
+    },
+    "runtime-windows-x64.json": {
+      "bytes": 7537,
+      "sha256": "d2a96acd4849fcc5f9fab62774f402e2ad3ca808a91fa9f0fc350c45a39103b2"
+    }
+  }
+}
