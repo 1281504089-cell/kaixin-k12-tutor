@@ -103,7 +103,7 @@ def upload(row, name, file):
     endpoint=f'/repos/{REPO}/releases/{row["id"]}/assets'
     assert upload_url.scheme=='https' and upload_url.netloc=='uploads.github.com' and upload_url.path==endpoint
     assert expected['bytes']<2*1024**3
-    connection=http.client.HTTPSConnection('uploads.github.com',timeout=160,blocksize=1024**2)
+    connection=http.client.HTTPSConnection('uploads.github.com',timeout=900,blocksize=1024**2)
     try:
         with file.open('rb') as body:
             connection.request('POST',endpoint+'?'+urlencode({'name':name}),body=body,headers={
@@ -406,15 +406,34 @@ def main():
             assert checked.read_bytes()==(archive_dir/name).read_bytes()
             if name in live_objects:
                 remove_exact(name,live_objects[name],live_objects)
-        for item in lock['archives']:
+        def copy_archive(item):
             name=item['name']
             found=live_objects.get(name)
+            if found and found['id']==890305954 and found['state']=='starter':
+                # The first job timed out after sending this file. Only retire its incomplete placeholder.
+                assert args.stage and name=='kaixin-bridge-20261216-5ca803b8-macos-x64.tar.gz'
+                assert live['id']==437538031 and gh(f'repos/{REPO}/actions/runs/49791787114')['conclusion']=='failure'
+                for _ in range(32):
+                    row=gh(f'repos/{REPO}/releases/assets/890305954')
+                    if match(row,item):
+                        return
+                    assert row['id']==found['id'] and row['name']==name and row['size']==item['bytes']
+                    assert row['uploader']['login']=='github-actions[bot]' and row['state']=='starter' and not row['digest']
+                    assert row['created_at']==row['updated_at']=='2026-12-16T12:10:23Z'
+                    if time.time()>=1797423623:
+                        subprocess.run(['gh','api','--method','DELETE',f'repos/{REPO}/releases/assets/890305954'],capture_output=True,check=True)
+                        live_objects.pop(name)
+                        found=None
+                        break
+                    time.sleep(15)
             if found:
                 assert match(found,item),name
-                continue
+                return
             local=verified_body(staged[name],item,work,name)
             ensure(live,name,local,live_objects)
             local.unlink()
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            list(pool.map(copy_archive,lock['archives']))
         for item in installed_aliases(lock):
             ensure(live,item['name'],HERE/'feed/github'/item['name'],live_objects)
         current=assets(live)
