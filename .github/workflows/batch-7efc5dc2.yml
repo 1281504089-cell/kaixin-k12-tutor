@@ -1,0 +1,30 @@
+name: 7efc5dc2 immutable archive verification
+on:
+  push:
+    branches: [codex/desktop-batch-7efc5dc2]
+    paths: [".github/workflows/batch-7efc5dc2.yml","qa/batch-7efc5dc2/**"]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify all archives, both channels and signed baselines
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python qa/batch-7efc5dc2/verify.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-batch-7efc5dc2
+          path: signed-batch.json
+          retention-days: 21
