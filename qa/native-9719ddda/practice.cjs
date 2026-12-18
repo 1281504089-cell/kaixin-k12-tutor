@@ -20,19 +20,21 @@ const [port,lane,...names]=process.argv.slice(2);const active=path.join(__dirnam
     await p.waitForFunction(()=>document.querySelector('button[aria-label="选老师"]')?.innerText.includes('物理') && !document.querySelector('[data-chat-message-role="user"]'),null,{timeout:75000});
   }
   if(true){
-   const receipt=p.waitForResponse(r=>r.request().method()==='POST' && /\/uploads\/[^/?]+\/complete/.test(r.url()), {timeout:30000});
+   const filename=key==='found'?'课堂练习.txt':'流体记录.txt';
+   const begin=performance.now(),elapsed=()=>Math.round(performance.now()-begin);
    await p.getByRole('button',{name:'资源',exact:true}).click();
    await p.getByText('上传附件',{exact:true}).click();
-   const picked=p.waitForEvent('filechooser');
-   await p.getByText('临时使用',{exact:true}).click();
-   await picked;
-   const session=await p.context().newCDPSession(p);
-   try{
-    const {root}=await session.send('DOM.getDocument');
-    const {nodeId}=await session.send('DOM.querySelector',{nodeId:root.nodeId,selector:'input[type=file][aria-hidden=true]'});
-    await session.send('DOM.setFileInputFiles',{nodeId,files:[path.join(__dirname,key==='found'?'课堂练习.txt':'流体记录.txt')]});
-   }finally{await session.detach();}
-   const uploaded=await receipt;if(!uploaded.ok())throw Error('Upload '+uploaded.status()); await p.getByText(key==='found'?'课堂练习.txt':'流体记录.txt',{exact:true}).last().waitFor({state:'visible',timeout:45000});
+   const temporary=p.getByRole('button',{name:/^仅本次对话使用/});
+   await temporary.waitFor({timeout:30000});
+   console.log('temporary option',elapsed(),'old label count',await p.getByText('临时使用',{exact:true}).count());
+   const [picker]=await Promise.all([p.waitForEvent('filechooser',{timeout:30000}),temporary.click()]);
+   console.log('filechooser',elapsed(),'first file input',await picker.element().evaluate(e=>e===document.querySelector('input[type=file][aria-hidden=true]')));
+   const [uploaded]=await Promise.all([
+    p.waitForResponse(r=>r.request().method()==='POST' && /\/uploads\/[^/?]+\/complete/.test(r.url()),{timeout:30000}),
+    picker.setFiles(path.join(__dirname,filename))
+   ]);
+   console.log('upload complete',elapsed(),uploaded.status());
+   if(!uploaded.ok())throw Error('Upload '+uploaded.status()); await p.getByText(key==='found'?'课堂练习.txt':'流体记录.txt',{exact:true}).last().waitFor({state:'visible',timeout:45000});
   }
   const editor=p.locator('[contenteditable=true][role=textbox], textarea').last();
   await editor.fill(question);const send=p.getByRole('button',{name:'发送',exact:true}).last();await send.waitFor();fs.writeFileSync(active,key);
