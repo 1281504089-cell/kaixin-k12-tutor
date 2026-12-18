@@ -72,7 +72,7 @@ def main():
     p.add_argument('target', choices=MACHINES)
     p.add_argument('--evidence', type=Path, required=True)
     args = p.parse_args()
-    assert os.environ['GITHUB_REF'] == 'refs/heads/codex/desktop-native-qa-7efc5dc2'
+    assert os.environ['GITHUB_REF'] == 'refs/heads/codex/desktop-native-qa-4e3e2f96'
     evidence = args.evidence.resolve()
     evidence.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory(prefix='scholar-4e3e2f96-bridge-', dir=os.environ['RUNNER_TEMP']) as scratch:
