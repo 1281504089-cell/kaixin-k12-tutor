@@ -1,0 +1,39 @@
+{
+  "desktop_release": "7efc5dc2de0a971bc5f3101bf3843b58fc55be39",
+  "runtime_archive": {
+    "name": "kaixin-core-local-20261218-7efc5dc2.tar.gz",
+    "bytes": 1138029329,
+    "sha256": "dec41674c072bb4fb1d8352243beaf7ef4b317d018e3364970668c4e2c0716c6"
+  },
+  "commit": "7efc5dc2de0a971bc5f3101bf3843b58fc55be39",
+  "tree": "8a6fd2cb1a9d1afa49bc54c803c2181670ce7a02",
+  "baseline": "5ca803b885be4fe6644f27c3b7207434355ff548",
+  "patch": {
+    "file": "releases/patches/kaixin-source-5ca803b8-to-7efc5dc2.patch.gz",
+    "sha256": "f8039e107a66a1ef2fdbf1775064963cdf716bd39df547b7b65c722684544025",
+    "bytes": 13371559
+  },
+  "signed_distribution_assets": [
+    {
+      "name": "kaixin-source-5ca803b8-to-7efc5dc2.bundle",
+      "bytes": 13990880,
+      "sha256": "fedd9586b150e2b365b6d4053107594003d09add3be34609fd944b5aa90bfaf0"
+    },
+    {
+      "name": "kaixin-source-5ca803b8-to-7efc5dc2.patch.gz",
+      "bytes": 13371559,
+      "sha256": "f8039e107a66a1ef2fdbf1775064963cdf716bd39df547b7b65c722684544025"
+    },
+    {
+      "name": "livebook-ba5f02b-offline-scenes.tar.gz",
+      "bytes": 49604809,
+      "sha256": "29debee056709c148315981216def20b71db78c741e6d9ac61c2821454289b12"
+    }
+  ],
+  "student_release": "student-20261218-unified-7efc5dc2",
+  "expanded_patch": {
+    "file": "releases/patches/kaixin-source-5ca803b8-to-7efc5dc2.patch",
+    "bytes": 133870413,
+    "sha256": "fd88fbcf2d065c0b80ddd3b0fdabe4e383183e6c796b8339df649fcf0e7a9024"
+  }
+}
