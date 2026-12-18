@@ -33,11 +33,13 @@ wanted=lock['patch']
 with TemporaryDirectory(prefix='scholar-github-source-') as tmp:
     patchfile=Path(tmp)/wanted['name']
     download(assets(draft(lock))[wanted['name']],wanted,patchfile)
+    compressed=patchfile.read_bytes()
     with gzip.open(patchfile,'rb') as package:
-        patch=package.read(record['patch']['bytes']+1)
-assert git_blob(patch)==(record['patch']['sha256'],record['patch']['bytes'])
-assert record['patch']['file']=='releases/patches/'+wanted['name'].removesuffix('.gz')
-contributions={record['patch']['file']:patch,'releases/'+source_path.name:source_path.read_bytes()}
+        patch=package.read(record['expanded_patch']['bytes']+1)
+assert git_blob(patch)==(record['expanded_patch']['sha256'],record['expanded_patch']['bytes'])
+assert git_blob(compressed)==(record['patch']['sha256'],record['patch']['bytes'])==(wanted['sha256'],wanted['bytes'])
+assert record['patch']['file']=='releases/patches/'+wanted['name']
+contributions={record['patch']['file']:compressed,'releases/'+source_path.name:source_path.read_bytes()}
 base=f'repos/{REPO}/git'
 head=gh(f'{base}/ref/heads/main')['object']['sha']
 current=gh(f'{base}/commits/{head}')
