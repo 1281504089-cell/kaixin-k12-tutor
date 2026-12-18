@@ -1,0 +1,34 @@
+name: System tar compatibility 7efc5dc2
+on:
+  push:
+    branches: [codex/desktop-tar-probe-7efc5dc2]
+permissions: {}
+jobs:
+  extract:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Check system tar stdin with two synthetic files
+        shell: python
+        run: |
+          import gzip, bz2, lzma, io, os, pathlib, shutil, subprocess, tarfile, tempfile
+          exe=os.path.join(os.environ['SystemRoot'],'System32','tar.exe') if os.name=='nt' else '/usr/bin/tar'
+          subprocess.run([exe,'--version'],check=True)
+          raw=io.BytesIO()
+          with tarfile.open(fileobj=raw,mode='w') as t:
+              for name in ('first','last'):
+                  f=tarfile.TarInfo(name);f.size=len(name);t.addfile(f,io.BytesIO(name.encode()))
+          data=raw.getvalue()
+          def xz(s):return lzma.compress(s,filters=[dict(id=lzma.FILTER_LZMA2,preset=5,dict_size=32<<20)])
+          passed={}
+          for name,compress in [('gzip',gzip.compress),('xz',xz),('bz2',bz2.compress)]:
+              with tempfile.TemporaryDirectory() as d:
+                  body=compress(data[:700])+compress(data[700:1024])+compress(data[1024:])
+                  r=subprocess.run([exe,'-xzf','-'],input=body,cwd=d)
+                  passed[name]=r.returncode==0 and all((pathlib.Path(d)/s).read_bytes()==s.encode() for s in ['first','last'])
+          print(passed,flush=True)
+          assert passed['gzip'] and passed['xz']
