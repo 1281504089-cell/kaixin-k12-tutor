@@ -1,4 +1,4 @@
-name: 4e3e2f96 Windows signed acceptance retry
+name: 4e3e2f96 Apple silicon signed acceptance retry
 on:
   push:
     branches: [codex/desktop-native-qa-4e3e2f96]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scholar-4e3e2f96-windows-retry
+  group: scholar-4e3e2f96-apple-retry
   cancel-in-progress: false
 jobs:
   native:
