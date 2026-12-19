@@ -434,10 +434,17 @@ def main():
             default.write_bytes(signed_json(step[key+'_root']))
             alias.write_bytes(signed_json(item))
             if key=='next':
-                old_runtime=profile/'runtimes'/old['runtimeId']
-                assert read(old_runtime/'installed.json')==old
-                assert (old_runtime/'BUILD_COMMIT').read_text().strip()==old['commit']
-                old_cache=profile/'cache'/old['runtimeId']/'web'
+                retired=read(HERE/'retired-cleanup-fixtures.json')[target]
+                assert retired['baseRuntimeId']==old['baseRuntimeId']
+                assert retired['builtAt']<step['prior']['builtAt']<item['builtAt']
+                assert retired['runtimeId'] not in (old['runtimeId'],step['prior']['runtimeId'],item['runtimeId'])
+                verify_signature(resources,retired,descriptor)
+                old_runtime=profile/'runtimes'/retired['runtimeId']
+                (old_runtime/'web').mkdir(parents=True)
+                write(old_runtime/'installed.json',retired)
+                (old_runtime/'BUILD_COMMIT').write_text(retired['commit']+'\n',encoding='utf-8')
+                (old_runtime/'web'/'retired-qa.js').write_bytes(b'Obsolete signed managed program fixture')
+                old_cache=profile/'cache'/retired['runtimeId']/'web'
                 old_cache.mkdir(parents=True,exist_ok=True)
                 config=old_cache/'.desktop-config'
                 if config.exists():
@@ -458,10 +465,10 @@ def main():
             write(output/('adjacent-'+key+'.json'),receipt)
         assert not old_runtime.exists() and not old_cache.parent.exists()
         assert saved_practice.read_bytes()==b'Synthetic student material with the same filename'
-        for preserved in (step['prior']['runtimeId'],step['next']['runtimeId'],old['baseRuntimeId']):
+        for preserved in (old['runtimeId'],step['prior']['runtimeId'],step['next']['runtimeId'],old['baseRuntimeId']):
             assert (profile/'runtimes'/preserved).is_dir()
         write(output/'native-cleanup.json',{'passed':True,'target':target,'source_commit':LOCK['source_commit'],
-            'removed':old['runtimeId'],'cache_removed':True,'student_material_unchanged':True,
+            'removed':retired['runtimeId'],'bundled_preserved':old['runtimeId'],'cache_removed':True,'student_material_unchanged':True,
             'rollback':step['prior']['runtimeId'],'workflow_sha':os.environ.get('GITHUB_SHA')})
         assert paired[1]['source_commit']==LOCK['source_commit'] and paired[0]['source_commit']==adj['source_commit']
         assert paired[0]['learning_memory_sha256']==paired[1]['learning_memory_sha256']

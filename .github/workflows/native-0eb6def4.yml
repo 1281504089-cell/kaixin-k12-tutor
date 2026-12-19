@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scholar-0eb6def4-native-acceptance
+  group: scholar-0eb6def4-cleanup-acceptance
   cancel-in-progress: false
 jobs:
   native:
