@@ -25,7 +25,7 @@ from verify_bridge import run_probe
 
 def prepare(target, directory):
     manifest=read(HERE/f'bridge-runtime-{target}.json')
-    expected,=(row for row in read(HERE/'bridges-planned.json') if row['target']==target)
+    expected,=(row for row in read(HERE/'bridges.json') if row['target']==target)
     prior=INPUTS['prior'][target]
     compact=INPUTS['compact']
     assert manifest['commit']==LOCK['source_commit'] and not manifest.get('baseRuntimeId')
