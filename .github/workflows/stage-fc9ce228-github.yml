@@ -1,0 +1,36 @@
+name: Stage verified fc9ce228 GitHub update objects
+on:
+  push:
+    branches: [codex/desktop-stable-fc9ce228]
+    paths: ['qa/native-fc9ce228-publish/native-gate.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-core-updates-stable-deploy
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 105
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify signed aliases and stage exact archives behind existing defaults
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: python -u qa/native-fc9ce228-publish/stage.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: github-staged-fc9ce228
+          path: gh-stage-evidence/
+          retention-days: 21

@@ -1,0 +1,1360 @@
+{
+  "source_commit": "fc9ce228c517aa2b5e26e990dd7f76117e527234",
+  "core": {
+    "name": "kaixin-core-local-20261219-fc9ce228.tar.gz",
+    "bytes": 1143762307,
+    "sha256": "9fb02df37b53def213c6cb413181362bb315d27caa76e9d33a458d397e3884a6"
+  },
+  "built_at": 1797663091529,
+  "previous": {
+    "runtime-macos-x64.json": {
+      "id": 902717544,
+      "bytes": 7841,
+      "sha256": "fe81c17bf1603d699fbd7487bbc45da33235a9d1cfed85d2e9e94d1f0392dd84"
+    },
+    "runtime-macos-arm64.json": {
+      "id": 902717816,
+      "bytes": 7839,
+      "sha256": "a007c263fa955604de72a31e6c6d34e8886aea9df9cad6a4b97f1554f7f16d43"
+    },
+    "runtime-windows-x64.json": {
+      "id": 902718157,
+      "bytes": 7832,
+      "sha256": "98d2320d9c655062cab33432e5fe815452f0891d5049415507efa943674d251f"
+    }
+  },
+  "defaults": {
+    "runtime-macos-x64.json": {
+      "bytes": 7841,
+      "sha256": "f933b91cfbbfa242857c62d79302fbcd295cf21c47a01826a07c75b444d0d4e1"
+    },
+    "runtime-macos-arm64.json": {
+      "bytes": 7839,
+      "sha256": "a298b0be3a9080a375aaa7a69b94ab7b14811701ef51f61cfcf10cff8dd74cab"
+    },
+    "runtime-windows-x64.json": {
+      "bytes": 7832,
+      "sha256": "253568784cb1e01cd6b113d7e116539d7f4aaeeeefbf9731daa56f7c0fac2557"
+    }
+  },
+  "aliases": {
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-346ca41274b3.json": {
+      "bytes": 6641,
+      "sha256": "2fb844853b151af13b63b3c449e06e2346c91fa43e4af1b36994b934bca869bb"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-e2a196e1e65a.json": {
+      "bytes": 6669,
+      "sha256": "9108498b6e81b05ecf24b39bb301dcf9fb88f7f99d3b90dc8d8ccb2fe8ea5517"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-22eb20a39a60.json": {
+      "bytes": 6675,
+      "sha256": "60b2a52e62dbc9c4f7b85809e5276a57a351c0e99d173ee75c70944edf816b0c"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-3e8b6a21262c.json": {
+      "bytes": 6669,
+      "sha256": "41a4aecd3f8ab8bbdafd089182e19c42bad5c017860116c8758d04d1137c50f6"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-c452d12cb482.json": {
+      "bytes": 6671,
+      "sha256": "f919fdc2bc45900b6a20f4d4c5f9053ef9e914cf559dbeb80ff97a6a869d7f1b"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-c41831772671.json": {
+      "bytes": 6673,
+      "sha256": "b37d62529bb2713613f1ecd0b8d68a901321f41461f4e29d604454676f8f01c7"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-170a15b2f1a2.json": {
+      "bytes": 6672,
+      "sha256": "8ff247e7e819560135fa16bd80d84be965df6dfaff26abc8cc89531ab05ea0eb"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-80115ecd6d3d.json": {
+      "bytes": 6670,
+      "sha256": "70531ce399f59e1439734a3f757e3d9123e8fcf73d304b835f8418d4c242a54a"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-681a198cf308.json": {
+      "bytes": 6667,
+      "sha256": "0df7dceb997bcd7a1cb7cb29dc12d2ed495af774d6ff528e8fef635ab6ef5e6b"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-688da252df85.json": {
+      "bytes": 6672,
+      "sha256": "12a939a5a8debc7e2c9e0b2bad46e070b9e610f7ffcc36f2f39b5ad968d7b0eb"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-a521f11854b3.json": {
+      "bytes": 6672,
+      "sha256": "89b49da43bf568333f3c962ad98359fa7db88283bcccca45385beb8645b1ab93"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-7d62b8ead190.json": {
+      "bytes": 6669,
+      "sha256": "aced245303a2adb22efa69645271c6d51e3264aa28cee306d9c7ad5df83eb068"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-c70748768152.json": {
+      "bytes": 6670,
+      "sha256": "8dba0c570552fb7a8412b2f52f568f2a4b88c4423528ff073adca12b022329b5"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-43a8d480d5b9.json": {
+      "bytes": 6670,
+      "sha256": "0b5f87f0b302c1c1a7f6f97a3788b10ebe1036f64e526705e056fba757ec87ab"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-4fc8d877e09a.json": {
+      "bytes": 6670,
+      "sha256": "24bfca7ec1b60556629cd20f9f7281db9f7748b41764d1906d9bf822b5e2a5f0"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-a898dae55578.json": {
+      "bytes": 6670,
+      "sha256": "9dade06d9f0b6db06603b680962c075e7f4eed0d6313ca08dd58eb56abe3aa0c"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-efc97ca96fe4.json": {
+      "bytes": 6670,
+      "sha256": "a45ee3c5ecda2233fa25c54298b966588fff5aef501f59fbd087563edb2331ab"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-da8f97d625eb.json": {
+      "bytes": 6669,
+      "sha256": "501f3f7bf4c24adea27f6ff15885ad2e4cdf58821202c950729157b5819c31e7"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-0a88aea2bd5e.json": {
+      "bytes": 6669,
+      "sha256": "5ccb44a764d11a858c2d1825bec93b4dc4a475c79531116d7306a4b90499afad"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-20001c7d4d7e.json": {
+      "bytes": 6669,
+      "sha256": "0375a8ca2c5bcf642d63fb659287aa74059695623c673bb018464a98d8f1e816"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-77869c010a21.json": {
+      "bytes": 6669,
+      "sha256": "fa496a6aae31b9d304f1be59e1097020ec5987f97cfa8bb00428886aa52e46d8"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-29d17c35927d.json": {
+      "bytes": 6673,
+      "sha256": "814e4bb4e3332fb31a23afaf3e5a11948d67a65aabb9ee3677244f3091cb5cfb"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-6e91b9965da5.json": {
+      "bytes": 6678,
+      "sha256": "970ff74f86ee3bc3ee39308c328310ad52945b85666b2acf01bc94fbbf54714c"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-ec5453e867cc.json": {
+      "bytes": 6685,
+      "sha256": "ac6cab86ce6d68eadf031313dd3864e2665eb80f861b0c47b8c8f06a94cf62cc"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-23ce0cd6fba7.json": {
+      "bytes": 6674,
+      "sha256": "f21186b15e2c7edbf1d5635e1dd34e090653b076749eaf93ecee3eb18969fafa"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-eea59747cf49.json": {
+      "bytes": 6674,
+      "sha256": "831e200c9f44f73978413ec32a53aa5e6493c517042c55a1d14ed505ea50f66c"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-ea7810f851a6.json": {
+      "bytes": 6686,
+      "sha256": "0100f9014822005cd1b3bf6360ff63223061ca4427177f808655e198f4da00ac"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-5f49b91f1766.json": {
+      "bytes": 6671,
+      "sha256": "c9fd39fc7e4b0026d22c1f2f5af3358ae86bb0341c32e230c4fb81a3a59ff995"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-71f5d01f748f.json": {
+      "bytes": 6671,
+      "sha256": "6982edfaa9b9011f7aea5860d3c34bac4dfa60c9795a5c7ac3b8ff4ebd7cb4ac"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-96b2f1734ede.json": {
+      "bytes": 6672,
+      "sha256": "172032f940c3a5687d84508c1e8e68915c65b569086565acb95de3673a0d9ce6"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-98fb145ce709.json": {
+      "bytes": 6672,
+      "sha256": "f5a0c619b7d1abf78c19ac9ecddb3393caeece643a59240e507aca8dcfd0e152"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-c17b1e8e6b41.json": {
+      "bytes": 6672,
+      "sha256": "cad7d7481e21dbad8b0fd8fbe86891f6ef983eab9baf80a1db107b770f1ac651"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-357a9f56b3c6.json": {
+      "bytes": 6672,
+      "sha256": "d24964fdc8ae0f42f602391af5131db1c09ffa02d146a5077ccac86658cb1409"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-e64646441665.json": {
+      "bytes": 6672,
+      "sha256": "0569d9f4e0a4fe65165e25b31ba3e67f56b5a3d8f8fa25cf0e1cc48f3325d249"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-f7c60245d930.json": {
+      "bytes": 6672,
+      "sha256": "af1ac678da8d0bbade10d428f4028710e264a23ae60f361bed36791419079c39"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-aa2ee4b17a45.json": {
+      "bytes": 6672,
+      "sha256": "52956f79623f869a6393e5619d65062d58721de6f8a1ea059771e56d393ecc2a"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-5ab3b8e8face.json": {
+      "bytes": 6672,
+      "sha256": "5ed477cf436f316c1b306dc7baf05844843731b6272ab5cdb4660d75797e7bfb"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-69554320eb0a.json": {
+      "bytes": 6672,
+      "sha256": "546dbc62146692e44c6ced5c9f59638f4091c675b2b2688e7e69300735211cc7"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-114fc791476f.json": {
+      "bytes": 6672,
+      "sha256": "ca68865efe959eebacfc2220473ddd51ae4d524df925ae9d559b97c3708652da"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-7e0b81dd9817.json": {
+      "bytes": 6672,
+      "sha256": "6e72c13f96230e46ee706f67b82e2c2b2e6013fbe6a682ce3a963e0b75377d43"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-677914f8ae79.json": {
+      "bytes": 6672,
+      "sha256": "1ace1f5d75a0b028a893ac85efe0837c4669576fbc05536f1db789b34f39ad7d"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-f95c80b89876.json": {
+      "bytes": 6672,
+      "sha256": "f3763e6975289d04860174cb614e59e2f5b1f414588d2b8829d916c68cbe068c"
+    },
+    "runtime-macos-x64-20261219-fc9ce228-gh-base-bc2389fe8411.json": {
+      "bytes": 6672,
+      "sha256": "b7ca3fdf359cb0a0541a33807ea38bfc829875ba1ab801ec42c4f65abf51f89b"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-33f13d78d5c7.json": {
+      "bytes": 6647,
+      "sha256": "653f3254b0e31d6b3634626c9b6870ef543b233819db524aac00c7a1cbba6c1f"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-7744dbeb8d09.json": {
+      "bytes": 6675,
+      "sha256": "064db37e3e176e9ea69578e4e98d7dbd4bb48d3eddd6488c8d59e48af5aa0672"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-c09b1d53f8d0.json": {
+      "bytes": 6681,
+      "sha256": "9ed1092cb5ce3e2e0f661d4e1c1e65556f11d0f2cdd858dc899a8303d6030748"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-6c9c7f936933.json": {
+      "bytes": 6675,
+      "sha256": "a9eb38f2b7d1cf100d35da1ec6fb7f8e0c61a1f1a6c79d497e2b568e05dd8403"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-6f6222533fad.json": {
+      "bytes": 6677,
+      "sha256": "6f44cb695c9a7ebc9e05202a0df0eabfa42a929a579ff24ca1800fcb13ffc3b5"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-b83c8329037e.json": {
+      "bytes": 6679,
+      "sha256": "8456a9e86eb9825d48dd80db3e14d9df5c2f1909cf566319fbba1925d53f304c"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-b445b7c83c4d.json": {
+      "bytes": 6678,
+      "sha256": "c2c6f26d86b2a78b81129866133e7b96784ff9d84f524a0e605440df1c944fb5"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-194178f05eea.json": {
+      "bytes": 6676,
+      "sha256": "8f6892205b2fe1c9539f00a18f00ac17adee849411c69fdc9da246fb331c6943"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-7056f6bb9861.json": {
+      "bytes": 6673,
+      "sha256": "6329e4be3a093f16544fc890e2e8073c24029670cfee6aa03b178afd73bfb985"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-306c0073e240.json": {
+      "bytes": 6678,
+      "sha256": "6d63c5d84b50d8fb063f9678583c4fbd0f46b337aa2795f841de23072497294a"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-ba05e5de452a.json": {
+      "bytes": 6678,
+      "sha256": "af2482f15e03508e22a92a5cbf67b86322229bbcf8d17470810199d97a276513"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-cda1e4c99289.json": {
+      "bytes": 6675,
+      "sha256": "f557164e2bed503fa6ad46eb7914a55533996d9bee7974e26453b97ef85f6867"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-7c3938d776e5.json": {
+      "bytes": 6676,
+      "sha256": "6d1135123cdcbb0b084731301ba4ce4d12bcf878499c1cc6e3f956d9def6d827"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-6fbf654d5ac1.json": {
+      "bytes": 6676,
+      "sha256": "793df1af15aeda1baba6d4642b675fcef0378537c4b4e50d4b97ccfa897fe2c6"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-f24bcb9ab831.json": {
+      "bytes": 6676,
+      "sha256": "b58dd872f888d56a92fee7c56330c8ab487ea32ae45c2a90b3fc3c07adac0108"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-d9957978846e.json": {
+      "bytes": 6676,
+      "sha256": "03e256e9000ad78e64f4eedc741b9480c5f0c46d1be4b233061496439868a264"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-4f19a2730ed1.json": {
+      "bytes": 6676,
+      "sha256": "81cc6cfeebdd98f3b4be4bc30f0570fa593e1c2ee1cdf49f32077be298f41450"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-afbad5ed9bc4.json": {
+      "bytes": 6675,
+      "sha256": "da09f00cf0fd4ea8ff953dc0a50663dea72188f6a2d596a417158a45be20fbfb"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-1ba5c03632ca.json": {
+      "bytes": 6675,
+      "sha256": "0b1bf652f20328d978f9d6b083c3004886f51f20048758d33a2b5705d3282649"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-70cb97c3b840.json": {
+      "bytes": 6675,
+      "sha256": "68993ee2c3ce3a749c8c93a0422b4ae4d98e3afdb46e3c55cf9c77c717a3fd14"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-8fdc2e3e782e.json": {
+      "bytes": 6675,
+      "sha256": "a2ba3fec8fed33f47002a2aa8fcfb9fad3dbdbc3ed2840fb5d092eda18c0b11d"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-b34f5e7a134e.json": {
+      "bytes": 6679,
+      "sha256": "4b844eab292d402da070afadbd9efba83c4827ef2d86009e02791741ccd2803d"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-2ff4a4586e5d.json": {
+      "bytes": 6689,
+      "sha256": "7ffdd8bf2e6086b0d4e5cbbb64a77fe24adcd643e960dded6652de3d4855af21"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-1813d419f843.json": {
+      "bytes": 6680,
+      "sha256": "36bb2bfe05286c80cb77589e414fb49d55ceec0923091ef5e82b569fe9fe7670"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-30bd45c34bd3.json": {
+      "bytes": 6680,
+      "sha256": "c26aa02f205c9132fe40b04753559553c825755326e698746383fba19b4934af"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-dae624a8268d.json": {
+      "bytes": 6692,
+      "sha256": "8fd8e975b8ece366c0d230a3930a92dda484b1fbf72d507c83567b29bd8741e9"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-6a475a3feb76.json": {
+      "bytes": 6677,
+      "sha256": "9552f6c3f6dfc5aac3030261a805f17b58f2fe83db462026aa4116ccadfa7dbf"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-4e327124a8fa.json": {
+      "bytes": 6677,
+      "sha256": "560bc612b452c8a5bdaf552c9966ed0f71c5c00da82b6413879d55f2df986733"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-2f4df2dd5cc7.json": {
+      "bytes": 6678,
+      "sha256": "4c28540fe0dc2597b329b00af94db0bca8b3d3415323f463579e8c2d8782ad8c"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-7599ece7ca19.json": {
+      "bytes": 6678,
+      "sha256": "6617a0a3a324c443f02d5e6a2cf0da925fc13375acdf7e42bf444cc51c02ef2b"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-356936819b30.json": {
+      "bytes": 6678,
+      "sha256": "d08eb4b4ba8b6e4a720cb5a4b4693b7ea6dff6e506d2593b8b7285e13bfe5330"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-a0a879dd4a49.json": {
+      "bytes": 6678,
+      "sha256": "d0d3d7b43e3d7aa605701390cf2395eacd45a7d4f5590a8bfc6a8f0199614861"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-6cd020b2ede6.json": {
+      "bytes": 6678,
+      "sha256": "b5fbe6499e3319c87fefe1177beeed98e7ab71fb87b5bb84e2be287a55f9c93a"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-79dbd0d09ee9.json": {
+      "bytes": 6678,
+      "sha256": "1f8669953cb48bde46279e73a315985d8b8697c2370eb1deda0263932ff05643"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-f1c59e78a646.json": {
+      "bytes": 6678,
+      "sha256": "f8c8f2f9293bfddaf78fd13cacbd3685101f80b6549a2edde17ef30cb0dc8fde"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-82e0c0dc1a9a.json": {
+      "bytes": 6678,
+      "sha256": "e3786d34dfd9f1084d3eb20c7b199a007cdf465b302db16826fbb8547ddd09f5"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-f24516122911.json": {
+      "bytes": 6678,
+      "sha256": "e2c78e5c7db6c0e89378b9c19c2a5dbfd2d984dcb85399730ca1bd0b6aa8104c"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-5b1bc12d4577.json": {
+      "bytes": 6678,
+      "sha256": "66291b67b52f5c73d84134d402cb55342db375c7eb794e12bd334a457f0e8049"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-3e606cf99a8c.json": {
+      "bytes": 6678,
+      "sha256": "b0bf01c339ba55fc62aab09d8393bd36d14621f9b3a62ee9cc148866a2586dba"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-99657797a402.json": {
+      "bytes": 6678,
+      "sha256": "9c81b9ab410ec548ff4ab3cac202e79f6325ff24f5aa097daf9953c0e1f5a8ef"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-e2cc61956d13.json": {
+      "bytes": 6678,
+      "sha256": "1828bc3d9c3a435e27917e996545dc9a4d9c7cce7c56522cd8f7bb4fed3c3749"
+    },
+    "runtime-macos-arm64-20261219-fc9ce228-gh-base-13b5d297c3d2.json": {
+      "bytes": 6678,
+      "sha256": "3cb173abc7650c24d89f6962499aa33e9183e6784bb638bd0205e4595102eee7"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-346ca41274b3.json": {
+      "bytes": 6642,
+      "sha256": "f467c14e1d9bbadf4a04966d817e4e1b819695374f066e8fde615224f9da817e"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-bb8f5191555d.json": {
+      "bytes": 6672,
+      "sha256": "096bfa55cc546a8cd54ecd1c30bbbaa78cec9d704455f321c5826604bd1b6654"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-3e01c184c6a4.json": {
+      "bytes": 6678,
+      "sha256": "486c78d3a5db3a4a51db496ccc8e4de235c188eb85d39834de0cc6ce78ff2946"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-77b621411568.json": {
+      "bytes": 6672,
+      "sha256": "8ff2fa63f94a2f4b0e1f74e8b01c9b9087726a5856b64282cd6924a749e30b14"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-e4abdb1cb594.json": {
+      "bytes": 6674,
+      "sha256": "e74622682155e30611f886261ab7bb234a4b0bfa7f6a255cf23f6cad183daa92"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-afb4dfe97ae4.json": {
+      "bytes": 6676,
+      "sha256": "b57502356f273bf57a9c71e7cda8ef8215b69ff1fae7fb7b939fa364a726fd00"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-9b7c2b84f908.json": {
+      "bytes": 6675,
+      "sha256": "549b4151bc10666dde114572de156afab8b78971685215f316cc3e99af7e279d"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-7a52e2cacc9f.json": {
+      "bytes": 6673,
+      "sha256": "294dec79c40714ff96f6ef1ff4f477a4df230aa387fb0f33a52678573c9de0b0"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-573f105ed118.json": {
+      "bytes": 6670,
+      "sha256": "087e26e05cdcf4eef688b191db698c3e5faeb3926de490395d3ad97bfc4cdebd"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-324194bea65b.json": {
+      "bytes": 6675,
+      "sha256": "76973f10cf4dbbcecc3675738c9a3e5c8bcf71bd8264b6fe6d4ac4441611044f"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-a0419326e159.json": {
+      "bytes": 6675,
+      "sha256": "e0c2b222730ee8074316fae836265c440efce16e3edccb9d4400c7abd20497dc"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-967544a178f2.json": {
+      "bytes": 6672,
+      "sha256": "3f6e9e65d5c6653bb2d49c863cc41f5622dc86485ed074a93b043042706d185a"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-5a6e0e76c856.json": {
+      "bytes": 6673,
+      "sha256": "629922e41b3a9aeeeb8a1d865346eef5d10d9fca987c66398265c862326e583c"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-8690cf0863da.json": {
+      "bytes": 6673,
+      "sha256": "212001a75d3aa6a64f729c81baba3e5a2ec6de2b20305987f86802b8209bef73"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-51534d24d922.json": {
+      "bytes": 6673,
+      "sha256": "2b16bd7b559c6aa4c2df02845d5822817cd5d79e82fdc62d3c9424519cbdb393"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-1bb8a743bc42.json": {
+      "bytes": 6673,
+      "sha256": "972f1b92201101da648613dfbc3d82240d0fc6a5a329de8f51bd31a9715b4ab2"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-d86e6c1a78ce.json": {
+      "bytes": 6673,
+      "sha256": "ffac2cefb2b3a52e2a4ee35408ecd81a67224fdaf4a1e0404571b27e4aa00ab3"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-70c8bc192b30.json": {
+      "bytes": 6672,
+      "sha256": "c4810cf29b95f8cf4ff7db8208ff44aa681be6cd6edad2fb45b0e61de3fd7f8a"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-9b7dc543315e.json": {
+      "bytes": 6672,
+      "sha256": "cdc538dee5f7461576d23e02b7d0a74c279ac6efea6ccf69e6aff16ab902ba7b"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-e4b58f199119.json": {
+      "bytes": 6672,
+      "sha256": "70c1b6dd9b3766cd166fe943a6b05105f02f8f4f46a6993fb5ef4237591e9a6a"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-b6c3920aebfa.json": {
+      "bytes": 6672,
+      "sha256": "7fe7901f3fa5cefda176a18f266111ecb180145e1ce17ec75711641d6ae14f13"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-4557d1c62a96.json": {
+      "bytes": 6676,
+      "sha256": "b5f9dcfd2fc22e7c3207fdc85659b2a5851cf92f6a458f3494c10167592b50e5"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-6245df8566b7.json": {
+      "bytes": 6677,
+      "sha256": "3c97d0db89a069f5c77d074db5b1270527f1a9690695b79ca032d86fa86b3174"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-f1752e13feb9.json": {
+      "bytes": 6677,
+      "sha256": "794da06644e431fae14acf7aa3dce3fff1399543d460a95b88d220919d11a46d"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-317a2e477de5.json": {
+      "bytes": 6689,
+      "sha256": "53356f271800f7051154a0a34c816e7a00cdbc31653bd0364663316860f0ebc8"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-42be25309949.json": {
+      "bytes": 6684,
+      "sha256": "4a14fee4588853ad85aebafaeaef2c3b8411190cd6f539b12882d53f6db72520"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-fce72dbcb4ae.json": {
+      "bytes": 6674,
+      "sha256": "70173ccee910fea5f3a08854bd9d4b62575ace6edc157c30bcfc13d8ba6c2a40"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-ec33ba4fc73b.json": {
+      "bytes": 6674,
+      "sha256": "214c809f757838b96a125ff467a3d7782ecb46a32733295db338991c30f02880"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-72df7661ee50.json": {
+      "bytes": 6675,
+      "sha256": "c18a3d8ea828dc305a41f6f4e866a2b02cffbb956ca502a3f8966196bbe3f6b6"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-c036621d99a5.json": {
+      "bytes": 6675,
+      "sha256": "058ebccf3bfb6626d18597947216ff1cdd3a8eee94d4444436996951c9118524"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-5ac44f8c3bcb.json": {
+      "bytes": 6675,
+      "sha256": "8d5ce4afefb4e6697cf0b023af0b3efdf0ca5477c50ef6a839e3875e003ea059"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-16b0468fd239.json": {
+      "bytes": 6675,
+      "sha256": "048aeffbe4c9f7c7cbe380ec2c8029f0ab8ddbbe4288df19e974bc4db2b4427f"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-0bf21eca3cee.json": {
+      "bytes": 6675,
+      "sha256": "8d790c4a75537fb5e9cc54f93546a61dd982ab0df272cecedfef571eb96574c8"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-20b76cc0f7d9.json": {
+      "bytes": 6675,
+      "sha256": "e41b40ec21ab23563c4ca85ce334a28911afb7ad68b9ad4fbf491cd96d0fb83c"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-62544a784dcd.json": {
+      "bytes": 6675,
+      "sha256": "f604759642c7bbe0ac02e08478faa717d4ca09c13342ac4c9c5cc687822c18d3"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-7fecb4fac61f.json": {
+      "bytes": 6675,
+      "sha256": "9af8f1ac9742674403b316d4c70dfbe5910243a81fc937c5fe6f8e5ee9a515cf"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-b80bfe8c2cd7.json": {
+      "bytes": 6675,
+      "sha256": "3a44b659fdb813c996a13ede8a9670d95d392959fc92185e481be6118412dd63"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-c5e9689814ce.json": {
+      "bytes": 6675,
+      "sha256": "cc04c299e9f6f1c4da5d9ccd2a9d2cb06f9f4cd37676377894076884132af5dc"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-0950f48b0392.json": {
+      "bytes": 6675,
+      "sha256": "220c9a818653ac888f08ecaa65939d218f32e116b2648576acd66f74d6ea8639"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-64fa766e5c1e.json": {
+      "bytes": 6675,
+      "sha256": "1262b45dc3b3ac0426aaa4b924204df157b40a33a25c9c1eb2729064acd5fe04"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-88cf8c5748a1.json": {
+      "bytes": 6675,
+      "sha256": "b57a52805b8c20e4ba3791d81410811de18e8d59aa736d64ea3c0252e1b05b0a"
+    },
+    "runtime-windows-x64-20261219-fc9ce228-gh-base-b7257ffd2169.json": {
+      "bytes": 6675,
+      "sha256": "763cba0bcd959cf8ac268254fe5ba5e8efa9506c5c4e0573c5840754c724186e"
+    }
+  },
+  "archives": {
+    "kaixin-core-local-20261219-fc9ce228.tar.gz": {
+      "bytes": 1143762307,
+      "sha256": "9fb02df37b53def213c6cb413181362bb315d27caa76e9d33a458d397e3884a6"
+    },
+    "kaixin-bridge-20261219-fc9ce228-macos-x64.tar.gz": {
+      "bytes": 1931937004,
+      "sha256": "8d75aebddd04fa50a33cbc5bd2f92df441446ec2c62f9e865bbcd5b387d57f5b"
+    },
+    "kaixin-bridge-20261219-fc9ce228-macos-arm64.tar.gz": {
+      "bytes": 1898171160,
+      "sha256": "cf5793918d0d0b94e14702458743e9abc4960c38aed2511e3d72d9a0ecff54e3"
+    },
+    "kaixin-bridge-20261219-fc9ce228-windows-x64.tar.gz": {
+      "bytes": 1911319252,
+      "sha256": "52e420ec2ea9059fcb086fbfe36100f408d7d1ff835595d6437f95e18b06c179"
+    },
+    "kaixin-core-delta-4e3e2f96-to-fc9ce228-compact.tar.gz": {
+      "bytes": 6990832,
+      "sha256": "ce1e7546865a18ef06988de1ec62adcde74bc190b61a48a6decf8b788a9ef57d"
+    },
+    "kaixin-core-delta-4e3e2f96-offline-to-fc9ce228-compact.tar.gz": {
+      "bytes": 6991264,
+      "sha256": "7c964fad3638e362fa023d2964ed31546458b9ef7e1adf5223a7ad4181457cd1"
+    },
+    "kaixin-core-delta-5ca803b8-to-fc9ce228.tar.gz": {
+      "bytes": 135997323,
+      "sha256": "f16a3a9304acc8afa1ee7e1a5af9f8c1b52987d5151e28ef645d64783757853c"
+    },
+    "kaixin-core-delta-9719ddda-to-fc9ce228.tar.gz": {
+      "bytes": 293065361,
+      "sha256": "c7df1894fa21bb11f2ef82bdb9367c58fee66a0ef52a798a214c5e81afa116db"
+    },
+    "kaixin-core-delta-ef728cd0-to-fc9ce228.tar.gz": {
+      "bytes": 141685817,
+      "sha256": "9004c3586fe6c92502eb749b7875550f8f0aad592b1c744d3c0357f4ef5b2de4"
+    },
+    "kaixin-core-delta-e518af14-to-fc9ce228.tar.gz": {
+      "bytes": 142274208,
+      "sha256": "6f67b24d6dd73ac12920080e13dfe60b83995d7ba41d1b7db4dcf13378b9801c"
+    },
+    "kaixin-core-delta-3e5976fd-to-fc9ce228.tar.gz": {
+      "bytes": 142220340,
+      "sha256": "cece0957a1335a9b8e0f2ff0eaf78921a94f5e48d7e0c9e920dac7992f545435"
+    },
+    "kaixin-core-delta-a0e0ec7e-to-fc9ce228.tar.gz": {
+      "bytes": 290136446,
+      "sha256": "a3a9133d4bb74105ff7381cc521e9399445795e510c45822fb114ae5c7cae6cf"
+    },
+    "kaixin-core-delta-6c0d1ad6-to-fc9ce228.tar.gz": {
+      "bytes": 290168858,
+      "sha256": "3e730c95d514e264b5bacb501b872f1debdf82e89b49528b6777f911a3b3a465"
+    },
+    "kaixin-core-delta-c87a6f60-to-fc9ce228.tar.gz": {
+      "bytes": 290351435,
+      "sha256": "62f346d8dc135130153b342743002bd97ed6289d1dc89995e7cd897b718adc9d"
+    },
+    "kaixin-core-delta-7a8a1b0e-to-fc9ce228.tar.gz": {
+      "bytes": 290285176,
+      "sha256": "7006c1f3806ecb6d66027e10080f43615d63274c803db32287fefeec64956da8"
+    },
+    "kaixin-core-delta-8b2035a7-to-fc9ce228.tar.gz": {
+      "bytes": 290288515,
+      "sha256": "779560471d0b7815b977e27336c0a66273d009bd3fe1d08cc4da4c368ac1d666"
+    },
+    "kaixin-core-delta-18c90d90-to-fc9ce228.tar.gz": {
+      "bytes": 290427472,
+      "sha256": "d30840acbece137b16b423c97a34d7eb65c97fdbbb2b7c50a821f8a767760598"
+    },
+    "kaixin-core-delta-7efc5dc2-to-fc9ce228.tar.gz": {
+      "bytes": 14832948,
+      "sha256": "c7a63e7bf825c977bff4971f9b4c91960fe305988c5f9e3f268ddb1cfed3af15"
+    },
+    "kaixin-core-delta-7efc5dc2-offline-to-fc9ce228.tar.gz": {
+      "bytes": 14832970,
+      "sha256": "dfb371b2e7713ec3eadd1a308eee04630b6d2c0c23b59fc1ca1f7373d648b1e8"
+    }
+  },
+  "retire": {
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-1813d419f843.json": {
+      "id": 797946458,
+      "bytes": 1074,
+      "sha256": "a6bb1bff03fff2cd4ad9968861cc07472daaf1137d42bfb067deb99c911cc318"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-194178f05eea.json": {
+      "id": 797944902,
+      "bytes": 1070,
+      "sha256": "0e30cca832db1944af750e37f37b3e1ad36d8022ce1f0303ecd275f67c2e6c69"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-1ba5c03632ca.json": {
+      "id": 797945935,
+      "bytes": 1069,
+      "sha256": "ddbe079ee91a1eb980ff6e00f16beafbf3f6a14f41298a080779627c0f0e4bbb"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-2f4df2dd5cc7.json": {
+      "id": 797946953,
+      "bytes": 1072,
+      "sha256": "0ee488e33edf35088ac18dae93c23911f84b5be2e97406892f837bc8fb088113"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-2ff4a4586e5d.json": {
+      "id": 797946368,
+      "bytes": 1083,
+      "sha256": "05ae328aa99500867dabd0a293d3f30def2623ca3420c7dd2bb219c75b747443"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-306c0073e240.json": {
+      "id": 797945100,
+      "bytes": 1072,
+      "sha256": "dcb590342cef37821b80dcdedfb3cecb7b203c1ce04c2991dfcd508b87f9b48b"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-30bd45c34bd3.json": {
+      "id": 797946600,
+      "bytes": 1074,
+      "sha256": "151bf00efbebd9443d7156b333bba80df0198c55dfe13a9f266068b0988639fa"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-33f13d78d5c7.json": {
+      "id": 797944249,
+      "bytes": 1041,
+      "sha256": "7c8b376060de8173feaf15347153f6e946a41d92ff404a80147b344262b46215"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-4e327124a8fa.json": {
+      "id": 797946869,
+      "bytes": 1071,
+      "sha256": "f2654c7ae4feac63dec17a83de0e6da54352b3c9cedb21e3bb16601eb5fcc503"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-4f19a2730ed1.json": {
+      "id": 797945759,
+      "bytes": 1070,
+      "sha256": "4edb7fefb34597a6ddc3d4b3670b012d16432aaa0888dbecec219f05812256f7"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-6a475a3feb76.json": {
+      "id": 797946774,
+      "bytes": 1071,
+      "sha256": "588a29eefaef1305ea40d0ed4daa6442976afbbacb724eff26e2a1b1413480ad"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-6c9c7f936933.json": {
+      "id": 797944492,
+      "bytes": 1069,
+      "sha256": "1e574036fa855c4f5ffdce3117d9372053d6b3a1f0334b2a25d00f4cae8b8745"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-6f6222533fad.json": {
+      "id": 797944650,
+      "bytes": 1071,
+      "sha256": "00377b2064cfcf122f1d88ddfa59ebd66f24dd95433d2ad22f8c1b0a686d0271"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-6fbf654d5ac1.json": {
+      "id": 797945478,
+      "bytes": 1070,
+      "sha256": "62ef20cf46fa9b45c94c90cd5e90ab4b56fcdd7af4f1ad93786adb0f87a2cb6c"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-7056f6bb9861.json": {
+      "id": 797945015,
+      "bytes": 1067,
+      "sha256": "c45048e8133e8e9f7fe4f0d60c4a55d6c32fcd8534fc8041744f95c32ae04dc8"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-70cb97c3b840.json": {
+      "id": 797946029,
+      "bytes": 1069,
+      "sha256": "f60e821b07e33c1b923ef13aed74377ff0c9992c66d3df17af54f91893743bc8"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-7744dbeb8d09.json": {
+      "id": 797944354,
+      "bytes": 1069,
+      "sha256": "bcd838e3286d8f07b3f12d539efc70e4fce8cbf5594daf4a1d62cf041aeec461"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-7c3938d776e5.json": {
+      "id": 797945370,
+      "bytes": 1070,
+      "sha256": "ce02c826cc6c5704f675b492524735a3028a1c8e5929c7f1118a620b8b129818"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-8fdc2e3e782e.json": {
+      "id": 797946151,
+      "bytes": 1069,
+      "sha256": "0d2079401b84e9da3fa962237df8dd209560e4a51eb3cab1d53292483c500b00"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-afbad5ed9bc4.json": {
+      "id": 797945838,
+      "bytes": 1069,
+      "sha256": "f9ae2391e83298af4ec9e05dbd1938d2a31c00b60e91c93ad8debb6fa296d67c"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-b34f5e7a134e.json": {
+      "id": 797946260,
+      "bytes": 1073,
+      "sha256": "8b57291e22baab40713141c769ba120d451f1a24514857d363f4a15394437731"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-b445b7c83c4d.json": {
+      "id": 797944817,
+      "bytes": 1072,
+      "sha256": "f570ffe1f139531b4ef3ab625f9e0efe84f7c89ec64a819bef4643258f3b47fa"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-b83c8329037e.json": {
+      "id": 797944738,
+      "bytes": 1073,
+      "sha256": "3dc4592f791576e362a5839565f7904f8f66b4e0b23acd5171deedcc2477311d"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-ba05e5de452a.json": {
+      "id": 797945199,
+      "bytes": 1072,
+      "sha256": "cca076752433f2d3bf6a6d1224c9d015509a9bfb200d8d19e8ed8f686a65cf64"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-c09b1d53f8d0.json": {
+      "id": 797944413,
+      "bytes": 1075,
+      "sha256": "f23ef08125beb7e7841f8e720d90e0bb3dce08e1be098ff37d337e04c01439b4"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-cda1e4c99289.json": {
+      "id": 797945286,
+      "bytes": 1069,
+      "sha256": "83681946e76fde4ae5365e8451616dc891328bf1a074429eeb8f3c846d832751"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-d9957978846e.json": {
+      "id": 797945674,
+      "bytes": 1070,
+      "sha256": "77bc3eb90f4d44c59f41e5e72e4f9eae737703ab50cc0863d125f144d37c31f2"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-dae624a8268d.json": {
+      "id": 797946700,
+      "bytes": 1086,
+      "sha256": "c9811b7d7131eda213557334a10fc19413fc650678122b476bf33b7f24aa259d"
+    },
+    "runtime-macos-arm64-20261127-9719ddda-gh-base-f24bcb9ab831.json": {
+      "id": 797945574,
+      "bytes": 1070,
+      "sha256": "1e5e1f7b9e0c995821a50185eb43187aeca93f3fbb2a9d0fad8360b4e51cb3b5"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-0a88aea2bd5e.json": {
+      "id": 797943121,
+      "bytes": 1063,
+      "sha256": "c4dc9c65948ad05f655f75d07266cdcaa38b9991cad15e5df1a245ea337d2037"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-170a15b2f1a2.json": {
+      "id": 797942008,
+      "bytes": 1066,
+      "sha256": "b64b51f50debb8f7326ea3efecb00d322fc2baae0058727c7db08cef37d39a02"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-20001c7d4d7e.json": {
+      "id": 797943180,
+      "bytes": 1063,
+      "sha256": "708e44b19f0f2d45717cf281296d6d00a564367bad384a601c26064be08a5414"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-22eb20a39a60.json": {
+      "id": 797941617,
+      "bytes": 1069,
+      "sha256": "860e517771379d89f41f774bf839f703b3e10cc252e1ecbd01de6285f7fa8815"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-23ce0cd6fba7.json": {
+      "id": 797943722,
+      "bytes": 1068,
+      "sha256": "4a3c83b7af46e4a1b2c8e0b1b85ef48f36bf2da67d6b1a5f830fd28235f3c56d"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-29d17c35927d.json": {
+      "id": 797943376,
+      "bytes": 1067,
+      "sha256": "b28cb6956bd832a3887e206a115e63bd79396abc13fe8d7f2ac456ea1ba67e62"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-346ca41274b3.json": {
+      "id": 797941398,
+      "bytes": 1035,
+      "sha256": "78fedb035675290950ab284b9673fa5e1e04f0e4ba5286fb3bb64ac45f00a289"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-3e8b6a21262c.json": {
+      "id": 797941736,
+      "bytes": 1063,
+      "sha256": "9c7b62e0b44592a8f30583f8a02f8ac05d0f7f40333212b890c1c37696178e82"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-43a8d480d5b9.json": {
+      "id": 797942676,
+      "bytes": 1064,
+      "sha256": "188306cbcef7f39d1bb3d0fb8a00bf06f25cfc6c610728966d58c2eac791d386"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-4fc8d877e09a.json": {
+      "id": 797942756,
+      "bytes": 1064,
+      "sha256": "255e1977e563c0d81c992479118d814ab7936d7496dbdc4e99fb0b9127f91b91"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-5f49b91f1766.json": {
+      "id": 797943961,
+      "bytes": 1065,
+      "sha256": "92b203eee37b01f9c1b673d7c52baef2fabe7712551781523825dd022ae66722"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-681a198cf308.json": {
+      "id": 797942191,
+      "bytes": 1061,
+      "sha256": "5d70007e27e538f114682acaa170356ed5571f38af439ba12cd94a2031279964"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-688da252df85.json": {
+      "id": 797942294,
+      "bytes": 1066,
+      "sha256": "734c14ad426d4790f062a6c9b129156063424f8aa223f8a9dc99a5653630480f"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-6e91b9965da5.json": {
+      "id": 797943483,
+      "bytes": 1072,
+      "sha256": "356db20d90718a02626587d0625226be5f4def38a09e0314d49ec07055744e60"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-71f5d01f748f.json": {
+      "id": 797944053,
+      "bytes": 1065,
+      "sha256": "0b19998ef43d41b55b915d92c23cfa51aed8242b60379473ea8cf8340845eea6"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-77869c010a21.json": {
+      "id": 797943267,
+      "bytes": 1063,
+      "sha256": "5cd1e42a3d068ec4f059ce5b7d684cde8516e73722da484fbdd822598dd22b32"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-7d62b8ead190.json": {
+      "id": 797942478,
+      "bytes": 1063,
+      "sha256": "9bad14aac96a833c01797c4ffdf578d6a0cb5519c69777b4f85b018655c79ddd"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-80115ecd6d3d.json": {
+      "id": 797942113,
+      "bytes": 1064,
+      "sha256": "7fd9d6f5a862cd066de81a0709e794cf924e48a9daff8073abbf55cb3b88a91c"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-96b2f1734ede.json": {
+      "id": 797944142,
+      "bytes": 1066,
+      "sha256": "0fb556fa4f17b340456e715cc538b4f36b82e58e7010632523fb230fb63076a0"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-a521f11854b3.json": {
+      "id": 797942361,
+      "bytes": 1066,
+      "sha256": "532b6a372d1b59046dc372fd895d6cfc0b08789c87f800812f7a1011087f56f8"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-a898dae55578.json": {
+      "id": 797942848,
+      "bytes": 1064,
+      "sha256": "15f32094f9147d8fccb3a637f9131105f5eee0cbd7b9101ae15b8eb61f03d693"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-c41831772671.json": {
+      "id": 797941915,
+      "bytes": 1067,
+      "sha256": "d27e450be94e8304095bfa4d9098dd6e2e98e2c5435fcf3b6d3d57fb3ddde081"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-c452d12cb482.json": {
+      "id": 797941823,
+      "bytes": 1065,
+      "sha256": "f8f370cf7a168401ef49af951ee49c965f23c147bf7c38c755e8fbe4f06b5505"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-c70748768152.json": {
+      "id": 797942568,
+      "bytes": 1064,
+      "sha256": "72a9a8e5f6c8c894ad85a50f307d62e46f04d9e31e1300104a2d5e48596f0589"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-da8f97d625eb.json": {
+      "id": 797943028,
+      "bytes": 1063,
+      "sha256": "c10fe75437fc7129c7fedeef98bd9d805af6fa0a751edfb2d95f877215d22237"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-e2a196e1e65a.json": {
+      "id": 797941518,
+      "bytes": 1063,
+      "sha256": "8b3c9b195c059a323296ea2bcb0aedc1b2aa9fd583b4780a0340091ceb5c4dde"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-ea7810f851a6.json": {
+      "id": 797943880,
+      "bytes": 1080,
+      "sha256": "43a234e7f86294c40def37891d8f733e6f6742b5aff0b7dc5b95795761131d82"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-ec5453e867cc.json": {
+      "id": 797943595,
+      "bytes": 1079,
+      "sha256": "dfc0084113733e3b55452949f3dfdeea1652c7d4314da7d2075ef6c309f23ccb"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-eea59747cf49.json": {
+      "id": 797943795,
+      "bytes": 1068,
+      "sha256": "b11ce87d2393d7b3b0f315ca0df80fd4fca64ebec60eb13fd8b103026ca4aa53"
+    },
+    "runtime-macos-x64-20261127-9719ddda-gh-base-efc97ca96fe4.json": {
+      "id": 797942940,
+      "bytes": 1064,
+      "sha256": "9952b1512bf7cc0102e8858607b2abac22f7b0930b921f7bcb50e67616321010"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-1bb8a743bc42.json": {
+      "id": 797948654,
+      "bytes": 1067,
+      "sha256": "6682fe8e57df8d38e7fb96abb390891f3953f030b09eb5b2e138eeba03994c5c"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-317a2e477de5.json": {
+      "id": 797949306,
+      "bytes": 1083,
+      "sha256": "d5722491c96dacac5fccb8712197ea09b6e493806f4194f31c982cb907a7a1b5"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-324194bea65b.json": {
+      "id": 797948050,
+      "bytes": 1069,
+      "sha256": "9f76bb596b87f0713e29fbf3444e2ecaefa6209388187fdd1baeb8f6e77c27da"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-346ca41274b3.json": {
+      "id": 797947045,
+      "bytes": 1036,
+      "sha256": "977788adfa15be762fa1751d892304fad059eb2c4b96d1e38079a3c34fd78344"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-3e01c184c6a4.json": {
+      "id": 797947230,
+      "bytes": 1072,
+      "sha256": "f1746b808f9a57ba4249b59ad17dc38c34e8bc2d2883ec5cf2fe85945df47998"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-42be25309949.json": {
+      "id": 797949391,
+      "bytes": 1078,
+      "sha256": "01df6e7c538e0b43c0f7d315a93e33801b295cb6c5d84457a50abf52637ee6e8"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-4557d1c62a96.json": {
+      "id": 797949087,
+      "bytes": 1070,
+      "sha256": "5c86024aabe02585105d1861255acad3e797051fc7aa4a7ca736337f20196fce"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-51534d24d922.json": {
+      "id": 797948508,
+      "bytes": 1067,
+      "sha256": "61af833e529e0afd22581f8523941ce3f7c92ddcf9f54f6cad02a191c4d23a7e"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-573f105ed118.json": {
+      "id": 797947914,
+      "bytes": 1064,
+      "sha256": "bc738fd80c6a5178157754ae392c7da991e238c264ea5df7f9884ae291454cc0"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-5a6e0e76c856.json": {
+      "id": 797948319,
+      "bytes": 1067,
+      "sha256": "17ff34226b7a6b28d52d4c42beb8089ac3c0a8941f0165ecc09f8e4f938e47e5"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-6245df8566b7.json": {
+      "id": 797949174,
+      "bytes": 1071,
+      "sha256": "7d064069de73b124d96e2f983e59edb8041f2d5603ef194f494dd500e37447bf"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-70c8bc192b30.json": {
+      "id": 797948828,
+      "bytes": 1066,
+      "sha256": "ec0d539691a2823974798bd27583c4e400d68faca42ec97c6cfdb73800e3891e"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-72df7661ee50.json": {
+      "id": 797949673,
+      "bytes": 1069,
+      "sha256": "125acb367e23247f6501c4aa813686323a834478271007f3491bb90c9f9303b6"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-77b621411568.json": {
+      "id": 797947337,
+      "bytes": 1066,
+      "sha256": "632eeb806ac8841aa838688474f358180f5c54ed59aa92df73dd5062d7761866"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-7a52e2cacc9f.json": {
+      "id": 797947782,
+      "bytes": 1067,
+      "sha256": "44b30ec656050f1d576b31a11836d1a43e5344b726bf93d8c3d3f40303ecfa3f"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-8690cf0863da.json": {
+      "id": 797948401,
+      "bytes": 1067,
+      "sha256": "d33f87e53b6c5ae6878d9201dba9b727a2d975289493e7d875c397dc31a2b4e1"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-967544a178f2.json": {
+      "id": 797948230,
+      "bytes": 1066,
+      "sha256": "79f7e9c3baf9eb6bfdd675ce590fb7c18c6ec691e7ee3e05fdf61a2f753d2011"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-9b7c2b84f908.json": {
+      "id": 797947671,
+      "bytes": 1069,
+      "sha256": "d2a288c32d005880790e76f7d524f330393c892b1f4a502c226332f663ca8446"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-9b7dc543315e.json": {
+      "id": 797948896,
+      "bytes": 1066,
+      "sha256": "bdfb2b68f292efba82a869a45c30933b2129b6258a5c3742a72d63f65e7a5dee"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-a0419326e159.json": {
+      "id": 797948153,
+      "bytes": 1069,
+      "sha256": "6cea99f240299b203686dbf93586b772de61563ad75fa4f0f17193c67d0290f6"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-afb4dfe97ae4.json": {
+      "id": 797947552,
+      "bytes": 1070,
+      "sha256": "c7bd62808f85a7717a7a06d80fad454e74f2010d5fa05005706fede3881fe43c"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-b6c3920aebfa.json": {
+      "id": 797949011,
+      "bytes": 1066,
+      "sha256": "09c8624869368b157c341b0f103446929ce5613c7bdfc016a3066c656b9e8deb"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-bb8f5191555d.json": {
+      "id": 797947135,
+      "bytes": 1066,
+      "sha256": "b1887adbc32f4b9ab2dc76ae9d61d12bae694adb741f60d002dae61efe42afdb"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-d86e6c1a78ce.json": {
+      "id": 797948749,
+      "bytes": 1067,
+      "sha256": "d2dde24a55078f597e05a6e54ab3600e6b1fefbf98c8482e81abe12206b388d7"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-e4abdb1cb594.json": {
+      "id": 797947459,
+      "bytes": 1068,
+      "sha256": "8a0b8974693cf7e349a32ad29fcc35cdd769fc9045252a496005ba1f19d47189"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-e4b58f199119.json": {
+      "id": 797948957,
+      "bytes": 1066,
+      "sha256": "3210fa743a598869a55a028d636e539622e8d06821efae20b48e9389b6a631bb"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-ec33ba4fc73b.json": {
+      "id": 797949596,
+      "bytes": 1068,
+      "sha256": "551debebe6bb403a09411b5c260516157ba52d70db392ff4b2f3ff7130064d23"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-f1752e13feb9.json": {
+      "id": 797949243,
+      "bytes": 1071,
+      "sha256": "f08ace4b477162e9160b05808ffeaacf62bb5ada36d88cd0e10b7945d0c00581"
+    },
+    "runtime-windows-x64-20261127-9719ddda-gh-base-fce72dbcb4ae.json": {
+      "id": 797949497,
+      "bytes": 1068,
+      "sha256": "82db54e26ed7f4b81972dcbee7c784547fd23b1c35dbb69f6ca893edc9d0c20b"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-1813d419f843.json": {
+      "id": 821754651,
+      "bytes": 1075,
+      "sha256": "3d84051b19595b295677b0fb8675c9da5856b3fc48f69ff7c27b42b2842e17d1"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-194178f05eea.json": {
+      "id": 821752799,
+      "bytes": 1071,
+      "sha256": "378b5943479f64fc392816c12661c57861e47a7f527c3fd8902173cf0ef907f9"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-1ba5c03632ca.json": {
+      "id": 821754028,
+      "bytes": 1070,
+      "sha256": "816f5e7520b94e42225e7c110b147b921b50a7850e33d3187f5d9b963003c295"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-2f4df2dd5cc7.json": {
+      "id": 821755340,
+      "bytes": 1073,
+      "sha256": "0ef176ff72b60e38b0043e5cf0e6fb1ca9fc51c8515fb208970f495b3831e8f1"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-2ff4a4586e5d.json": {
+      "id": 821754528,
+      "bytes": 1084,
+      "sha256": "10482285e5204ed562b9bf1116dea2b0e39e9de14022d5dc2aab6d63e3b5254c"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-306c0073e240.json": {
+      "id": 821753018,
+      "bytes": 1073,
+      "sha256": "c2cc650dbcd94d6068913f80b857b7b3210e9e403ba68d1c9d0c71cc6c9c04c6"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-30bd45c34bd3.json": {
+      "id": 821754754,
+      "bytes": 1075,
+      "sha256": "02af80c8787913924b27ad478f548c99d907cea2948a89dd1cc589c7b07ea8c8"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-33f13d78d5c7.json": {
+      "id": 821751794,
+      "bytes": 1042,
+      "sha256": "de068182dfe87b61ee6a7f82bc0373992e8a5b59083bf8c0f77dd30000ce3184"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-356936819b30.json": {
+      "id": 821755582,
+      "bytes": 1073,
+      "sha256": "a8d66fcbd880afefe22eded4ece5d24b5625201e3266b6d75046e0143ace3af5"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-4e327124a8fa.json": {
+      "id": 821755153,
+      "bytes": 1072,
+      "sha256": "07507453c85e4712da49b4ade05f37ddf1b692a4815fc2b67eac764e845956a5"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-4f19a2730ed1.json": {
+      "id": 821753820,
+      "bytes": 1071,
+      "sha256": "3795bc29663f46b7049c37b51f8d54ccdc18e1d0161bdf69853c3d9e3baf3e9f"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-6a475a3feb76.json": {
+      "id": 821755022,
+      "bytes": 1072,
+      "sha256": "5845b77f4460ce56b4bd6974dcb9a352a7457073ab4bd8e6fe0a5f1ee763d3ba"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-6c9c7f936933.json": {
+      "id": 821752233,
+      "bytes": 1070,
+      "sha256": "23c92922749fb8460997ab542e2e422c54c6957caf88af6d42f7f73b8ae90b9b"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-6f6222533fad.json": {
+      "id": 821752432,
+      "bytes": 1072,
+      "sha256": "b5478cd290175fe5db4971cac9d5125c179de9e0e197936fcf9abf36499ddd65"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-6fbf654d5ac1.json": {
+      "id": 821753494,
+      "bytes": 1071,
+      "sha256": "569e7989959ad66f8423231234f7b8783920f2c2ca6ca72117d3460e56eb667c"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-7056f6bb9861.json": {
+      "id": 821752895,
+      "bytes": 1068,
+      "sha256": "f5edc4201438a754a30a84c224895f6fb2f9487c88fd0ba1ecfc9b58883bd420"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-70cb97c3b840.json": {
+      "id": 821754145,
+      "bytes": 1070,
+      "sha256": "cdf51291708f60f847e8a2f5d356884a121acd4cf21839c06edabe03ea12f51d"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-7599ece7ca19.json": {
+      "id": 821755446,
+      "bytes": 1073,
+      "sha256": "2025a196de33a19cfa624d20b02a1be7d731246de595c69a90979d652c8d4f0a"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-7744dbeb8d09.json": {
+      "id": 821751961,
+      "bytes": 1070,
+      "sha256": "af26fcfe2bb3f6a9ad176d1331a2fe199c0c06cddb98c21cd394354138451355"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-7c3938d776e5.json": {
+      "id": 821753390,
+      "bytes": 1071,
+      "sha256": "f7e4fa3495d78f5a47805a5ec39add19d32a60002052860b240ada2c371f8bad"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-8fdc2e3e782e.json": {
+      "id": 821754262,
+      "bytes": 1070,
+      "sha256": "01fea2b320ff4ac36fdc6b3748079a3f98e77b1258e0efab461ff0e572139bab"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-a0a879dd4a49.json": {
+      "id": 821755736,
+      "bytes": 1073,
+      "sha256": "f2d7894cf6ce85af75b46433b9a02b13b75961b48600213293bd965f745a65b6"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-afbad5ed9bc4.json": {
+      "id": 821753909,
+      "bytes": 1070,
+      "sha256": "1202bfcc12e375fa946820fb887e659d4182d3aac6baa5ba92a65e0990102ccd"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-b34f5e7a134e.json": {
+      "id": 821754415,
+      "bytes": 1074,
+      "sha256": "d46b24ced49e2f8e461fd9d5de7acf074f01aab724394e66ab98b505b1affc24"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-b445b7c83c4d.json": {
+      "id": 821752681,
+      "bytes": 1073,
+      "sha256": "2e3afd10bab615892484ccc7617f80f3601c0525e859faffdfeb83335c9cc3f0"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-b83c8329037e.json": {
+      "id": 821752560,
+      "bytes": 1074,
+      "sha256": "ac9e47c44cbedd53dd1c8437a960acb177df65578deabf7b5b8f7405d21d6f29"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-ba05e5de452a.json": {
+      "id": 821753147,
+      "bytes": 1073,
+      "sha256": "6a4b0b0c407d6c16bbe1034f551a62f97801af3ff90e062b7ec83c37859e6968"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-c09b1d53f8d0.json": {
+      "id": 821752097,
+      "bytes": 1076,
+      "sha256": "fcb6031757c87184bcc1ef73a3755ec193818b1cb60d02d52d33952e1d154f5c"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-cda1e4c99289.json": {
+      "id": 821753284,
+      "bytes": 1070,
+      "sha256": "250327a06c67afe975a5a521d955786e98450b55bb01d868ab36a01573b58f4f"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-d9957978846e.json": {
+      "id": 821753725,
+      "bytes": 1071,
+      "sha256": "3f4d98c0ff82a7f46d7826fe20de7ae8b024d0b5629d5c02d0a7e99b735d5e63"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-dae624a8268d.json": {
+      "id": 821754878,
+      "bytes": 1087,
+      "sha256": "7574d6daba5bc663eaf3a77b52c0721b8d6b20b6edab696f1067767eaff422b5"
+    },
+    "runtime-macos-arm64-20261202-18c90d90-gh-base-f24bcb9ab831.json": {
+      "id": 821753586,
+      "bytes": 1071,
+      "sha256": "3be1d2c6376d324a5a04b8eb5a63e8301730037fe5a5aefb14dc4c082732cea2"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-0a88aea2bd5e.json": {
+      "id": 821749969,
+      "bytes": 1064,
+      "sha256": "bb1800f54451085272f3bd187ab20df81ec40d31884fff4d76554db618d0db61"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-170a15b2f1a2.json": {
+      "id": 821748655,
+      "bytes": 1067,
+      "sha256": "1be63f8df01c3975f16125e534816559b8d802b1992987d7fba85b3b3c846981"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-20001c7d4d7e.json": {
+      "id": 821750087,
+      "bytes": 1064,
+      "sha256": "e4d4e212903dfa05a9b5fceaf2283f40db2431cc674d9f75cd520c24fda94472"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-22eb20a39a60.json": {
+      "id": 821748091,
+      "bytes": 1070,
+      "sha256": "3585b73c280db97167372a57963750fe843abbe7505503de7cac2a6a5ba113ce"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-23ce0cd6fba7.json": {
+      "id": 821750658,
+      "bytes": 1069,
+      "sha256": "12735e169a55e3b307f16bb50c42f36ac7d4bc694138f938ff94d4707603ede3"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-29d17c35927d.json": {
+      "id": 821750339,
+      "bytes": 1068,
+      "sha256": "80aa762e3947c30809c7e70d6a7b0471c8028b4a89332d178b89875fef8d4c7f"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-346ca41274b3.json": {
+      "id": 821747856,
+      "bytes": 1036,
+      "sha256": "e2b784528ea1080df5a4b4c9185bee3a4d615f660a4284a19a324c97c5df1a05"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-357a9f56b3c6.json": {
+      "id": 821751693,
+      "bytes": 1067,
+      "sha256": "e159c490a7d9ec28f570213796b20b171b836d3f4ff07fc43b46d3e5ec68aeb8"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-3e8b6a21262c.json": {
+      "id": 821748227,
+      "bytes": 1064,
+      "sha256": "572f0ae24c82fe3eaad2d6f9c22197b646744901978fa21c3eaa58890a65c61e"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-43a8d480d5b9.json": {
+      "id": 821749359,
+      "bytes": 1065,
+      "sha256": "c58f605bce61bf33c2c807f63610667a49e77f07bbbbafe30a2206db1c407da4"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-4fc8d877e09a.json": {
+      "id": 821749499,
+      "bytes": 1065,
+      "sha256": "0473e3d3e2890f1fb3c723e728fa9018acd1dd3ef79a5d2b669f31da4c1f5d3b"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-5f49b91f1766.json": {
+      "id": 821751045,
+      "bytes": 1066,
+      "sha256": "90eb310998cf16db8e085dc84c589288bc5fd816f1b962487d71f3062b838594"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-681a198cf308.json": {
+      "id": 821748867,
+      "bytes": 1062,
+      "sha256": "4d8b56ba706479dadf8e9ae6e38ebbbd638bab476c95fcb1328b8dcce5e63331"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-688da252df85.json": {
+      "id": 821748965,
+      "bytes": 1067,
+      "sha256": "4f21b974ea527008553575db305c05ab13da4370bd8968542be331abed8bd7ff"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-6e91b9965da5.json": {
+      "id": 821750459,
+      "bytes": 1073,
+      "sha256": "1189237d772b1dd7a148157746fa62007d8e2a38f82944b6eabd40897436d818"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-71f5d01f748f.json": {
+      "id": 821751154,
+      "bytes": 1066,
+      "sha256": "c760fdf69e2442f97728dd9fda9922864833b02c980867d3fe6250b38033deb7"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-77869c010a21.json": {
+      "id": 821750221,
+      "bytes": 1064,
+      "sha256": "8e3a10352c3f585f52d90bc284858c8696bd4dd1c86d9e6268b32175f2d9999a"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-7d62b8ead190.json": {
+      "id": 821749182,
+      "bytes": 1064,
+      "sha256": "0d95e416852adadffde655391e59172bfa368e71e4a2709d587733b1dd3b1ed1"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-80115ecd6d3d.json": {
+      "id": 821748772,
+      "bytes": 1065,
+      "sha256": "f1986021ebf43bc66b1a6acc7516805291fca676eaa9f765b07b8db6f700879d"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-96b2f1734ede.json": {
+      "id": 821751272,
+      "bytes": 1067,
+      "sha256": "44c2bd9c940232f31774a5d85f6d7be7ca30ef67291e30c42ae26f1a60b401b6"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-98fb145ce709.json": {
+      "id": 821751410,
+      "bytes": 1067,
+      "sha256": "329afe68e160ffbfca6359ac9262abab68c1aa4f2512ef499123e5aec3ecea24"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-a521f11854b3.json": {
+      "id": 821749049,
+      "bytes": 1067,
+      "sha256": "0eb5b5abe08736d190fcb3bebfd16a31e9b53be0ad1d45a42f81598842e8ec4d"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-a898dae55578.json": {
+      "id": 821749577,
+      "bytes": 1065,
+      "sha256": "cb9e500b17def3c66b6dd7d3a4412d5eaa8d2de719f6bb3c161e1e32fe25bdd1"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-c17b1e8e6b41.json": {
+      "id": 821751562,
+      "bytes": 1067,
+      "sha256": "ba1b9aeb0970d649ff7f479284c18d0f5ae22ec6dbaa0d4a561da9532c6e00fb"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-c41831772671.json": {
+      "id": 821748525,
+      "bytes": 1068,
+      "sha256": "cdb295c58ae9bfccb93b815e1c3afa95027c8bbf3333900eb8182514cc04108d"
+    },
+    "runtime-macos-x64-20261202-18c90d90-gh-base-c452d12cb482.json": {
+      "id": 821748368,
+      "bytes": 1066,
+      "sha256": "fd661b78ede8100052db9a1b0524ca337c2378524a53012ba0af3943e2736f4d"
+    }
+  }
+}
