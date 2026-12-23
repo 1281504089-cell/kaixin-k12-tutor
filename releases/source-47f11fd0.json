@@ -1,0 +1,30 @@
+{
+  "previous": "fc9ce228c517aa2b5e26e990dd7f76117e527234",
+  "original_candidate": "77837ed6b0d82ac0ed37407f0c49a1afd2e7d5f5",
+  "final": "47f11fd06b75a116ac1717ae1a1a3063ec0f1340",
+  "final_tree": "1c6f26ad552257f0fd1825f0fadfa8be6fceea01",
+  "transition": "20a3abe94a8dad1330d3d0e94d84324545324c78",
+  "transition_tree": "d22a802034b0b36600a6f81a6a752db3e0da6fc4",
+  "compatibility_candidate": "52669e3dcce4eafd2a7fc74fa86181d2b813232c",
+  "portability_predecessor": "5aca92bc920c1d7a84f1cc9b7992e56e4b05f541",
+  "bundle": {
+    "name": "kaixin-source-fc9ce228-to-47f11fd0.bundle",
+    "bytes": 548018793,
+    "sha256": "aaba5335737fb68b57f3816992be5752bf221b48a4772b86cb90d8cdb90c61f0",
+    "download": "https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261223-unified-47f11fd0/kaixin-source-fc9ce228-to-47f11fd0.bundle"
+  },
+  "core": {
+    "name": "kaixin-core-local-20261223-47f11fd0.tar.gz",
+    "bytes": 1803894567,
+    "sha256": "dd2a2fcbd7db88818bdb2e657b4d0b8303ad8b967902783ed16693007a6da1df"
+  },
+  "offline_core": {
+    "name": "kaixin-offline-core-20261223-47f11fd0.tar.gz",
+    "bytes": 2048397606,
+    "sha256": "1954c854440ff99f713ff3a274dbb71b4319b7848396d16b9890f9e4b9db621e"
+  },
+  "windows_installer_recipe": {
+    "commit": "96c489a927726c89d20bbe18c7b4832b776b1f83",
+    "url": "https://github.com/1281504089-cell/kaixin-k12-tutor/tree/96c489a927726c89d20bbe18c7b4832b776b1f83/qa/native-17bf2ce"
+  }
+}
