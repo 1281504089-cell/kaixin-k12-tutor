@@ -1,0 +1,132 @@
+"""Use the actual previous installer, signed candidate and isolated native window."""
+import argparse
+import json
+import os
+import platform
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import time
+
+from run_native import (HERE, LOCK, MACHINES, MEMORY, MARKER, boot, install_native, loopback,
+                        poll, prepare_candidate, read, recover, reseal_mac, run, sha, stop,
+                        verify_installed_math, verify_signature, wait_ready, write, RECIPE)
+from ci_repackage import replace_included_core
+from draft_assets import draft, historical_installers, pinned_draft_asset
+
+def activity(mapping,profile,resources,binary,output,baseline,first,final,required):
+    package=resources/'app/package.json'
+    original=package.read_bytes()
+    probe=resources/'app/compatibility-probe.cjs'
+    shutil.copyfile(HERE/probe.name,probe)
+    write(package,{**read(package),'main':probe.name})
+    reseal_mac(resources)
+    output.mkdir()
+    report=output/'compatibility.json'
+    with loopback(mapping) as origin:
+        config=output/'spec.json'
+        write(config,dict(initial=baseline,first=first,final=final,origin=origin,
+                          assets=[dict(name=name) for name in mapping],required=required))
+        started=boot(binary,profile,output/'window.log',KX_QA_RECEIPT=str(report),KX_QA_UPDATE_SPEC=str(config))
+        try:
+            def outcome():
+                failure=report.with_suffix('.json.error.json')
+                if failure.exists():
+                    raise RuntimeError(failure.read_text(encoding='utf-8'))
+                return read(report) if report.exists() else None
+            result=poll(outcome,2400,'Native legacy continuation and signed update')
+            assert result['passed'] and result['currentAfterRecheck'] and result['preservedLearningRecord']
+            # The final process may be the new launcher opened by the original app.
+            time.sleep(8)
+            return result
+        finally:
+            stop(started)
+            package.write_bytes(original)
+            probe.unlink()
+            reseal_mac(resources)
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('target',choices=list(MACHINES))
+    parser.add_argument('--evidence',type=Path,required=True)
+    args=parser.parse_args()
+    target=args.target
+    assert platform.machine()==MACHINES[target] and (os.name=='nt')==(target=='windows-x64')
+    assert os.environ['GITHUB_REF']=='refs/heads/'+LOCK['draft_branch']
+    row=LOCK['targets'][target]
+    evidence=args.evidence.resolve()
+    evidence.mkdir(exist_ok=True)
+    work=Path(tempfile.mkdtemp(prefix='scholar-native-',dir=os.environ['RUNNER_TEMP']))
+    assert shutil.disk_usage(work).free>sum(item['bytes'] for item in row['baseline_installers'])+sum(item['bytes'] for item in row['downloads'])
+    candidate,assets=draft(LOCK)
+    assert candidate['draft'] and candidate['id']==LOCK['draft_id']
+    files=work/'files'
+    files.mkdir()
+    receipts=[pinned_draft_asset(assets,item,files/item['name']) for item in row['downloads']]
+    write(evidence/'candidate-downloads.json',receipts)
+    downloads=work/'previous-installers'
+    write(evidence/'previous-installers.json',historical_installers(row,downloads))
+    old_install=work/'previous'
+    resources,binary=install_native(target,downloads,old_install)
+    if target!='windows-x64':
+        shutil.rmtree(downloads)
+        downloads.mkdir()
+    for name,manifest in row['manifests'].items():
+        write(files/name,manifest)
+        verify_signature(resources,manifest,LOCK['launcher_manifest'])
+    previous=row['baseline_manifest']
+    assert read(resources/'update/runtime.json')==previous
+    profile=work/'isolated-upgrade'
+    (profile/'workspace'/MEMORY).parent.mkdir(parents=True)
+    (profile/'workspace'/MEMORY).write_bytes(MARKER)
+    old=boot(binary,profile,evidence/'previous-window.log')
+    try:
+        wait_ready(old,profile,previous)
+    finally:
+        stop(old)
+    compatibility={name:files/name for name in row['compatibility_assets']}
+    first,final=row['first_manifest'],row['final_manifest']
+    seen=activity(compatibility,profile,resources,binary,evidence/'transition',previous,first,final,row['required_transition'])
+    assert seen['restarted'] and seen['oneConfirmation']
+    restored=recover(binary,profile,first,evidence)
+    assert restored['learning_record_intact'] and restored['phase']=='recovered'
+    # The same upgraded launcher can also download a signed complete multipart archive.
+    parts=profile/'active.json'
+    assert read(parts)==first
+    segment_route={name:files/name for name in row['part_assets']}
+    forced=files/'qa-full-fallback.json'
+    write(forced,row['full_manifest'])
+    segment_route[row['full_route_name']]=forced
+    full=row['full_manifest']
+    segmented=activity(segment_route,profile,resources,binary,evidence/'complete-fallback',first,full,full,row['required_parts'])
+    assert segmented['batch']==LOCK['source_commit']
+    shutil.rmtree(profile)
+    fresh=row['fresh_manifest']
+    replace_included_core(resources,files/LOCK['offline_core']['name'],fresh,LOCK['launcher_manifest'],
+                          {value['file']:value for value in LOCK['launcher_manifest']['files']})
+    media=prepare_candidate(target,LOCK['draft_tag'],old_install,resources,downloads,{'files':row['baseline_installers']},work/'fresh-installer-media',RECIPE)
+    pinned=[{'file':file.name,'bytes':file.stat().st_size,'sha256':sha(file)} for file in media]
+    fresh_resources,executable=install_native(target,media[0].parent,work/'fresh-install')
+    fresh_profile=work/'fresh-profile'
+    fresh_profile.mkdir()
+    app=boot(executable,fresh_profile,evidence/'fresh-install.log')
+    try:
+        opened=wait_ready(app,fresh_profile,fresh)
+        origin=opened.pop('origin')
+        runtime=fresh_profile/'runtimes'
+        core=runtime/fresh['runtimeId']/'core'
+        base=runtime/fresh['baseRuntimeId']
+        expected=run('node',HERE/'textbook-smoke.mjs',core,base,origin,timeout=420,capture_output=True,text=True)
+        opened['textbook_originals_verified']=int(expected.stdout.strip())
+        assert opened['textbook_originals_verified']==136
+        opened['math_materials']=verify_installed_math(origin,fresh_profile,core)
+    finally:
+        stop(app)
+    write(evidence/'native-acceptance.json',dict(passed=True,target=target,source_commit=LOCK['source_commit'],
+          core=LOCK['core'],offline_core=LOCK['offline_core'],native_runner=platform.machine(),transition=seen,
+          full_fallback=segmented,recovery=restored,fresh_install=opened,installer_media=pinned,
+          retained_media_path=str(media[0].parent),run_id=os.environ.get('GITHUB_RUN_ID'),workflow_sha=os.environ.get('GITHUB_SHA')))
+
+if __name__=='__main__':
+    main()
