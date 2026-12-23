@@ -25,12 +25,15 @@ for item in proof['installer_media']:
   continue
  path=root/name
  assert path.resolve(strict=True)==path and path.stat().st_size==item['bytes']<2**31
- assert name.endswith(('dmg','dmgpart','Setup.exe'))
+ if name.endswith('-Core.tar.gz'):
+  assert proof['target']=='windows-x64' and item['sha256']==lock['offline_core']['sha256'] and item['bytes']==lock['offline_core']['bytes']
+ else:
+  assert name.endswith(('dmg','dmgpart','Setup.exe'))
  with path.open('rb') as stream:assert hashlib.file_digest(stream,'sha256').hexdigest()==item['sha256']
  if name not in catalog():
   sp.run(['gh','release','upload',lock['draft_tag'],str(path),'--repo',repo],check=True,timeout=1900)
  row=catalog()[name]
  assert row['state']=='uploaded' and row['digest']=='sha256:'+item['sha256'] and row['size']==item['bytes']
  out.append({'name':name,'sha256':item['sha256'],'size':item['bytes'],'id':row['id']})
-assert len(out)==1 if proof['target']=='windows-x64' else len(out) in (4,5)
+assert len(out)==2 if proof['target']=='windows-x64' else len(out) in (4,5)
 Path('native-evidence/media-readback.json').write_text(json.dumps(out,indent=2))

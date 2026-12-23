@@ -2,6 +2,16 @@
 $ErrorActionPreference = 'Stop'
 try {
     $manifest = Get-Content -LiteralPath $env:KX_PARTS_MANIFEST -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($manifest.core) {
+        $core = $manifest.core
+        if ($core.file -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]+$') { throw 'Invalid core name' }
+        $source = Join-Path $env:KX_PARTS_DIRECTORY $core.file
+        if ((Get-Item -LiteralPath $source).Length -ne $core.bytes) { throw 'Incomplete offline core' }
+        Copy-Item -LiteralPath $source -Destination $env:KX_CORE_OUTPUT -Force
+        if ((Get-Item -LiteralPath $env:KX_CORE_OUTPUT).Length -ne $core.bytes -or (Get-FileHash -LiteralPath $env:KX_CORE_OUTPUT -Algorithm SHA256).Hash -ne $core.sha256) {
+            throw 'Offline core checksum mismatch'
+        }
+    }
     $archiveHash = [System.Security.Cryptography.SHA256]::Create()
     $output = [System.IO.File]::Open($env:KX_PAYLOAD_OUTPUT, 'Create', 'Write', 'None')
     try {
@@ -29,5 +39,6 @@ try {
 } catch {
     Write-Output $_.Exception.Message
     Remove-Item -LiteralPath $env:KX_PAYLOAD_OUTPUT -Force -ErrorAction SilentlyContinue
+    if ($env:KX_CORE_OUTPUT) { Remove-Item -LiteralPath $env:KX_CORE_OUTPUT -Force -ErrorAction SilentlyContinue }
     exit 2
 }

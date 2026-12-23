@@ -1,0 +1,62 @@
+name: 47f11fd0 Windows external offline core acceptance
+on:
+  push:
+    branches: [codex/desktop-native-qa-47f11fd0]
+    paths: ["qa/native-compat-47f11fd0/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-native-windows-media-47f11fd0
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-47f11fd0'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows-x64
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 310
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prepare the existing Windows packaging helper
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Verify native startup, automatic continuation, split fallback and recovery
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          QA_SOFTWARE_GRAPHICS: "${{ matrix.target == 'macos-x64' && '1' || '0' }}"
+          PYTHONUTF8: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -u qa/native-compat-47f11fd0/run-compatibility-ci.py "$QA_TARGET" --evidence native-evidence
+      - name: Keep verified media in the candidate draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+        run: python -u qa/native-compat-47f11fd0/upload-media.py
+      - name: Store diagnostic and native verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-compat-47f11fd0-${{ matrix.target }}
+          path: native-evidence/
+          retention-days: 7

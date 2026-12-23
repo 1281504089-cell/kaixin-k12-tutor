@@ -5,6 +5,7 @@ import os
 import platform
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -71,6 +72,17 @@ def main():
     files.mkdir()
     receipts=[pinned_draft_asset(assets,item,files/item['name']) for item in row['downloads']]
     write(evidence/'candidate-downloads.json',receipts)
+    if LOCK.get('offline_parts'):
+        expected=LOCK['offline_core']
+        archive=files/expected['name']
+        with archive.open('xb') as output:
+            for part in LOCK['offline_parts']:
+                with (files/part['name']).open('rb') as stream:
+                    shutil.copyfileobj(stream,output,4*1024**2)
+        assert archive.stat().st_size==expected['bytes'] and sha(archive)==expected['sha256']
+        write(evidence/'offline-reassembled.json',expected)
+        for part in LOCK['offline_parts']:
+            (files/part['name']).unlink()
     downloads=work/'previous-installers'
     write(evidence/'previous-installers.json',historical_installers(row,downloads))
     old_install=work/'previous'
@@ -113,6 +125,28 @@ def main():
                           {value['file']:value for value in LOCK['launcher_manifest']['files']})
     media=prepare_candidate(target,LOCK['draft_tag'],old_install,resources,downloads,{'files':row['baseline_installers']},work/'fresh-installer-media',RECIPE)
     pinned=[{'file':file.name,'bytes':file.stat().st_size,'sha256':sha(file)} for file in media]
+    if target=='windows-x64':
+        core_media,=(file for file in media if file.name.endswith('-Core.tar.gz'))
+        setup,=(file for file in media if file.name.endswith('Setup.exe'))
+        reject_media=work/'invalid-installer-media'
+        reject_media.mkdir()
+        for file in media:
+            if file!=core_media:
+                os.link(file,reject_media/file.name)
+        rejected_install=work/'previous-install-preserved'
+        marker=rejected_install/'resources'/'keep-existing-install.txt'
+        marker.parent.mkdir(parents=True)
+        marker.write_text('Keep the previous installation on input failure.',encoding='ascii')
+        rejected=[]
+        for name in ('missing','truncated'):
+            if name=='truncated':
+                (reject_media/core_media.name).write_bytes(b'Incomplete test fixture')
+            result=subprocess.run(f'"{reject_media/setup.name}" /S /D={rejected_install}',timeout=120)
+            assert not (rejected_install/'resources'/'seed'/'runtime.json').exists()
+            assert list(marker.parent.iterdir())==[marker] and marker.read_text(encoding='ascii')=='Keep the previous installation on input failure.'
+            rejected.append({'case':name,'exit':result.returncode,'kept_previous_install':True})
+        shutil.rmtree(reject_media)
+        write(evidence/'windows-install-rejection.json',rejected)
     fresh_resources,executable=install_native(target,media[0].parent,work/'fresh-install')
     fresh_profile=work/'fresh-profile'
     fresh_profile.mkdir()
