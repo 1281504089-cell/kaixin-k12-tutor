@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import path from 'node:path';
+import {createReadStream} from 'node:fs';
+import {createHash} from 'node:crypto';
+async function sha256(file) {
+  const hash=createHash('sha256');
+  for await (const chunk of createReadStream(file)) hash.update(chunk);
+  return hash.digest('hex');
+}
+
+export const TEXTBOOK_SMOKE_VERSION = 1;
+const bookIds = catalog => catalog.books.map(book => book.id).sort();
+
+export async function requireBundledTextbookSmoke(target, base, core) {
+  const result = await readFile(path.join(target.local, 'smoke-result.json'), 'utf8').then(JSON.parse).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  });
+  if (result?.textbookSmokeVersion !== TEXTBOOK_SMOKE_VERSION
+      || result.target !== target.id || result.baseSha256 !== base.sha256 || result.coreSha256 !== core.sha256
+      || !Number.isInteger(result.textbookCount) || result.textbookCount < 1 || result.shutdown !== 'passed') {
+    throw new Error(`Run npm run smoke -- --target ${target.id} on these signed archives before packaging`);
+  }
+}
+
+export async function verifyBundledTextbooks({ sourcePath, basePath }, url) {
+  const coreDefaults = path.join(sourcePath, 'deeptutor/services/student_learning/textbook-defaults');
+  const coreCatalog = path.join(coreDefaults, 'catalog.json');
+  const nativeSeed = path.join(basePath, 'student-seed');
+  const nativeCatalog = path.join(nativeSeed, 'student-textbooks/catalog.json');
+  const [core, native] = await Promise.all([coreCatalog, nativeCatalog].map(async file => JSON.parse(await readFile(file, 'utf8'))));
+  const expected = bookIds(core);
+  assert.ok(expected.length && new Set(expected).size === expected.length
+    && expected.every(id => typeof id === 'string' && /^[a-f0-9]{64}$/.test(id)), 'The signed core must declare the default textbooks');
+  const nativeIds = new Set(bookIds(native));
+  const replacements = new Map(core.books.filter(book => book.replaces).map(book => [book.replaces, book.id]));
+  assert.deepEqual(bookIds(native).map(id => replacements.get(id) ?? id).sort(), expected,
+    'The native textbook seed and signed replacement originals must cover the active catalogue');
+  const response = await fetch(`${url}/api/student/textbooks`);
+  assert.equal(response.status, 200, 'The default textbook catalogue must open in a fresh profile');
+  assert.deepEqual(bookIds(await response.json()), expected, 'Every default textbook must be available in a fresh profile');
+
+  for (const id of new Set([...expected, ...replacements.keys()])) {
+    // Verify the entire bundled original here, keeping first launch free of multi-gigabyte hashing.
+    const seed = nativeIds.has(id) || replacements.has(id) ? nativeSeed : coreDefaults;
+    const folder = path.join(seed, 'reading', id, 'raw');
+    const originals = (await readdir(folder, { withFileTypes: true })).filter(entry => !entry.name.startsWith('.'));
+    assert.ok(originals.length === 1 && originals[0].isFile(), `Expected one original PDF in the native textbook seed: ${id}`);
+    assert.equal(await sha256(path.join(folder, originals[0].name)), id, `The bundled PDF differs from the approved original: ${id}`);
+    const raw = await fetch(`${url}/api/reading/materials/${id}/raw`, { headers: { Range: 'bytes=0-4' } });
+    if (raw.status !== 206) await raw.body?.cancel();
+    assert.equal(raw.status, 206, `The original PDF must open in a fresh profile: ${id}`);
+    assert.equal(await raw.text(), '%PDF-', `The original must be a PDF: ${id}`);
+  }
+  return expected.length;
+}
+
+const [sourcePath,basePath,url]=process.argv.slice(2);
+const count=await verifyBundledTextbooks({sourcePath,basePath},url);
+const defaults=path.join(sourcePath,'deeptutor/services/student_learning/textbook-defaults');
+const listing=JSON.parse(await readFile(path.join(defaults,'catalog.json'),'utf8'));
+const [edition]=listing.books.filter(book=>book.subject==='math'&&book.grade===9&&book.volume==='下册');
+assert.equal(edition.page_count,133);
+assert.equal(edition.approvalYear,2024);
+const material=path.join(defaults,'reading',edition.id);
+for (let page=1;page<=edition.page_count;page++) {
+  const expected=await readFile(path.join(material,'units',String(page).padStart(4,'0')+'.txt'),'utf8');
+  const unit=await fetch(url+'/api/reading/materials/'+edition.id+'/units/'+page);
+  assert.equal(unit.status,200);
+  const value=await unit.json();
+  assert.equal(value.locator,page);
+  assert.equal(value.unit,'page');
+  assert.equal(value.text.trim(),expected.trim());
+}
+for (const page of [70,103,133]) {
+  const image=await fetch(url+'/api/reading/materials/'+edition.id+'/pdf-page?revision=1&page='+page);
+  assert.equal(image.status,200);
+  assert.match(image.headers.get('content-type')??'',/^image\/(png|jpeg)/);
+  assert.ok((await image.arrayBuffer()).byteLength>1000);
+}
+console.log(count);
