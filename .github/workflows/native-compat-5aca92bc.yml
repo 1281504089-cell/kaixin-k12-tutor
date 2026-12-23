@@ -7,7 +7,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: scholar-native-compat-5aca92bc
+  group: scholar-native-compat-5aca92bc-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   native:

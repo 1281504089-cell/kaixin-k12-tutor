@@ -15,6 +15,13 @@ const stateFile=output+'.started.json';
 const record=()=>read(path.join(home,'active.json'));
 const events=output+'.events.jsonl';
 const report=(kind,data={})=>appendFileSync(events,JSON.stringify({kind,pid:process.pid,at:Date.now(),...data})+'\n');
+const originalWarning=console.warn;
+console.warn=(message,...details)=>{
+  if (typeof message==='string' && message.startsWith('Incremental desktop update unavailable')) {
+    report('incremental-rejected',{message,detail:details.join(' ')});
+  }
+  originalWarning(message,...details);
+};
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const memory=path.join('data','user','memory','L3','profile.md');
 const allowed=new Set(spec.assets.map(row=>row.name));
@@ -36,7 +43,10 @@ function localOnly() {
       const url=new URL(input);
       const filename=path.basename(url.pathname);
       if (url.origin!=='https://kaixin-scholar-updates-1492384993.cos.ap-shanghai.myqcloud.com'
-        || url.pathname!==`/desktop/${filename}` || !allowed.has(filename)) return new Response(null,{status:404});
+        || url.pathname!==`/desktop/${filename}` || !allowed.has(filename)) {
+        report('blocked-test-route',{host:url.hostname,name:filename});
+        return new Response(null,{status:404});
+      }
       const response=await net.fetch(spec.origin+'/'+filename,options);
       if (!response.ok||!response.body) return response;
       const digest=createHash('sha256');
