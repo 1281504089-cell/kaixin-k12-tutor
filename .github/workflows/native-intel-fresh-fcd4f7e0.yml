@@ -1,0 +1,167 @@
+name: fcd4f7e0 Intel fresh install and restart
+on:
+  push:
+    branches: [codex/desktop-native-qa-fcd4f7e0]
+    paths: [".github/workflows/native-intel-fresh-fcd4f7e0.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scholar-native-intel-fcd4f7e0
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.ref == 'refs/heads/codex/desktop-native-qa-fcd4f7e0'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macos-x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 310
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Prepare the existing Windows packaging helper
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Verify Intel fresh installation and restart
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          QA_SOFTWARE_GRAPHICS: "${{ matrix.target == 'macos-x64' && '1' || '0' }}"
+          PYTHONUTF8: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          sed -i '' 's/timeout=240)/timeout=1500)/g' qa/native-17bf2ce/ci_repackage.py
+          cat >qa/native-compat-fcd4f7e0/fresh-only.py <<'PYFRESH'
+          """Use the actual previous installer, signed candidate and isolated native window."""
+          import argparse
+          import json
+          import os
+          import platform
+          from pathlib import Path
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          import time
+
+          from run_native import (HERE, LOCK, MACHINES, MEMORY, MARKER, boot, install_native, loopback,
+                                  poll, prepare_candidate, read, recover, reseal_mac, run, sha, stop,
+                                  verify_installed_math, verify_signature, wait_ready, write, RECIPE)
+          from ci_repackage import replace_included_core
+          from draft_assets import draft, gh, historical_installers, pinned_draft_asset
+
+          def main():
+              parser=argparse.ArgumentParser(description=__doc__)
+              parser.add_argument('target',choices=list(MACHINES))
+              parser.add_argument('--evidence',type=Path,required=True)
+              args=parser.parse_args()
+              target=args.target
+              assert platform.machine()==MACHINES[target] and (os.name=='nt')==(target=='windows-x64')
+              assert os.environ['GITHUB_REF']=='refs/heads/'+LOCK['draft_branch']
+              row=LOCK['targets'][target]
+              evidence=args.evidence.resolve()
+              evidence.mkdir(exist_ok=True)
+              work=Path(tempfile.mkdtemp(prefix='scholar-native-',dir=os.environ['RUNNER_TEMP']))
+              assert shutil.disk_usage(work).free>sum(item['bytes'] for item in row['baseline_installers'])+sum(item['bytes'] for item in row['downloads'])
+              candidate,assets=draft(LOCK)
+              assert candidate['draft'] and candidate['id']==LOCK['draft_id']
+              for name,asset_id in LOCK['reused_assets'].items():
+                  assert name not in assets
+                  asset=gh(f"repos/{os.environ['GITHUB_REPOSITORY']}/releases/assets/{asset_id}")
+                  assert asset['id']==asset_id and asset['name']==name
+                  assets[name]=asset
+              files=work/'files'
+              files.mkdir()
+              receipts=[pinned_draft_asset(assets,item,files/item['name']) for item in row['downloads']]
+              write(evidence/'candidate-downloads.json',receipts)
+              if LOCK.get('offline_parts'):
+                  expected=LOCK['offline_core']
+                  archive=files/expected['name']
+                  with archive.open('xb') as output:
+                      for part in LOCK['offline_parts']:
+                          with (files/part['name']).open('rb') as stream:
+                              shutil.copyfileobj(stream,output,4*1024**2)
+                  assert archive.stat().st_size==expected['bytes'] and sha(archive)==expected['sha256']
+                  write(evidence/'offline-reassembled.json',expected)
+                  for part in LOCK['offline_parts']:
+                      (files/part['name']).unlink()
+              downloads=work/'previous-installers'
+              write(evidence/'previous-installers.json',historical_installers(row,downloads))
+              old_install=work/'previous'
+              resources,binary=install_native(target,downloads,old_install)
+              if target!='windows-x64':
+                  shutil.rmtree(downloads)
+                  downloads.mkdir()
+              for name,manifest in row['manifests'].items():
+                  write(files/name,manifest)
+                  verify_signature(resources,manifest,LOCK['launcher_manifest'])
+              previous=row['baseline_manifest']
+              assert read(resources/'update/runtime.json')==previous
+              fresh=row['fresh_manifest']
+              replace_included_core(resources,files/LOCK['offline_core']['name'],fresh,LOCK['launcher_manifest'],
+                                    {value['file']:value for value in LOCK['launcher_manifest']['files']})
+              media=prepare_candidate(target,LOCK['draft_tag'],old_install,resources,downloads,{'files':row['baseline_installers']},work/'fresh-installer-media',RECIPE)
+              pinned=[{'file':file.name,'bytes':file.stat().st_size,'sha256':sha(file)} for file in media]
+              fresh_resources,executable=install_native(target,media[0].parent,work/'fresh-install')
+              fresh_profile=work/'fresh-profile'
+              fresh_profile.mkdir()
+              app=boot(executable,fresh_profile,evidence/'fresh-install.log')
+              try:
+                  opened=wait_ready(app,fresh_profile,fresh)
+                  origin=opened.pop('origin')
+                  runtime=fresh_profile/'runtimes'
+                  core=runtime/fresh['runtimeId']/'core'
+                  base=runtime/fresh['baseRuntimeId']
+                  expected=run('node',HERE/'textbook-smoke.mjs',core,base,origin,timeout=420,capture_output=True,text=True)
+                  opened['textbook_originals_verified']=int(expected.stdout.strip())
+                  assert opened['textbook_originals_verified']==136
+                  opened['math_materials']=verify_installed_math(origin,fresh_profile,core)
+              finally:
+                  stop(app)
+
+              offset=(evidence/'fresh-install.log').stat().st_size
+              again=boot(executable,fresh_profile,evidence/'fresh-install.log')
+              try:
+                  restarted=wait_ready(again,fresh_profile,fresh,log_offset=offset)
+                  assert restarted['native_pid']!=opened['native_pid']
+                  restarted.pop('origin')
+              finally:
+                  stop(again)
+              write(evidence/'native-acceptance.json',dict(passed=True,target=target,source_commit=LOCK['source_commit'],
+                    core=LOCK['core'],offline_core=LOCK['offline_core'],native_runner=platform.machine(),fresh_manifest=fresh,
+                    prior_installer=row['baseline_installers'],fresh_install=opened,native_reopen=restarted,installer_media=pinned,
+                    retained_media_path=str(media[0].parent),run_id=os.environ['GITHUB_RUN_ID'],workflow_sha=os.environ['GITHUB_SHA']))
+          if __name__=='__main__':
+              main()
+          PYFRESH
+          python -u qa/native-compat-fcd4f7e0/fresh-only.py "$QA_TARGET" --evidence native-evidence
+      - name: Keep verified media in the candidate draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+        run: python -u qa/native-compat-fcd4f7e0/upload-media.py
+      - name: Store diagnostic and native verification receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-compat-fcd4f7e0-${{ matrix.target }}
+          path: native-evidence/
+          retention-days: 7
