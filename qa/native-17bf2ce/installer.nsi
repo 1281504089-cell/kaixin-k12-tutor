@@ -78,6 +78,10 @@ Section
   File /oname=join-payload.ps1 "join-payload.ps1"
   CreateDirectory "$INSTDIR"
   GetTempFileName $R0 "$INSTDIR"
+!ifdef CORE_ARCHIVE
+  GetTempFileName $R1 "$INSTDIR"
+  System::Call 'kernel32::SetEnvironmentVariableW(w "KX_CORE_OUTPUT", w "$R1") i .r0'
+!endif
   DetailPrint "正在校验本机运行资源，请稍候……"
   System::Call 'kernel32::SetEnvironmentVariableW(w "KX_PARTS_MANIFEST", w "$PLUGINSDIR\parts.json") i .r0'
   System::Call 'kernel32::SetEnvironmentVariableW(w "KX_PARTS_DIRECTORY", w "$EXEDIR") i .r0'
@@ -87,13 +91,28 @@ Section
   Pop $1
   StrCmp $0 "0" payload_verified
     Delete "$R0"
+!ifdef CORE_ARCHIVE
+    Delete "$R1"
+    MessageBox MB_ICONSTOP "请将 Core 文件、全部 Runtime 分卷和安装程序放在同一文件夹，并确认磁盘空间充足。资源校验失败，原安装未改动。" /SD IDOK
+!else
     MessageBox MB_ICONSTOP "请将全部 Runtime 分卷与安装程序放在同一文件夹，并确认磁盘空间充足。资源校验失败，原安装未改动。" /SD IDOK
+!endif
     Abort
   payload_verified:
   SetOutPath "$INSTDIR"
   ; Replaces the previous version, including its bundled core.
   !insertmacro RemoveAppFiles
   File /r /x seed "${SOURCE}\*"
+!ifdef CORE_ARCHIVE
+  ClearErrors
+  Rename "$R1" "$INSTDIR\resources\update\${CORE_ARCHIVE}"
+  IfErrors 0 portable_core_installed
+    Delete "$R1"
+    Delete "$R0"
+    MessageBox MB_ICONSTOP "核心复制失败。请检查磁盘空间后重新安装；学习数据保留。" /SD IDOK
+    Abort
+  portable_core_installed:
+!endif
   SetOutPath "$INSTDIR\resources\seed"
   File /oname=runtime.json "${SOURCE}\resources\seed\runtime.json"
   Rename "$R0" "$INSTDIR\resources\seed\${ARCHIVE_NAME}"
