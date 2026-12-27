@@ -73,8 +73,7 @@ def replace_included_core(resources, core, manifest, descriptor, launcher_files)
     shutil.rmtree(app / 'src')
     (app / 'src').mkdir()
     installed = set()
-    import gzip
-    with gzip.open(archive, 'rb') as compressed, tarfile.open(fileobj=compressed, mode='r|') as bundle:
+    with tarfile.open(archive, mode='r|*') as bundle:
         for member in bundle:
             if member.name == 'launcher/manifest.json':
                 assert member.isfile()
@@ -104,7 +103,7 @@ def prepare_candidate(target, tag, install, resources, downloads, expected, outp
     output.mkdir()
     if target.startswith('macos-'):
         app = resources.parent.parent
-        run('/usr/bin/codesign', '--force', '--deep', '--sign', '-', app, timeout=240)
+        run('/usr/bin/codesign', '--force', '--deep', '--sign', '-', app, timeout=1500)
         run('/usr/bin/codesign', '--verify', '--deep', '--strict', app, timeout=900)
         shutil.rmtree(downloads)
         (install / 'Applications').symlink_to('/Applications')
@@ -133,13 +132,22 @@ def prepare_candidate(target, tag, install, resources, downloads, expected, outp
         parts.append({'file': name, 'bytes': row['bytes'], 'sha256': row['sha256']})
     base = read(resources / 'seed/runtime.json')
     parts_manifest = output.parent / 'installer-parts.json'
-    write(parts_manifest, {'sha256': base['sha256'], 'parts': sorted(parts, key=lambda part: part['file'])})
+    current = read(resources / 'update/runtime.json')
+    core = resources / 'update' / current['archive']
+    sidecar = output / (WINDOWS_STEM + 'Core.tar.gz')
+    from hashlib import file_digest
+    with core.open('rb') as signed:
+        assert file_digest(signed, 'sha256').hexdigest() == current['sha256']
+    shutil.move(core, sidecar)
+    write(parts_manifest, {'sha256': base['sha256'], 'parts': sorted(parts, key=lambda part: part['file']),
+                           'core': {'file': sidecar.name, 'bytes': sidecar.stat().st_size, 'sha256': current['sha256']}})
     setup = output / (WINDOWS_STEM + 'Setup.exe')
     (install / f'Uninstall {APP}.exe').unlink(missing_ok=True)
     nsis = Path(os.environ['ProgramFiles(x86)']) / 'NSIS/makensis.exe'
     run(nsis, '/INPUTCHARSET', 'UTF8', '-DSOURCE=' + str(install), '-DOUTFILE=' + str(setup),
         '-DICON=' + str(resources / 'app/assets/icon.ico'), '-DVERSION=1.7.1', '-DFILEVERSION=1.7.1.0',
         '-DPARTS_MANIFEST=' + str(parts_manifest), '-DARCHIVE_NAME=' + base['archive'],
+        '-DCORE_ARCHIVE=' + current['archive'],
         recipe / 'installer.nsi', timeout=2700)
     assert setup.is_file()
     shutil.rmtree(install)
