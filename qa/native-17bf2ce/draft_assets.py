@@ -8,7 +8,7 @@ import subprocess
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from ci_fresh_install import API, REPO, checked_url, download, metadata
+from ci_fresh_install import API, REPO, checked_url, locate, metadata
 
 CHUNK = 4 * 1024 * 1024
 
@@ -83,5 +83,6 @@ def historical_installers(profile, directory):
         release = releases[tag]
         assert (release['id'], release['tag_name'], release['draft'], release['prerelease']) == (
             release_id, tag, False, False)
-        receipts.append(download(release, expected, directory / expected['name']))
+        asset=locate(release,expected)
+        receipts.append(pinned_draft_asset({asset['name']:asset},expected,directory / expected['name']))
     return receipts

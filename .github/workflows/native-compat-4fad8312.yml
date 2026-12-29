@@ -57,10 +57,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QA_TARGET: ${{ matrix.target }}
         run: python -u qa/native-compat-4fad8312/upload-media.py
-      - name: Store diagnostic and native verification receipts
+      - name: Save isolated test receipts in the same private QA draft
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: native-compat-4fad8312-${{ matrix.target }}
-          path: native-evidence/
-          retention-days: 7
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+        run: python -u qa/native-compat-4fad8312/receipts.py
