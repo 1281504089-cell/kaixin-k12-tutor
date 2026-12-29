@@ -5,7 +5,7 @@ env=os.environ
 repo=env['GITHUB_REPOSITORY']
 assert repo=='1281504089-cell/kaixin-k12-tutor' and env['GITHUB_REF']=='refs/heads/'+l['draft_branch']
 target=env['QA_TARGET'];assert target in l['targets']
-def api(route):return json.loads(sp.check_output(['gh','api','repos/'+repo+'/'+route]))
+def api(route):return json.loads(sp.check_output(['gh','api','repos/'+repo+('/'+route if route else '')]))
 assert api('')['private']
 def catalog():
  r=api('releases/'+str(l['draft_id']))
