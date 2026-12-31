@@ -125,6 +125,38 @@ async function run(){
     const transaction=read(path.join(home,'upgrade.json'));
     return transaction.phase==='complete' && transaction.candidate.signature===spec.final.signature;
   },1200000);
+  // A committed core can still be waiting for the separate, signed launcher.
+  // Do not remove the probe or re-sign the bundle during that handoff.
+  const job=path.join(home,'launcher-update.json');
+  const since=Date.now();
+  let asked=false,stage='';
+  await waitFor('signed launcher handoff',async ()=>{
+    if (!existsSync(job)) return false;
+    const item=read(job);
+    if(item.runtime?.runtimeId!==spec.final.runtimeId) return false;
+    assert.equal(item.buildId,spec.launcher.buildId);
+    if(stage!==item.status){
+      stage=item.status;
+      report('launcher-'+stage);
+    }
+    if(stage==='failed') throw Error('launcher handoff failed '+item.error);
+    if(stage==='ready' && !asked && Date.now()-since>12000){
+      const ready=await viewReady();
+      asked=await ready.webContents.executeJavaScript(`(() => {
+        const button=[...document.querySelectorAll('button')].find(node =>
+          node.innerText.trim()==='重新打开完成更新' && node.getClientRects().length && !node.disabled);
+        if (!button) return false;
+        button.click();
+        return true;
+      })()`).catch(()=>false);
+      if (asked) report('used-guarded-restart-control');
+    }
+    return stage==='current' && !item.restartRequired && item.appPid===process.pid;
+  },180000);
+  for(const entry of spec.launcher.files){
+    assert.equal(sha(readFileSync(path.join(__dirname,entry.file))),entry.sha256,'installed launcher differs');
+  }
+  report('launcher-verified');
   const current=record();
   const transaction=read(path.join(home,'upgrade.json'));
   assert.deepEqual(current,spec.final);

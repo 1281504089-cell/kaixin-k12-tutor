@@ -29,6 +29,7 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
         config=output/'spec.json'
         write(config,dict(initial=baseline,first=first,final=final,origin=origin,
                           assets=[dict(name=name) for name in mapping],required=required,
+                          launcher={k:LOCK['launcher_manifest'][k] for k in ('buildId','files')},
                           textbook_replacement=LOCK['textbook_replacement']))
         started=boot(binary,profile,output/'window.log',KX_QA_RECEIPT=str(report),KX_QA_UPDATE_SPEC=str(config))
         try:
@@ -38,6 +39,8 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
                     raise RuntimeError(failure.read_text(encoding='utf-8'))
                 return read(report) if report.exists() else None
             result=poll(outcome,2400,'Native legacy continuation and signed update')
+            events=[json.loads(line) for line in Path(str(report)+'.events.jsonl').read_text(encoding='utf-8').splitlines()]
+            assert any(e['kind']=='launcher-verified' and e['pid']==result['receiptPid'] for e in events)
             assert result['passed'] and result['currentAfterRecheck'] and result['preservedLearningRecord']
             # The final process may be the new launcher opened by the original app.
             if os.name=='nt':
@@ -57,7 +60,16 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
                     else:
                         assert ctypes.get_last_error()==87
             else:
-                time.sleep(8)
+                assert started.wait(timeout=180)==0
+                pid=result['receiptPid']
+                assert isinstance(pid,int) and pid>0
+                if pid!=started.pid:
+                    def closed():
+                        try: os.kill(pid,0)
+                        except ProcessLookupError:return True
+                        stat=subprocess.run(['/bin/ps','-p',str(pid),'-o','stat='],text=True,capture_output=True)
+                        return stat.stdout.strip().startswith('Z')
+                    poll(closed,180,'Final upgraded window failed to quit')
             return result
         finally:
             stop(started)
@@ -288,7 +300,6 @@ def report_failure(exc):
     text=str(exc)
     if isinstance(exc,subprocess.CalledProcessError):
         text+=' '+str(exc.stderr)
-    import re
     events=[]
     for f in evidence.glob('*.log'):
         text+=' '+f.read_text(encoding='utf-8',errors='replace')[-4096:]
@@ -298,7 +309,7 @@ def report_failure(exc):
             if json.loads(line).get('kind')=='incremental-rejected':
                 text+=' '+str(json.loads(line).get('detail',''))
             kind=json.loads(line)['kind']
-            if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route'):events.append(kind)
+            if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route','launcher-current','launcher-ready','launcher-restarting','launcher-failed','launcher-applied','launcher-verified','used-guarded-restart-control'):events.append(kind)
     tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited'),('archive','tar:|解压|archive|压缩包|unpack'),('changed','已更新|无需更新|最新版本'),('partial','partial|分卷|unexpected end'),('address','HTTP [45]|HTTP Error|status 4|status 5'),('app','runtime|运行环境'),('file','文件|Error opening'),('not-ready','未就绪|无法启动|启动失败'),('download','下载|download')] if re.search(key,text,re.I)]
     reasons=['Singleton','in use','already running','Permission denied','FATAL','Uncaught','Cannot find module','is not a function','GPU','ERROR','errSec','code object','resource fork','sealed resource','modified','invalid signature','not signed','bundle format','Runtime extraction failed','Unexpected incremental update entry','Invalid incremental update inventory',
         'Incremental update targets','Invalid incremental update file record','Duplicate incremental update entry',
