@@ -48,6 +48,28 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
             probe.unlink()
             reseal_mac(resources)
 
+def win_extract_check(root,archive):
+    # Use the same system tar and stdin path as the installed updater. Only counts are public.
+    import hashlib
+    dest=Path(tempfile.mkdtemp(prefix='.kx-',dir=root))
+    try:
+        with archive.open('rb') as stream:
+            proc=subprocess.run([str(Path(os.environ['SystemRoot'])/'System32/tar.exe'),'-xzf','-'],
+                                cwd=dest,stdin=stream,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=600)
+        inventory=dest/'delta-inventory.json'
+        if not inventory.exists():return (proc.returncode,-1,-1,-1)
+        expected={row['file']:row for row in read(inventory)['files']}
+        unexpected=damaged=unicode_files=0
+        for p in dest.rglob('*'):
+            if p.is_file() and p!=inventory:
+                k=p.relative_to(dest).as_posix()
+                if not k.isascii():unicode_files+=1
+                if k not in expected:unexpected+=1
+                elif sha(p)!=expected[k]['sha256']:damaged+=1
+        return proc.returncode,unexpected,damaged,unicode_files
+    finally:
+        shutil.rmtree(dest)
+
 def mark(stage):
     (Path(os.environ['RUNNER_TEMP']) / 'native-stage').write_text(stage+' free MiB '+str(shutil.disk_usage(os.environ['RUNNER_TEMP']).free//1048576)+'\n', encoding='ascii')
 
@@ -116,6 +138,11 @@ def main():
         wait_ready(old,profile,previous)
     finally:
         stop(old)
+    if target=='windows-x64':
+        mark('Test Windows archive extraction')
+        asset=files/row['required_transition'][0]['name']
+        checks=[win_extract_check(d,asset) for d in (profile,work)]
+        (Path(os.environ['RUNNER_TEMP'])/'extract-result').write_text(str(checks),encoding='ascii')
     mark('Check signed delta and continuation')
     compatibility={name:files/name for name in row['compatibility_assets']}
     first,final=row['first_manifest'],row['final_manifest']
@@ -211,11 +238,22 @@ def report_failure(exc):
     events=[]
     for trace in evidence.glob('*/compatibility.json.events.jsonl'):
         for line in trace.read_text(encoding='utf-8',errors='replace').splitlines():
-            text+=' '+line
+            if json.loads(line).get('kind')=='incremental-rejected':
+                text+=' '+str(json.loads(line).get('detail',''))
             kind=json.loads(line)['kind']
             if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route'):events.append(kind)
     tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited'),('archive','tar:|解压|archive|压缩包|unpack'),('changed','已更新|无需更新|最新版本'),('partial','partial|分卷|unexpected end'),('address','HTTP [45]|HTTP Error|status 4|status 5'),('app','runtime|运行环境'),('file','文件|Error opening'),('not-ready','未就绪|无法启动|启动失败'),('download','下载|download')] if re.search(key,text,re.I)]
+    reasons=['Runtime extraction failed','Unexpected incremental update entry','Invalid incremental update inventory',
+        'Incremental update targets','Invalid incremental update file record','Duplicate incremental update entry',
+        'Previous core file changed','Invalid incremental update file:','Incremental update checksum mismatch',
+        'The core bundle checksum','Incremental update reconstructed','Previous core signature','not an installed',
+        'required base runtime','Invalid update archive','different core','tar.exe','Cannot create','Failed to set',
+        'Pathname','UTF-8','extended header','Invalid argument','EPIPE','EINVAL','ERR_','EIO','EBADF','ENOTDIR',
+        'copyfile','chmod','checksum','layout','manifest','archive','No such file','not found','0fed5b16','web/.next',
+        'too long','truncated','unexpected EOF','reading/','invalid path','textbook-defaults','unrecognized','missing']
+    tests=info.with_name('extract-result')
     with info.open('a',encoding='ascii') as out:
+        print('diagnosis',[k for k in reasons if k.lower() in text.lower()],tests.read_text() if tests.exists() else '',file=out)
         print('free MiB',shutil.disk_usage(info.parent).free//1048576,'frames',where,'type',type(exc).__name__,'errno',getattr(exc,'errno',None),'probe-lines',re.findall(r'compatibility-probe[.]cjs:([0-9]+)',text)[:7],'events',events[-12:],'classes',tags,file=out)
 
 if __name__=='__main__':
