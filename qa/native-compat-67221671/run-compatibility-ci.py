@@ -16,7 +16,7 @@ from run_native import (HERE, LOCK, MACHINES, MEMORY, MARKER, boot, install_nati
 from ci_repackage import replace_included_core
 from draft_assets import draft, gh, historical_installers, pinned_draft_asset
 
-def activity(mapping,profile,resources,binary,output,baseline,first,final,required):
+def activity(mapping,profile,resources,binary,output,baseline,first,final,required,prior_launcher=None):
     package=resources/'app/package.json'
     original=package.read_bytes()
     probe=resources/'app/compatibility-probe.cjs'
@@ -29,7 +29,7 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
         config=output/'spec.json'
         write(config,dict(initial=baseline,first=first,final=final,origin=origin,
                           assets=[dict(name=name) for name in mapping],required=required,
-                          launcher={k:LOCK['launcher_manifest'][k] for k in ('buildId','files')},
+                          priorLauncher=prior_launcher,launcher={k:LOCK['launcher_manifest'][k] for k in ('buildId','files')},
                           textbook_replacement=LOCK['textbook_replacement']))
         started=boot(binary,profile,output/'window.log',KX_QA_RECEIPT=str(report),KX_QA_UPDATE_SPEC=str(config))
         try:
@@ -218,7 +218,16 @@ def main():
     segment_route[row['full_route_name']]=forced
     full=row['full_manifest']
     mark('Open signed full fallback')
-    segmented=activity(segment_route,profile,resources,binary,evidence/'complete-fallback',previous,full,full,row['required_parts'])
+    prior=None
+    if target.startswith('macos-') and (profile/'workspace-location.json').exists():
+        # Validate the launcher after successful recovery, before testing the
+        # alternative full-core path with a different signed runtime ID.
+        assert read(profile/'upgrade.json')['phase']=='recovered'
+        assert full['corePayloadSha256']==final['corePayloadSha256']==LOCK['core']['sha256']
+        for x in LOCK['launcher_manifest']['files']:
+            assert sha(resources/'app'/x['file'])==x['sha256']
+        prior=final
+    segmented=activity(segment_route,profile,resources,binary,evidence/'complete-fallback',previous,full,full,row['required_parts'],prior)
     assert segmented['batch']==LOCK['source_commit'] and segmented['textbookReplacementVerified']
     mark('Close fallback profile')
     shutil.rmtree(profile)
@@ -309,7 +318,7 @@ def report_failure(exc):
             if json.loads(line).get('kind')=='incremental-rejected':
                 text+=' '+str(json.loads(line).get('detail',''))
             kind=json.loads(line)['kind']
-            if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route','launcher-current','launcher-ready','launcher-restarting','launcher-failed','launcher-applied','launcher-verified','used-guarded-restart-control'):events.append(kind)
+            if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route','launcher-current','launcher-ready','launcher-restarting','launcher-failed','launcher-applied','launcher-verified','launcher-carried','used-guarded-restart-control'):events.append(kind)
     tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited'),('archive','tar:|解压|archive|压缩包|unpack'),('changed','已更新|无需更新|最新版本'),('partial','partial|分卷|unexpected end'),('address','HTTP [45]|HTTP Error|status 4|status 5'),('app','runtime|运行环境'),('file','文件|Error opening'),('not-ready','未就绪|无法启动|启动失败'),('download','下载|download')] if re.search(key,text,re.I)]
     reasons=['Singleton','in use','already running','Permission denied','FATAL','Uncaught','Cannot find module','is not a function','GPU','ERROR','errSec','code object','resource fork','sealed resource','modified','invalid signature','not signed','bundle format','Runtime extraction failed','Unexpected incremental update entry','Invalid incremental update inventory',
         'Incremental update targets','Invalid incremental update file record','Duplicate incremental update entry',

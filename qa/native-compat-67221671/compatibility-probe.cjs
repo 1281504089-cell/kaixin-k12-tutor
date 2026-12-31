@@ -133,6 +133,19 @@ async function run(){
   await waitFor('signed launcher handoff',async ()=>{
     if (!existsSync(job)) return false;
     const item=read(job);
+    // After interruption recovery the signed full fallback keeps the launcher
+    // installed by the verified delta. Its receipt still names that exact delta.
+    if(spec.priorLauncher && item.runtime?.runtimeId===spec.priorLauncher.runtimeId){
+      assert.deepEqual(item.runtime,spec.priorLauncher);
+      assert.equal(item.runtime.commit,spec.final.commit);
+      assert.equal(item.runtime.corePayloadSha256,spec.final.corePayloadSha256);
+      assert.equal(item.buildId,spec.launcher.buildId);
+      assert.equal(item.status,'current');
+      assert.equal(item.restartRequired,false);
+      assert.equal(read(path.join(home,'workspace-location.json')).name,path.basename(workspace()));
+      report('launcher-carried');
+      return true;
+    }
     if(item.runtime?.runtimeId!==spec.final.runtimeId) return false;
     assert.equal(item.buildId,spec.launcher.buildId);
     if(stage!==item.status){
