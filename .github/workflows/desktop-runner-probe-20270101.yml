@@ -1,0 +1,21 @@
+name: Desktop native runner scheduling probe
+
+on:
+  push:
+    branches: [codex/desktop-runner-probe-20270101]
+    paths: [.github/workflows/desktop-runner-probe-20270101.yml]
+
+permissions: {}
+
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15-intel, macos-26, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 3
+    steps:
+      - name: Report native runner
+        shell: bash
+        run: printf '%s %s\n' "$RUNNER_OS" "$RUNNER_ARCH"
