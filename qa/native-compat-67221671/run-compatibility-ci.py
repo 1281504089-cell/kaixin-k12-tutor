@@ -98,6 +98,11 @@ def main():
     if target!='windows-x64':
         shutil.rmtree(downloads)
         downloads.mkdir()
+    else:
+        # The baseline core is installed. Only its four runtime volumes are used in repackaging.
+        for item in row['baseline_installers']:
+            if '-Core.' in item['name'] or item['name'].endswith('Setup.exe'):
+                (downloads/item['name']).unlink()
     for name,manifest in row['manifests'].items():
         write(files/name,manifest)
         verify_signature(resources,manifest,LOCK['launcher_manifest'])
@@ -119,6 +124,7 @@ def main():
     # This updater may switch the runtime in an existing Electron process.
     # Reopen the same signed core in a new process and confirm the learning surface.
     offset=(profile/'logs/runtime.log').stat().st_size
+    mark('Reopen upgraded window')
     reopened=boot(binary,profile,evidence/'after-restart.log')
     try:
         seen['native_reopen']=wait_ready(reopened,profile,final,offset)
@@ -193,5 +199,26 @@ def main():
           full_fallback=segmented,recovery=restored,fresh_install=opened,installer_media=pinned,
           retained_media_path=str(media[0].parent),run_id=os.environ.get('GITHUB_RUN_ID'),workflow_sha=os.environ.get('GITHUB_SHA')))
 
+def report_failure(exc):
+    # Public job output is an allowlist of stages, exception classes and counters only.
+    import traceback,re
+    info=Path(os.environ['RUNNER_TEMP'])/'native-stage'
+    where=[f.lineno for f in traceback.extract_tb(exc.__traceback__) if Path(f.filename).name==Path(__file__).name]
+    evidence=Path('native-evidence')
+    text=str(exc)
+    events=[]
+    for trace in evidence.glob('*/compatibility.json.events.jsonl'):
+        for line in trace.read_text(encoding='utf-8',errors='replace').splitlines():
+            text+=' '+line
+            kind=json.loads(line)['kind']
+            if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route'):events.append(kind)
+    tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited')] if re.search(key,text,re.I)]
+    with info.open('a',encoding='ascii') as out:
+        print('free MiB',shutil.disk_usage(info.parent).free//1048576,'frames',where,'type',type(exc).__name__,'errno',getattr(exc,'errno',None),'probe-lines',re.findall(r'compatibility-probe[.]cjs:([0-9]+)',text)[:7],'events',events[-12:],'classes',tags,file=out)
+
 if __name__=='__main__':
-    main()
+    try:
+        main()
+    except Exception as exc:
+        report_failure(exc)
+        raise
