@@ -49,7 +49,7 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
             reseal_mac(resources)
 
 def mark(stage):
-    (Path(os.environ['RUNNER_TEMP']) / 'native-stage').write_text(stage+'\n', encoding='ascii')
+    (Path(os.environ['RUNNER_TEMP']) / 'native-stage').write_text(stage+' free MiB '+str(shutil.disk_usage(os.environ['RUNNER_TEMP']).free//1048576)+'\n', encoding='ascii')
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -144,8 +144,10 @@ def main():
     verify_signature(resources,row['full_manifest'],LOCK['launcher_manifest'])
     segment_route[row['full_route_name']]=forced
     full=row['full_manifest']
+    mark('Open signed full fallback')
     segmented=activity(segment_route,profile,resources,binary,evidence/'complete-fallback',previous,full,full,row['required_parts'])
     assert segmented['batch']==LOCK['source_commit'] and segmented['textbookReplacementVerified']
+    mark('Close fallback profile')
     shutil.rmtree(profile)
     mark('Build candidate native media')
     fresh=row['fresh_manifest']
@@ -212,7 +214,7 @@ def report_failure(exc):
             text+=' '+line
             kind=json.loads(line)['kind']
             if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route'):events.append(kind)
-    tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited')] if re.search(key,text,re.I)]
+    tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited'),('archive','tar:|解压|archive|压缩包|unpack'),('changed','已更新|无需更新|最新版本'),('partial','partial|分卷|unexpected end'),('address','HTTP [45]|HTTP Error|status 4|status 5'),('app','runtime|运行环境'),('file','文件|Error opening'),('not-ready','未就绪|无法启动|启动失败'),('download','下载|download')] if re.search(key,text,re.I)]
     with info.open('a',encoding='ascii') as out:
         print('free MiB',shutil.disk_usage(info.parent).free//1048576,'frames',where,'type',type(exc).__name__,'errno',getattr(exc,'errno',None),'probe-lines',re.findall(r'compatibility-probe[.]cjs:([0-9]+)',text)[:7],'events',events[-12:],'classes',tags,file=out)
 
