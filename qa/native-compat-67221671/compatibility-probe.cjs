@@ -177,7 +177,7 @@ async function run(){
     assert(textbookReplacementVerified,'the new default edition and the archived original must both open');
   }
   writeFileSync(output,JSON.stringify({passed:true,batch:current.commit,from:spec.initial.runtimeId,transition:spec.first.runtimeId,
-    to:current.runtimeId,nativeWindow:true,oneConfirmation:true,restarted:state.pid!==process.pid,
+    to:current.runtimeId,nativeWindow:true,oneConfirmation:true,receiptPid:process.pid,restarted:state.pid!==process.pid,
     preservedLearningRecord:true,currentAfterRecheck:true,textbookReplacementVerified,receipt:events},null,2)+'\n');
   app.quit();
 }

@@ -40,7 +40,24 @@ def activity(mapping,profile,resources,binary,output,baseline,first,final,requir
             result=poll(outcome,2400,'Native legacy continuation and signed update')
             assert result['passed'] and result['currentAfterRecheck'] and result['preservedLearningRecord']
             # The final process may be the new launcher opened by the original app.
-            time.sleep(8)
+            if os.name=='nt':
+                mark('Wait for the upgraded application to finish quitting')
+                assert started.wait(timeout=180)==0
+                if result['restarted']:
+                    # Wait only for the final native process which wrote our verified receipt.
+                    import ctypes
+                    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+                    kernel.OpenProcess.restype=ctypes.c_void_p
+                    pid=result['receiptPid']
+                    assert isinstance(pid,int) and pid>0
+                    handle=kernel.OpenProcess(0x100000,False,pid)
+                    if handle:
+                        try: assert kernel.WaitForSingleObject(ctypes.c_void_p(handle),180000)==0
+                        finally: kernel.CloseHandle(ctypes.c_void_p(handle))
+                    else:
+                        assert ctypes.get_last_error()==87
+            else:
+                time.sleep(8)
             return result
         finally:
             stop(started)
@@ -160,7 +177,16 @@ def main():
     mark('Reopen upgraded window')
     reopened=boot(binary,profile,evidence/'after-restart.log')
     try:
-        seen['native_reopen']=wait_ready(reopened,profile,final,offset)
+        try:
+            seen['native_reopen']=wait_ready(reopened,profile,final,offset)
+        except Exception:
+            launch=profile/'launcher-update.json'
+            if launch.exists():
+                state=read(launch).get('status')
+                if state not in {'current','ready','applied','failed','restarting','kept-newer'}: state='other'
+            else: state='absent'
+            mark('Native reopen exit '+str(reopened.poll())+' launcher '+state+' previous restart '+str(seen['restarted'])+' new log bytes '+str((profile/'logs/runtime.log').stat().st_size-offset))
+            raise
         assert (profile/'workspace'/MEMORY).read_bytes()==MARKER
     finally:
         stop(reopened)
@@ -262,7 +288,11 @@ def report_failure(exc):
     text=str(exc)
     if isinstance(exc,subprocess.CalledProcessError):
         text+=' '+str(exc.stderr)
+    import re
     events=[]
+    for f in evidence.glob('*.log'):
+        text+=' '+f.read_text(encoding='utf-8',errors='replace')[-4096:]
+    
     for trace in evidence.glob('*/compatibility.json.events.jsonl'):
         for line in trace.read_text(encoding='utf-8',errors='replace').splitlines():
             if json.loads(line).get('kind')=='incremental-rejected':
@@ -270,7 +300,7 @@ def report_failure(exc):
             kind=json.loads(line)['kind']
             if kind in ('received','confirmed','clicked-native-update','incremental-rejected','blocked-test-route'):events.append(kind)
     tags=[tag for tag,key in [('space','空间不足|ENOSPC|disk space|not enough space'),('locked','EPERM|EBUSY|EACCES|Permission denied|WinError 32'),('path','ENOENT|ENAMETOOLONG|WinError 206'),('timeout','timed out|timeout'),('signature','signature|签名'),('integrity','hash|sha256|摘要|校验'),('backup','backup|备份'),('materials','textbook|archived original'),('offline','network|网络|ECONN'),('window','native learner window'),('exit','Native app exited'),('archive','tar:|解压|archive|压缩包|unpack'),('changed','已更新|无需更新|最新版本'),('partial','partial|分卷|unexpected end'),('address','HTTP [45]|HTTP Error|status 4|status 5'),('app','runtime|运行环境'),('file','文件|Error opening'),('not-ready','未就绪|无法启动|启动失败'),('download','下载|download')] if re.search(key,text,re.I)]
-    reasons=['errSec','code object','resource fork','sealed resource','modified','invalid signature','not signed','bundle format','Runtime extraction failed','Unexpected incremental update entry','Invalid incremental update inventory',
+    reasons=['Singleton','in use','already running','Permission denied','FATAL','Uncaught','Cannot find module','is not a function','GPU','ERROR','errSec','code object','resource fork','sealed resource','modified','invalid signature','not signed','bundle format','Runtime extraction failed','Unexpected incremental update entry','Invalid incremental update inventory',
         'Incremental update targets','Invalid incremental update file record','Duplicate incremental update entry',
         'Previous core file changed','Invalid incremental update file:','Incremental update checksum mismatch',
         'The core bundle checksum','Incremental update reconstructed','Previous core signature','not an installed',
