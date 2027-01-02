@@ -1,22 +1,18 @@
-name: 898397e1 signed desktop native compatibility
+name: 898397e1 signed Windows compatibility
 on:
   push:
     branches: [codex/desktop-native-qa-898397e1-portable]
+    paths: [qa/native-compat-898397e1/**]
 permissions:
   contents: write
 concurrency:
-  group: scholar-native-compat-898397e1-portable-arm
+  group: scholar-native-compat-898397e1-portable-win
   cancel-in-progress: false
 jobs:
   native:
     if: github.repository == '1281504089-cell/kaixin-k12-tutor' && github.ref == 'refs/heads/codex/desktop-native-qa-898397e1-portable'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: macos-arm64
-            runner: macos-15
-    runs-on: ${{ matrix.runner }}
+    name: native (windows-x64, windows-2025)
+    runs-on: windows-2025
     timeout-minutes: 310
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +25,6 @@ jobs:
         with:
           node-version: '22'
       - name: Prepare Windows packaging helper
-        if: runner.os == 'Windows'
         shell: pwsh
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
@@ -40,8 +35,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          QA_TARGET: ${{ matrix.target }}
-          QA_SOFTWARE_GRAPHICS: ${{ matrix.target == 'macos-x64' && '1' || '0' }}
+          QA_TARGET: windows-x64
           PYTHONUTF8: '1'
           PYTHONDONTWRITEBYTECODE: '1'
         run: |
@@ -54,7 +48,7 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          QA_TARGET: ${{ matrix.target }}
+          QA_TARGET: windows-x64
           PYTHONUTF8: '1'
           PYTHONDONTWRITEBYTECODE: '1'
         run: |

@@ -103,6 +103,10 @@ def win_extract_check(root,archive):
         with tarfile.open(archive,mode='r|gz') as bundle:
             expected={member.name:indexed[member.name] for member in bundle
                       if member.isfile() and member.name!='delta-inventory.json'}
+        assert all(name.isascii() for name in expected), 'The Windows delta contains a nonportable archive path'
+        humanities={f"web/public{page['url']}":page['sha256'] for page in LOCK['humanities']}
+        assert all(expected[name]['sha256']==digest for name,digest in humanities.items()), \
+            'The Windows delta must contain the four exact humanities pages'
         observed=set()
         unexpected=damaged=0
         for p in dest.rglob('*'):
@@ -122,7 +126,7 @@ def mark(stage):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('target',choices=list(MACHINES))
+    parser.add_argument('target',choices=list(LOCK['targets']))
     parser.add_argument('--evidence',type=Path,required=True)
     args=parser.parse_args()
     target=args.target
