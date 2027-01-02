@@ -1,0 +1,24 @@
+name: Windows system tar path compatibility
+on:
+  push:
+    branches: [codex/windows-tar-check-898397e1]
+permissions: {}
+jobs:
+  check:
+    runs-on: windows-2025
+    steps:
+      - shell: python
+        run: |
+          import subprocess,tempfile,tarfile,io,os
+          from pathlib import Path
+          for label,fmt in [('pax',tarfile.PAX_FORMAT),('gnu',tarfile.GNU_FORMAT),('ascii',tarfile.PAX_FORMAT)]:
+           names=['web/public/humanities/'+x+'.html' for x in (['文科学习','九年级历史上册','九年级历史下册','九年级上册道德与法治-全册互动提纲'] if label!='ascii' else ['study','history1','history2','ethics'])]
+           with tempfile.TemporaryDirectory() as td:
+            b=io.BytesIO()
+            with tarfile.open(fileobj=b,mode='w:gz',format=fmt) as archive:
+             for x in names:
+              t=tarfile.TarInfo(x);t.size=1;archive.addfile(t,io.BytesIO(b'0'))
+            result=subprocess.run([os.environ['SystemRoot']+'/System32/tar.exe','-xzf','-'],cwd=td,input=b.getvalue(),capture_output=True)
+            count=sum((Path(td)/x).exists() for x in names)
+            print('CHECK',label,result.returncode,count,ascii(result.stderr[:170]))
+            if label=='ascii':assert count==4 and not result.returncode
