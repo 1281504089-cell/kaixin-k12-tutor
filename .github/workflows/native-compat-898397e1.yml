@@ -1,0 +1,72 @@
+name: 898397e1 signed desktop native compatibility
+on:
+  push:
+    branches: [codex/desktop-native-qa-898397e1-portable]
+    paths: [qa/native-compat-898397e1/**]
+permissions:
+  contents: write
+concurrency:
+  group: scholar-native-compat-898397e1-portable
+  cancel-in-progress: false
+jobs:
+  native:
+    if: github.repository == '1281504089-cell/kaixin-k12-tutor' && github.ref == 'refs/heads/codex/desktop-native-qa-898397e1-portable'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: macos-x64
+            runner: macos-15-intel
+          - target: macos-arm64
+            runner: macos-15
+          - target: windows-x64
+            runner: windows-2025
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 310
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare Windows packaging helper
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) {
+            choco install nsis --no-progress -y
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Verify native startup, signed updates, full fallback and recovery
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          QA_SOFTWARE_GRAPHICS: ${{ matrix.target == 'macos-x64' && '1' || '0' }}
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          if ! python -u qa/native-compat-898397e1/run-compatibility-ci.py "$QA_TARGET" --evidence native-evidence > "$RUNNER_TEMP/native-private.log" 2>&1; then
+            printf 'Native compatibility failed for %s. Check the last reported stage.\n' "$QA_TARGET"
+            if [ -f "$RUNNER_TEMP/native-stage" ]; then cat "$RUNNER_TEMP/native-stage"; fi
+            exit 1
+          fi
+      - name: Stage exact clean-install-tested media in the candidate draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QA_TARGET: ${{ matrix.target }}
+          PYTHONUTF8: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          if ! python -u qa/native-compat-898397e1/upload-media.py > "$RUNNER_TEMP/native-upload.log" 2>&1; then
+            printf 'Candidate media upload or digest verification failed for %s.\n' "$QA_TARGET"
+            exit 1
+          fi
+      - name: Report run identity and validated distribution digests
+        shell: bash
+        run: python -u qa/native-compat-898397e1/summary.py
