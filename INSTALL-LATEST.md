@@ -1,45 +1,21 @@
-# 超级学霸桌面版安装与更新
+# 安装与更新超级学霸
 
-三端正式版本均为 **9719ddda**。[发行页](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/tag/student-20261127-unified-9719ddda)。
+## 已经安装
 
-## 已安装电脑
+打开「设置 → 关于 → 检查更新」，按提示重启，再到「关于」核对版本。应用优先从腾讯云 COS 更新，访问或校验失败时可回退到 GitHub。升级保留学习记录。
 
-从「设置 → 关于 → 检查更新」或顶部「核心 → 检查更新」。按提示重新打开，查看版本号。学习记录随更新保留。本次 COS 从 9c019338 升级约 4.91 MiB，GitHub 从 43dba66 升级约 4.82 MiB。
+## 第一次安装
 
-应用优先检查腾讯云 COS，访问失败时回退 GitHub。
+打开[最新发行页](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/latest)，在**发行说明正文**找到自己的平台。下载这一组列出的所有文件，放在同一个空文件夹里，保留原文件名。
 
-## 新电脑首次安装
+| 电脑 | 要下载的文件 | 下载完成后 |
+| --- | --- | --- |
+| Windows x64 | 1 个 Setup.exe、2 个 Core 分卷、4 个 Runtime 分卷，共 7 个文件 | 双击名称以 `Setup.exe` 结尾的安装程序 |
+| Apple 芯片 Mac | Apple 芯片组的首卷和全部 `.dmgpart` 分卷 | 打开以 `-part.dmg` 结尾的首卷，把应用拖入「应用程序」 |
+| Intel Mac | Intel 组的首卷和全部 `.dmgpart` 分卷 | 打开以 `-part.dmg` 结尾的首卷，把应用拖入「应用程序」 |
 
-下载对应平台的全部文件，保留原文件名并放在同一目录。
+在 Mac 的苹果菜单里打开「关于本机」。显示 Apple M 系列芯片就选 Apple 芯片组，显示 Intel 处理器就选 Intel 组。
 
-### Windows x64（5 个文件）
+**提示缺少分卷时**，先对照发行说明检查文件名和数量。Windows 的部分运行环境文件会沿用早期版本，正文提供了对应链接。只下载页面底部的 Assets 可能会漏掉这些文件。若浏览器给文件名加上了 `(1)`，请核对后恢复原名。无需逐个解压分卷。
 
-把 Setup.exe 和四个 Runtime 分卷放在一起，再运行 Setup.exe。
-
-- [Kaixin-Super-Scholar-Windows-v1.7.1-Setup.exe](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-Windows-v1.7.1-Setup.exe)
-- [Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.001](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261121-resource-5/Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.001)
-- [Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.002](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261121-resource-5/Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.002)
-- [Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.003](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261121-resource-5/Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.003)
-- [Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.004](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261121-resource-5/Kaixin-Super-Scholar-Windows-v1.7.1-Runtime.004)
-
-### Intel Mac（5 个文件）
-
-下载全部分卷，只打开以 `-part.dmg` 结尾的首卷，再拖入「应用程序」。
-
-- [Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.dmg](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.dmg)
-- [Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Intel-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart)
-
-### Apple 芯片 Mac（5 个文件）
-
-下载全部分卷，只打开以 `-part.dmg` 结尾的首卷，再拖入「应用程序」。
-
-- [Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.dmg](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.dmg)
-- [Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.002.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.003.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.004.dmgpart)
-- [Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart](https://github.com/1281504089-cell/kaixin-k12-tutor/releases/download/student-20261127-unified-9719ddda/Kaixin-Super-Scholar-MacOS-Apple-Silicon-v1.7.1-20261127-9719ddda-native-qa-part.005.dmgpart)
-
-U 盘安装按盘内说明和校验回执操作。
+通过 U 盘安装时，请按盘内说明操作。日常使用可参考[图文操作手册](docs/desktop-student-guide.pdf)。
