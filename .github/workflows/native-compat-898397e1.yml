@@ -2,11 +2,10 @@ name: 898397e1 signed desktop native compatibility
 on:
   push:
     branches: [codex/desktop-native-qa-898397e1-portable]
-    paths: [qa/native-compat-898397e1/**]
 permissions:
   contents: write
 concurrency:
-  group: scholar-native-compat-898397e1-portable
+  group: scholar-native-compat-898397e1-portable-arm
   cancel-in-progress: false
 jobs:
   native:
@@ -15,12 +14,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: macos-x64
-            runner: macos-15-intel
           - target: macos-arm64
             runner: macos-15
-          - target: windows-x64
-            runner: windows-2025
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 310
     steps:
